@@ -25,3 +25,48 @@ create policy "scores are readable by everyone" on public.scores
 drop policy if exists "anyone can add a score" on public.scores;
 create policy "anyone can add a score" on public.scores
   for insert to anon, authenticated with check (true);
+
+-- ---------------------------------------------------------------------------
+-- Saved progress by name (no sign-in). Typing the same name again loads the XP,
+-- level and badges saved under it. Names are not verified: anyone who types a
+-- name can continue that name's progress.
+-- ---------------------------------------------------------------------------
+create table if not exists public.profiles (
+  name_key     text primary key check (char_length(name_key) between 1 and 80), -- 'name:<name>' or 'id:<sha256 of TDIS number>'
+  display_name text not null check (char_length(btrim(display_name)) between 1 and 20),
+  xp           integer not null default 0 check (xp between 0 and 100000),
+  badges       text[] not null default '{}' check (cardinality(badges) <= 60),
+  role         text not null default 'all' check (char_length(role) <= 20),
+  created_at   timestamptz not null default now(),
+  updated_at   timestamptz not null default now()
+);
+
+alter table public.profiles enable row level security;
+
+drop policy if exists "profiles are readable by everyone" on public.profiles;
+create policy "profiles are readable by everyone" on public.profiles
+  for select to anon, authenticated using (true);
+
+drop policy if exists "anyone can create a profile" on public.profiles;
+create policy "anyone can create a profile" on public.profiles
+  for insert to anon, authenticated with check (true);
+
+drop policy if exists "anyone can update a profile" on public.profiles;
+create policy "anyone can update a profile" on public.profiles
+  for update to anon, authenticated using (true) with check (true);
+
+-- Progress can only grow: XP never goes down, badges are never removed, and the display name never changes.
+create or replace function public.profiles_keep_progress() returns trigger
+language plpgsql set search_path = public as $$
+begin
+  new.xp := greatest(old.xp, new.xp);
+  new.badges := coalesce((select array_agg(distinct b order by b) from unnest(old.badges || new.badges) as b), '{}');
+  new.display_name := old.display_name;
+  new.name_key := old.name_key;
+  new.updated_at := now();
+  return new;
+end $$;
+
+drop trigger if exists profiles_keep_progress on public.profiles;
+create trigger profiles_keep_progress before update on public.profiles
+  for each row execute function public.profiles_keep_progress();

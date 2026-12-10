@@ -85,8 +85,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
     <p style="margin:0 0 20px;font-size:14px;color:#3b475c">{{roleDesc}}</p>
     <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
       <div style="flex:1 1 300px;background:#fff;border:2px solid #14233f;border-radius:12px;padding:16px">
-        <label for="pname" style="font-size:14px;font-weight:600">Agent name (shown on the leaderboard)</label>
+        <label for="pname" style="font-size:14px;font-weight:600">Agent name (type it the same way each time to keep your progress)</label>
         <input id="pname" type="text" value="{{name}}" onInput="{{setName}}" maxlength="20" placeholder="Type your name" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;padding:0 12px;font-size:16px;border:2px solid #cdc6b0;border-radius:8px;font-family:inherit">
+        <label for="pid" style="display:block;margin-top:10px;font-size:14px;font-weight:600">TDIS number (your unique ID, keeps your progress even if two people share a name)</label>
+        <input id="pid" type="text" value="{{agentId}}" onInput="{{setAgentId}}" maxlength="12" autocomplete="off" placeholder="Type your TDIS number" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;padding:0 12px;font-size:16px;border:2px solid #cdc6b0;border-radius:8px;font-family:inherit">
+        <div style="font-size:13px;margin-top:6px;min-height:18px;color:#1b3a6b;font-weight:600">{{profMsg}}</div>
+        <div style="font-size:12px;color:#4a5568">Your number is scrambled before it is saved and is never shown on the leaderboard. Leave it empty to save progress by name only.</div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px">
           <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Level {{level}} · {{levelTitle}}</div>
           <div style="font-size:13px;color:#4a5568">{{xp}} XP</div>

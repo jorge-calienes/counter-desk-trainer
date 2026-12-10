@@ -740,14 +740,15 @@ class Component extends DCLogic {
     super(props);
     this.state = { screen: 'home', mode: 'shift', cat: '', queue: [], idx: 0, sel: [], done: false, ok: false, timeout: false,
       score: 0, streak: 0, best: 0, delay: 0, hearts: 3, log: [], t: 30000, tMax: 30000, lastPts: 0, lastFast: false, fast: 0,
-      name: '', xp: 0, badges: [], board: [], rboard: null, rerr: false, timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
+      name: '', xp: 0, badges: [], board: [], rboard: null, rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
   }
   componentDidMount() {
     try {
       const p = JSON.parse(window.localStorage.getItem(KEY) || 'null');
-      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all' });
+      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: p.agentId || '' });
     } catch (e) {}
     this.fetchBoard();
+    if ((this.state.name && this.state.name.trim()) || this.state.agentId) this.syncProfile(this.state.name, this.state.agentId);
     this.counter = setInterval(() => { const s = this.state; if (s.screen === 'result' && s.shown < s.score) this.setState({ shown: Math.min(s.score, s.shown + Math.max(1, Math.ceil(s.score / 40))) }); }, 40);
     this.timer = setInterval(() => {
       const s = this.state;
@@ -773,10 +774,59 @@ class Component extends DCLogic {
         this.setState({ boardMsg: k >= 0 ? 'Your score is #' + (k + 1) + ' on the shared leaderboard.' : 'Saved to the shared leaderboard. Not in the top 10 this time.' }); })
       .catch(() => this.setState({ rerr: true }));
   }
+  nameKey(n) { return String(n || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase(); }
+  cleanId(v) { return String(v || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 12); }
+  // The progress key. With a TDIS number it is a scrambled (SHA-256) form of that number, so the number itself is never stored or shown.
+  profKey(name, id) {
+    const cid = this.cleanId(id);
+    if (!cid) { const k = this.nameKey(name); return Promise.resolve(k ? 'name:' + k : ''); }
+    const txt = 'counterdesk|' + cid;
+    if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt)).then(buf => 'id:' + Array.prototype.map.call(new Uint8Array(buf), x => ('0' + x.toString(16)).slice(-2)).join(''));
+    }
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < txt.length; i++) { const ch = txt.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return Promise.resolve('id:f' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16));
+  }
+  syncProfile(name, id) {
+    const c = this.remoteCfg();
+    if (!c) { this.setState({ profMsg: '' }); return Promise.resolve(); }
+    const cid = this.cleanId(id);
+    if (id && id.trim() && cid.length < 3) { this.setState({ profMsg: 'The TDIS number needs at least 3 letters or numbers.' }); return Promise.resolve(); }
+    if (!cid && !this.nameKey(name)) { this.setState({ profMsg: '' }); return Promise.resolve(); }
+    const hd = { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey };
+    return this.profKey(name, id).then(key => fetch(c.supabaseUrl + '/rest/v1/profiles?select=display_name,xp,badges,role&name_key=eq.' + encodeURIComponent(key), { headers: hd })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(rows => this.profKey(this.state.name, this.state.agentId).then(nowKey => {
+        if (nowKey !== key) return;
+        const cur = this.state;
+        if (rows.length) {
+          const p = rows[0];
+          this.setState({ xp: p.xp, badges: p.badges || [], role: p.role || cur.role, progName: key, name: cid ? p.display_name : cur.name,
+            profMsg: '👋 Welcome back, ' + p.display_name + '. Level ' + lvlOf(p.xp) + ' · ' + p.xp + ' XP loaded.' });
+          this.save({ xp: p.xp, badges: p.badges || [], role: p.role || cur.role, progName: key, name: cid ? p.display_name : cur.name });
+        } else {
+          const fresh = cur.progName && cur.progName !== key;
+          const xp = fresh ? 0 : cur.xp, badges = fresh ? [] : cur.badges;
+          const who = cid ? 'your TDIS number' : 'the name "' + String(name).trim() + '"';
+          this.setState({ xp, badges, progName: key, profMsg: '🆕 New agent. Your progress will be saved under ' + who + (cid ? '.' : '. Type it exactly the same way next time.') });
+          this.save({ xp, badges, progName: key });
+          this.saveProfile(name, id, xp, badges);
+        }
+      })))
+      .catch(() => this.setState({ profMsg: '⚠️ Could not reach the saved-progress service. Progress is kept on this device for now.' }));
+  }
+  saveProfile(name, id, xp, badges) {
+    const c = this.remoteCfg();
+    if (!c || !(String(name || '').trim())) return Promise.resolve();
+    return this.profKey(name, id).then(key => key ? fetch(c.supabaseUrl + '/rest/v1/profiles?on_conflict=name_key', { method: 'POST', headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+      body: JSON.stringify({ name_key: key, display_name: String(name).trim().slice(0, 20), xp, badges, role: this.state.role }) }) : null).catch(() => {});
+  }
   componentWillUnmount() { clearInterval(this.timer); clearInterval(this.counter); }
   save(extra) {
     const s = Object.assign({}, this.state, extra || {});
-    try { window.localStorage.setItem(KEY, JSON.stringify({ name: s.name, xp: s.xp, badges: s.badges, board: s.board, timerOn: s.timerOn, hard: s.hard, muted: s.muted, role: s.role })); } catch (e) {}
+    try { window.localStorage.setItem(KEY, JSON.stringify({ name: s.name, xp: s.xp, badges: s.badges, board: s.board, timerOn: s.timerOn, hard: s.hard, muted: s.muted, role: s.role, progName: s.progName, agentId: s.agentId })); } catch (e) {}
   }
   beep(seq) {
     if (this.state.muted) return;
@@ -842,6 +892,7 @@ class Component extends DCLogic {
       endLabel: s.retired ? 'SENT FOR RETRAINING' : 'END OF SHIFT' });
     this.save({ xp, badges, board });
     this.postScore(entry);
+    if (s.name && s.name.trim()) this.saveProfile(s.name, s.agentId, xp, badges);
     this.beep(s.retired ? [[300, 0.2], [220, 0.3]] : [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]]);
   }
   flag(i) {
@@ -947,6 +998,7 @@ class Component extends DCLogic {
       board: (this.remoteCfg() && s.rboard ? s.rboard : s.board).map((e, i) => ({ pos: ['🥇', '🥈', '🥉'][i] || String(i + 1), name: e.name, score: e.score, right: e.right, total: e.total, mode: e.mode,
         style: 'display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;border:2px solid ' + (String(e.id) === String(s.lastEntry) ? '#a8321f' : '#cdc6b0') + ';background:#fff' })),
       noBoard: (this.remoteCfg() && s.rboard ? s.rboard : s.board).length === 0,
+      profMsg: s.profMsg || '', agentId: s.agentId || '',
       boardNote: this.remoteCfg() ? (s.rerr ? 'Shared leaderboard unavailable right now. Your score is still kept in this browser.' : 'Shared leaderboard: scores from everyone using this link.') : 'Scores are saved in this browser on this device.',
       allCases: CASES.map(c => ({ title: c.title, why: c.why, catName: CAT_NAME[c.cat] })),
       cats: CATS.map(c => ({ e: c.e, n: c.n, d: c.d, count: poolIds(s.role, c.id).length, go: () => this.begin(poolIds(s.role, c.id), 'drill', c.id) })),
@@ -957,7 +1009,8 @@ class Component extends DCLogic {
         else if (s.mode === 'marathon') this.begin(poolIds(s.role), 'marathon');
         else this.begin(shuf(poolIds(s.role)).slice(0, 10), 'shift');
       },
-      setName: e => { const v = e && e.target ? e.target.value : ''; this.setState({ name: v }); this.save({ name: v }); },
+      setName: e => { const v = e && e.target ? e.target.value : ''; this.setState({ name: v, profMsg: this.remoteCfg() && v.trim() ? 'Checking for saved progress…' : '' }); this.save({ name: v }); clearTimeout(this.nameTimer); this.nameTimer = setTimeout(() => this.syncProfile(this.state.name, this.state.agentId), 900); },
+      setAgentId: e => { const v = this.cleanId(e && e.target ? e.target.value : ''); this.setState({ agentId: v, profMsg: this.remoteCfg() && v ? 'Checking for saved progress…' : '' }); this.save({ agentId: v }); clearTimeout(this.nameTimer); this.nameTimer = setTimeout(() => this.syncProfile(this.state.name, this.state.agentId), 900); },
       toggleTimer: () => { const v = !this.state.timerOn; this.setState({ timerOn: v }); this.save({ timerOn: v }); },
       toggleHard: () => { const v = !this.state.hard; this.setState({ hard: v }); this.save({ hard: v }); },
       toggleMute: () => { const v = !this.state.muted; this.setState({ muted: v }); this.save({ muted: v }); },

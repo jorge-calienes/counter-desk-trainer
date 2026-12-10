@@ -15,6 +15,12 @@ A Supabase project named `counter-desk-trainer` was created, the `scores` table 
 
 What the table allows: anyone with the link can read the top scores and add a score. Nobody can edit or delete scores from the browser. Names are not verified, and a determined person could submit a fake score, so treat the board as friendly competition, not a record.
 
+### Saved progress (name + TDIS number)
+
+The `profiles` table stores XP and badges so people can continue on any device. Progress is found by the **TDIS number** if one is typed (it is hashed with SHA-256 in the browser; the number itself is never stored or shown), otherwise by the **name** (case-insensitive, extra spaces ignored, so it must be typed the same way). A database trigger lets progress only grow: XP never goes down and badges are only added.
+
+Caveats: there is no sign-in, so anyone who knows a name or TDIS number can continue that progress, and the profiles table is readable by anyone with the site's key. Short numeric IDs can be guessed from their hash. Do not treat it as secure identity.
+
 ## 2. Vercel
 
 Option A, drag and drop: go to vercel.com/new, choose to upload this folder, and deploy. Framework preset: **Other**. No build command, output directory is the folder root.
