@@ -1038,13 +1038,14 @@ class Component extends DCLogic {
     super(props);
     this.state = { screen: 'home', mode: 'shift', cat: '', queue: [], idx: 0, sel: [], done: false, ok: false, timeout: false,
       score: 0, streak: 0, best: 0, delay: 0, hearts: 3, log: [], t: 30000, tMax: 30000, lastPts: 0, lastFast: false, fast: 0,
-      name: '', xp: 0, badges: [], daily: { last: '', streak: 0 }, board: [], rboard: null, rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
+      step: 1, name: '', xp: 0, badges: [], daily: { last: '', streak: 0 }, board: [], rboard: null, rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
   }
   componentDidMount() {
     try {
       const p = JSON.parse(window.localStorage.getItem(KEY) || 'null');
       if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: p.agentId || '', daily: p.daily || { last: '', streak: 0 } });
     } catch (e) {}
+    if ((this.state.name && this.state.name.trim()) || this.state.agentId) this.setState({ step: 3 });
     this.fetchBoard();
     if ((this.state.name && this.state.name.trim()) || this.state.agentId) this.syncProfile(this.state.name, this.state.agentId);
     this.counter = setInterval(() => { const s = this.state; if (s.screen === 'result' && s.shown < s.score) this.setState({ shown: Math.min(s.score, s.shown + Math.max(1, Math.ceil(s.score / 40))) }); }, 40);
@@ -1369,7 +1370,8 @@ class Component extends DCLogic {
       docs, hasDocs: docs.length > 0, showMultiHint: !!(cur0 && cur0.multi && !cur0.spot),
       spotHint: 'Tap every field that is wrong or missing, then press Submit. If the packet is clean, submit with nothing flagged.',
       shiftN: Math.min(10, pool.length), roleDesc: ROLES.find(r => r.id === s.role).d,
-      roles: ROLES.map(r => ({ e: r.e, n: r.n, count: poolIds(r.id).length, on: s.role === r.id,
+      roles: ROLES.map(r => ({ e: r.e, n: r.n, d: r.d, check: s.role === r.id ? '✅' : '', count: poolIds(r.id).length, on: s.role === r.id,
+        cardStyle: 'text-align:left;border-radius:14px;padding:18px;min-height:44px;box-sizing:border-box;border:3px solid ' + (s.role === r.id ? '#a8321f' : '#cdc6b0') + ';background:' + (s.role === r.id ? '#fbeeea' : '#fff') + ';color:#14233f;box-shadow:0 4px 0 rgba(20,35,63,.12)',
         style: 'min-height:44px;padding:0 14px;border-radius:22px;font-size:15px;font-weight:600;border:2px solid #14233f;background:' + (s.role === r.id ? '#14233f' : '#fff') + ';color:' + (s.role === r.id ? '#fff' : '#14233f'),
         go: () => { this.setState({ role: r.id }); this.save({ role: r.id }); } })),
       hero, showConfetti: s.tier < 3 && !s.retired, confetti: s.confetti, shown: s.shown, mood, faceEmoji: cur0 ? FACES[cur0.id % FACES.length] : '',
@@ -1406,6 +1408,13 @@ class Component extends DCLogic {
       boardNote: this.remoteCfg() ? (s.rerr ? 'Shared leaderboard unavailable right now. Your score is still kept in this browser.' : 'Shared leaderboard: scores from everyone using this link.') : 'Scores are saved in this browser on this device.',
       allCases: CASES.map(c => ({ title: c.title, why: c.why, catName: CAT_NAME[c.cat] })),
       cats: CATS.map(c => ({ e: c.e, n: c.n, d: c.d, count: poolIds(s.role, c.id).length, go: () => this.begin(poolIds(s.role, c.id), 'drill', c.id) })),
+      step1: s.step === 1, step2: s.step === 2, step3: s.step === 3, roleName: ROLES.find(r => r.id === s.role).n,
+      step1Next: (s.name && s.name.trim()) ? 'Next: choose your role →' : 'Continue without a name →',
+      steps: [['Sign in', s.step > 1 ? '✓' : '1'], ['Your role', s.step > 2 ? '✓' : '2'], ['Start playing', '3']].map((x, i) => { const n = i + 1, on = s.step === n, past = s.step > n;
+        return { n, label: x[0], mark: x[1], cur: on ? 'step' : 'false', go: () => this.setState({ step: n }),
+          style: 'flex:1;background:transparent;border:0;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#14233f;position:relative;min-height:44px;box-shadow:none;' + (on ? '' : 'opacity:.75;'),
+          dot: 'width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;box-sizing:border-box;border:3px solid ' + (on ? '#a8321f' : past ? '#1f6a45' : '#8a8678') + ';background:' + (on ? '#a8321f' : past ? '#1f6a45' : '#fff') + ';color:' + (on || past ? '#fff' : '#4a5568') }; }),
+      stepNext: () => this.setState({ step: Math.min(3, this.state.step + 1) }), stepBack: () => this.setState({ step: Math.max(1, this.state.step - 1) }),
       initials: (s.name.trim().split(/\s+/).map(w => w.charAt(0)).join('').slice(0, 2) || '?').toUpperCase(), displayName: s.name.trim() || 'New agent',
       avStyle: 'width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:32px;color:#fff;border:4px solid #e8d9a8;box-sizing:border-box;background:' + ['#1b3a6b', '#a8321f', '#1f6a45', '#6a3d8f', '#8a5a00', '#0f6b7a', '#14233f'][Math.min(level - 1, 6)],
       nextTitle: lvlName(level + 1),
