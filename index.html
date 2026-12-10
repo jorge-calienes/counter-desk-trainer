@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter Desk Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+
+body{margin:0;background:#f3efe4}
+a{color:#1b3a6b}a:hover{color:#a8321f}
+button{font-family:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(20,35,63,.25)}
+button:active{transform:translateY(1px);box-shadow:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a6b;outline-offset:2px}
+@keyframes slideA{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes slideB{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes shakeA{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes shakeB{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+@keyframes stamp{0%{transform:scale(3.2) rotate(-20deg);opacity:0}70%{transform:scale(.92) rotate(-7deg);opacity:1}100%{transform:scale(1) rotate(-7deg);opacity:1}}
+@keyframes pop{0%{transform:translateY(14px) scale(.5);opacity:0}60%{transform:translateY(-4px) scale(1.25);opacity:1}100%{transform:none;opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.45}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(232,217,168,.0)}50%{box-shadow:0 0 0 8px rgba(232,217,168,.45)}}
+@keyframes fall{from{transform:translateY(-30px) rotate(0);opacity:1}to{transform:translateY(900px) rotate(760deg);opacity:.9}}
+@keyframes spinIn{from{transform:scale(0) rotate(-300deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="min-height:100vh;background:#f3efe4;color:#14233f;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.5">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".6" stop-color="#ff9d1c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+    <linearGradient id="gSilver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d8995"/><stop offset="1" stop-color="#c9d0d8"/></linearGradient>
+    <linearGradient id="gBronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4126"/><stop offset="1" stop-color="#b8937a"/></linearGradient>
+    <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5fd0"/><stop offset="1" stop-color="#80b4ff"/></linearGradient>
+    <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17795a"/><stop offset="1" stop-color="#76dba3"/></linearGradient>
+    <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c34b5"/><stop offset="1" stop-color="#c9a2f5"/></linearGradient>
+    <linearGradient id="gGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset="1" stop-color="#d0d5db"/></linearGradient>
+  </defs></svg>
+  <header style="background:#14233f;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div style="width:40px;height:40px;border:2px solid #e8d9a8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#e8d9a8">CD</div>
+      <div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;line-height:1.1">Counter Desk</div>
+        <div style="font-size:13px;color:#cfd6e4">Passport acceptance training game</div>
+      </div>
+    </div>
+    <sc-if value="{{ inPlay }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:14px;align-items:center">
+        <div style="background:#223a63;padding:6px 12px;border-radius:6px">Case <b>{{caseNo}}</b>/<b>{{total}}</b></div>
+        <div style="background:#223a63;padding:6px 12px;border-radius:6px">⭐ Score <b>{{score}}</b></div>
+        <div style="background:#223a63;padding:6px 12px;border-radius:6px">{{flame}} Combo <b>x{{mult}}</b> · streak <b>{{streak}}</b></div>
+        <div style="background:#6b2418;padding:6px 12px;border-radius:6px">⏳ Delay <b>+{{delay}} days</b></div>
+        <sc-if value="{{ livesOn }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#223a63;padding:6px 12px;border-radius:6px" aria-label="{{heartsLabel}}">Lives <span style="letter-spacing:2px">{{heartsText}}</span></div>
+        </sc-if>
+      </div>
+    </sc-if>
+    <div style="display:flex;gap:8px">
+      <button onClick="{{ toggleMute }}" style="min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #e8d9a8;background:transparent;color:#fff;font-size:14px">{{muteLabel}}</button>
+      <sc-if value="{{ notHome }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ goHome }}" style="min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #e8d9a8;background:transparent;color:#fff;font-size:14px">🏠 Back to desk</button>
+      </sc-if>
+    </div>
+  </header>
+
+  <main style="max-width:1240px;margin:0 auto;padding:28px 20px 56px">
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.1;margin:0 0 12px">🛂 Your shift at the counter starts now</h1>
+    <p style="max-width:700px;margin:0 0 22px;color:#3b475c">Applicants step up to your window. Pick your role: greeter, acceptance agent, data entry, cashier or courier. Decide what to collect, check and flag, and inspect sample documents for mistakes before the packet goes to the specialist. Right calls earn points and combos. Misses add processing delay days and cost you a life. Based on the passport guidance at travel.state.gov.</p>
+
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 10px">👥 Who are you training as?</h2>
+    <div role="group" aria-label="Choose your role" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+      <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5"><button aria-pressed="{{r.on}}" onClick="{{ r.go }}" style="{{r.style}}">{{r.e}} {{r.n}} <span style="font-weight:500;font-size:13px">({{r.count}})</span></button></sc-for>
+    </div>
+    <p style="margin:0 0 20px;font-size:14px;color:#3b475c">{{roleDesc}}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
+      <div style="flex:1 1 300px;background:#fff;border:2px solid #14233f;border-radius:12px;padding:16px">
+        <label for="pname" style="font-size:14px;font-weight:600">Agent name (shown on the leaderboard)</label>
+        <input id="pname" type="text" value="{{name}}" onInput="{{setName}}" maxlength="20" placeholder="Type your name" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;padding:0 12px;font-size:16px;border:2px solid #cdc6b0;border-radius:8px;font-family:inherit">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Level {{level}} · {{levelTitle}}</div>
+          <div style="font-size:13px;color:#4a5568">{{xp}} XP</div>
+        </div>
+        <div style="height:12px;background:#e8e2cf;border-radius:6px;overflow:hidden;margin-top:6px"><div style="{{xpBar}}"></div></div>
+        <div style="font-size:13px;color:#4a5568;margin-top:4px">{{xpToNext}} XP to level {{nextLevel}}</div>
+        <details style="margin-top:12px">
+          <summary style="cursor:pointer;font-size:14px;font-weight:600;color:#1b3a6b">📊 Levels chart</summary>
+          <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
+            <sc-for list="{{ levels }}" as="lv" hint-placeholder-count="7">
+              <div style="{{lv.style}}"><span style="font-weight:700">{{lv.mark}} Level {{lv.n}} · {{lv.name}}</span><span>{{lv.need}}</span></div>
+            </sc-for>
+          </div>
+          <div style="font-size:12px;color:#4a5568;margin-top:6px">XP per game = score ÷ 8, +20 for finishing, +25 per new badge. Level N needs 40 × (N−1)² XP.</div>
+        </details>
+      </div>
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:10px;justify-content:center">
+        <button onClick="{{ startShift }}" style="min-height:56px;padding:0 24px;border-radius:8px;border:0;background:#a8321f;color:#fff;font-size:18px;font-weight:600;animation:glow 2.4s infinite">🚀 Start full shift · {{shiftN}} cases · 3 lives</button>
+        <button onClick="{{ startMarathon }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#1b3a6b;color:#fff;font-size:16px;font-weight:600">🏃 Marathon · all {{allCount}} cases · 3 lives</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button onClick="{{ openRef }}" style="flex:1;min-height:48px;padding:0 16px;border-radius:8px;border:2px solid #14233f;background:transparent;color:#14233f;font-size:15px;font-weight:600">📖 Reference sheet</button>
+          <label style="flex:1;min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid #14233f;border-radius:8px;padding:0 14px;box-sizing:border-box"><input type="checkbox" checked="{{timerOn}}" onChange="{{toggleTimer}}" style="width:20px;height:20px"> ⏱️ Countdown timer</label>
+        </div>
+        <label style="min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid #a8321f;border-radius:8px;padding:0 14px;box-sizing:border-box"><input type="checkbox" checked="{{hardOn}}" onChange="{{toggleHard}}" style="width:20px;height:20px"> 🕵️ Hard mode: hide case titles and categories until you answer</label>
+      </div>
+    </div>
+
+    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 12px">🎯 Drill one problem area (no lives)</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:32px">
+      <sc-for list="{{ cats }}" as="c" hint-placeholder-count="5">
+        <button onClick="{{ c.go }}" style="text-align:left;background:#fff;border:2px solid #cdc6b0;border-radius:10px;padding:16px;color:#14233f;min-height:44px">
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px"><span style="font-size:26px;margin-right:8px">{{c.e}}</span>{{c.n}}</div>
+          <div style="font-size:14px;color:#3b475c;margin:4px 0 8px">{{c.d}}</div>
+          <div style="font-size:13px;font-weight:600;color:#1b3a6b">{{c.count}} cases</div>
+        </button>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:24px">
+      <section style="flex:1 1 380px">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 12px">🏅 Badges ({{badgeCount}} of {{badgeTotal}})</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">
+          <sc-for list="{{ badges }}" as="b" hint-placeholder-count="6">
+            <div style="{{b.style}}">
+              <div style="display:flex;justify-content:center"><svg viewBox="0 0 100 120" width="84" height="100" role="img" aria-label="{{b.n}}" style="{{b.svgStyle}}">
+  <polygon points="34,84 20,116 36,110 47,92" fill="#3b49b5" opacity="{{b.rib}}"/><polygon points="66,84 80,116 64,110 53,92" fill="#2b3690" opacity="{{b.rib}}"/>
+  <path d="{{b.pd}}" fill="{{b.fill}}" stroke="{{b.fill}}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="{{b.pd}}" transform="translate(10 10.8) scale(.8)" fill="rgba(0,0,0,.2)"/>
+  <circle cx="50" cy="52" r="23" fill="#fff"/><circle cx="50" cy="52" r="26.5" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="7 7.1" stroke-linecap="round"/>
+  <circle cx="50" cy="52" r="18" fill="none" stroke="{{b.ring}}" stroke-width="2.5"/>
+  <text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-size="22">{{b.emoji}}</text>
+  <path d="M16 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" style="transform-origin:16px 35px;animation:twinkle 2s infinite"/>
+  <path d="M84 70l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff" style="transform-origin:84px 76px;animation:twinkle 2.4s .6s infinite"/>
+  <path d="M80 14l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff" style="transform-origin:80px 20px;animation:twinkle 1.8s 1s infinite"/>
+</svg></div>
+              <div style="font-weight:700;font-size:15px;text-align:center">{{b.n}}</div>
+              <div style="font-size:13px;text-align:center">{{b.d}}</div>
+              <div style="font-size:12px;font-weight:700;margin-top:4px;text-align:center">{{b.status}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+      <section style="flex:1 1 380px">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 12px">🏆 Leaderboard</h2>
+        <sc-if value="{{ noBoard }}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:#4a5568">No scores yet. Finish a shift to get on the board.</p></sc-if>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <sc-for list="{{ board }}" as="e" hint-placeholder-count="3">
+            <div style="{{e.style}}"><b style="width:34px;font-size:20px">{{e.pos}}</b><span style="flex:1">{{e.name}} <span style="font-size:12px;color:#4a5568">{{e.mode}} · {{e.right}}/{{e.total}}</span></span><b>{{e.score}}</b></div>
+          </sc-for>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:#4a5568">{{boardNote}}</p>
+      </section>
+    </div>
+    <p style="margin:32px 0 0;font-size:13px;color:#4a5568;max-width:720px">Training aid only. The counter takes credit cards only for passport fees; checks are reviewed only by the courier / 5-day service area. Rules and fees change, so confirm against the current <a href="https://travel.state.gov/content/travel/en/passports.html" target="_blank">travel.state.gov</a> pages and your contract's procedures before relying on any answer.</p>
+  </sc-if>
+
+  <sc-if value="{{ isPlay }}" hint-placeholder-val="{{ false }}">
+    <div style="margin-bottom:12px;height:10px;background:#e8e2cf;border-radius:5px;overflow:hidden" aria-hidden="true"><div style="{{progStyle}}"></div></div>
+    <div style="{{cardStyle}}">
+    <div style="background:#fff;border:2px solid #14233f;border-radius:12px;overflow:hidden;position:relative">
+      <div style="background:#e8d9a8;padding:10px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;font-weight:600">
+        <span>{{cur.catName}}</span><span>Window 3 · Walk-in applicant</span>
+      </div>
+      <sc-if value="{{ timerOn }}" hint-placeholder-val="{{ true }}">
+        <div style="padding:10px 24px 0;display:flex;align-items:center;gap:12px">
+          <div style="flex:1;height:12px;background:#e8e2cf;border-radius:6px;overflow:hidden"><div style="{{timerStyle}}"></div></div>
+          <div style="font-weight:700;font-size:15px;min-width:64px;text-align:right">{{secs}}s</div>
+        </div>
+      </sc-if>
+      <div style="padding:20px 24px 8px;display:flex;gap:16px;align-items:flex-start">
+        <div style="{{avatarStyle}}">{{faceEmoji}}</div>
+        <div style="flex:1">
+          <div style="font-size:14px;font-weight:600;color:#4a5568">{{cur.who}} · {{mood}}</div>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-size:28px;line-height:1.15;margin:0 0 8px">{{cur.title}}</h2>
+          <p style="margin:0 0 12px;font-size:17px">{{cur.story}}</p>
+          <p style="margin:0 0 8px;font-size:17px;font-weight:600;color:#1b3a6b">{{cur.q}}</p>
+          <sc-if value="{{ showMultiHint }}" hint-placeholder-val="{{ false }}">
+            <p style="margin:0 0 8px;font-size:14px;color:#4a5568">Select every correct action, then press Submit.</p>
+          </sc-if>
+        </div>
+      </div>
+      <sc-if value="{{ hasDocs }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:0 24px 14px">
+        <p style="margin:0 0 8px;font-size:14px;color:#4a5568">{{spotHint}}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px">
+          <sc-for list="{{ docs }}" as="d" hint-placeholder-count="2">
+            <div style="flex:{{d.basis}};border:1px solid #8a8678;border-radius:4px;background:{{d.paper}};overflow:hidden;position:relative;box-shadow:0 3px 8px rgba(20,35,63,.18)">
+              <div style="background:{{d.bar}};color:#fff;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-size:16px;font-weight:600"><span>{{d.t}}</span><span style="opacity:.9;font-size:11px;letter-spacing:1px">TRAINING SAMPLE</span></div>
+              <div style="padding:14px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px">
+                <sc-for list="{{ d.fields }}" as="f" hint-placeholder-count="6">
+                  <sc-if value="{{ f.isSec }}" hint-placeholder-val="{{ false }}"><div style="{{f.secStyle}}">{{f.sec}}</div></sc-if>
+                  <sc-if value="{{ f.isField }}" hint-placeholder-val="{{ true }}">
+                    <button onClick="{{ f.pick }}" style="{{f.style}}">
+                      <span style="font-size:13px;font-weight:600;color:#2b3445;line-height:1.25">{{f.k}}</span>
+                      <sc-if value="{{ f.hasE }}" hint-placeholder-val="{{ false }}"><span style="{{f.eStyle}}">{{f.e}}</span></sc-if>
+                      <sc-if value="{{ f.hasFace }}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 100" width="124" height="124" role="img" aria-label="Sample passport photo" style="display:block;margin:2px 0;border:1px solid #8a8678;background:#fff">
+                        <rect width="100" height="100" fill="{{f.fc.bg}}"></rect><rect x="62" width="38" height="100" fill="#000" opacity="{{f.fc.bgShO}}"></rect>
+                        <g transform="{{f.fc.tf}}" style="{{f.fc.gstyle}}">
+                          <path d="{{f.fc.hairB}}" fill="{{f.fc.hair}}" opacity="{{f.fc.hbO}}"></path>
+                          <path d="M10 100Q12 80 36 74L64 74Q88 80 90 100Z" fill="{{f.fc.cloth}}"></path>
+                          <path d="M50 12Q22 12 22 42Q22 62 30 74Q24 86 14 100L86 100Q76 86 70 74Q78 62 78 42Q78 12 50 12Z" fill="{{f.fc.covC}}" opacity="{{f.fc.covO}}"></path>
+                          <rect x="42" y="62" width="16" height="14" fill="{{f.fc.skinD}}"></rect>
+                          <circle cx="31" cy="46" r="3.6" fill="{{f.fc.skin}}"></circle><circle cx="69" cy="46" r="3.6" fill="{{f.fc.skin}}"></circle>
+                          <ellipse cx="50" cy="44" rx="19" ry="25" fill="{{f.fc.skin}}"></ellipse>
+                          <path d="{{f.fc.hairF}}" fill="{{f.fc.hair}}" opacity="{{f.fc.hO}}"></path>
+                          <path d="M31 36Q33 20 50 19Q67 20 69 36Q62 28 50 28Q38 28 31 36Z" fill="{{f.fc.covC}}" opacity="{{f.fc.covO}}"></path>
+                          <g transform="{{f.fc.ftf}}">
+                            <path d="M37 34.5Q42 32.5 46.5 34M53.5 34Q58 32.5 63 34.5" fill="none" stroke="{{f.fc.brow}}" stroke-width="1.4" stroke-linecap="round"></path>
+                            <ellipse cx="42" cy="40" rx="4" ry="{{f.fc.eyeRy}}" fill="#fff" stroke="#3a3a3a" stroke-width=".5" opacity="{{f.fc.eyeO}}"></ellipse><ellipse cx="58" cy="40" rx="4" ry="{{f.fc.eyeRy}}" fill="#fff" stroke="#3a3a3a" stroke-width=".5" opacity="{{f.fc.eyeO}}"></ellipse>
+                            <circle cx="{{f.fc.irL}}" cy="40" r="1.9" fill="{{f.fc.iris}}" opacity="{{f.fc.eyeO}}"></circle><circle cx="{{f.fc.irR}}" cy="40" r="1.9" fill="{{f.fc.iris}}" opacity="{{f.fc.eyeO}}"></circle>
+                            <path d="M38 40.5Q42 43.5 46 40.5M54 40.5Q58 43.5 62 40.5" fill="none" stroke="#3a2a22" stroke-width="1" opacity="{{f.fc.closedO}}"></path>
+                            <path d="M50 41Q47.5 50 50 51.5Q52 52 53 50.5" fill="none" stroke="{{f.fc.skinD}}" stroke-width="1.1" stroke-linecap="round"></path>
+                            <path d="{{f.fc.mouthD}}" fill="{{f.fc.mouthFill}}" stroke="{{f.fc.lip}}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <circle cx="42" cy="40" r="6.8" fill="{{f.fc.glFill}}" stroke="#222" stroke-width="1.2" opacity="{{f.fc.glO}}"></circle><circle cx="58" cy="40" r="6.8" fill="{{f.fc.glFill}}" stroke="#222" stroke-width="1.2" opacity="{{f.fc.glO}}"></circle>
+                            <path d="M48.8 39.5Q50 38 51.2 39.5M35.2 39L31 41M64.8 39L69 41" fill="none" stroke="#222" stroke-width="1.1" opacity="{{f.fc.glO}}"></path>
+                          </g>
+                          <path d="M29 30Q29 10 50 9Q71 10 71 30L84 33Q87 38 80 38L28 35Q22 33 29 30Z" fill="{{f.fc.hatC}}" opacity="{{f.fc.hatO}}"></path>
+                          <circle cx="31" cy="49" r="2.2" fill="#fff" stroke="#999" stroke-width=".5" opacity="{{f.fc.ebO}}"></circle><circle cx="69" cy="49" r="2.2" fill="#fff" stroke="#999" stroke-width=".5" opacity="{{f.fc.ebO}}"></circle>
+                          <path d="M31 51Q28 66 40 78M69 51Q72 66 60 78" fill="none" stroke="#f2f2f2" stroke-width=".9" opacity="{{f.fc.ebO}}"></path>
+                          <path d="M50 19A19 25 0 0 1 50 69Z" fill="#000" opacity="{{f.fc.shO}}"></path>
+                        </g>
+                        <rect x=".5" y=".5" width="99" height="99" fill="none" stroke="#c9c9c9"></rect>
+                      </svg></sc-if>
+                      <sc-if value="{{ f.isComb }}" hint-placeholder-val="{{ false }}"><span style="display:flex;width:100%;gap:1px;margin-top:2px"><sc-for list="{{ f.cells }}" as="c" hint-placeholder-count="8"><span style="{{c.style}}">{{c.ch}}</span></sc-for></span></sc-if>
+                      <sc-if value="{{ f.isPlain }}" hint-placeholder-val="{{ true }}"><span style="{{f.vStyle}}">{{f.v}}</span></sc-if>
+                      <sc-if value="{{ f.hasTag }}" hint-placeholder-val="{{ false }}"><span style="font-size:14px;font-weight:700">{{f.tag}}</span></sc-if>
+                    </button>
+                  </sc-if>
+                </sc-for>
+              </div>
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:72px;letter-spacing:10px;color:rgba(168,50,31,.06);transform:rotate(-24deg)" aria-hidden="true">SAMPLE</div>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:8px 0 0;font-size:12px;color:#4a5568">Fictional people and data. Training samples that follow the layout and field numbers of the current forms (DS-11, DS-5504, DS-3053, DS-5525, DS-64). They are not official forms: download the current forms from travel.state.gov.</p>
+      </div>
+    </sc-if>
+      <div style="padding:0 24px 20px;display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
+          <button onClick="{{ o.pick }}" style="{{o.style}}">
+            <span style="flex:none;width:30px;height:30px;border-radius:50%;background:#14233f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px">{{o.letter}}</span>
+            <span style="flex:1">{{o.t}}</span>
+            <sc-if value="{{ o.hasTag }}" hint-placeholder-val="{{ false }}"><span style="flex:none;font-size:13px;font-weight:700">{{o.tag}}</span></sc-if>
+          </button>
+        </sc-for>
+        <sc-if value="{{ showSubmit }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ submit }}" style="align-self:flex-start;min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#1b3a6b;color:#fff;font-size:16px;font-weight:600">📨 Submit decision</button>
+        </sc-if>
+      </div>
+      <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div style="border-top:2px solid #14233f;padding:20px 24px;background:{{fbBg}};animation:rise .35s both;position:relative">
+          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:8px">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;color:{{fbColor}}">{{fbHead}}</div>
+            <div style="border:4px solid {{fbColor}};color:{{fbColor}};font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;padding:2px 14px;border-radius:6px;animation:stamp .5s both;background:rgba(255,255,255,.6)">{{stampText}}</div>
+          </div>
+          <sc-if value="{{ ok }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+              <span style="background:#14233f;color:#fff;font-weight:700;padding:4px 12px;border-radius:20px;animation:pop .5s both">+{{lastPts}} pts</span>
+              <span style="background:#1f6a45;color:#fff;font-weight:600;padding:4px 12px;border-radius:20px;animation:pop .5s .1s both">Combo x{{mult}}</span>
+              <sc-if value="{{ lastFast }}" hint-placeholder-val="{{ false }}"><span style="background:#8a5a00;color:#fff;font-weight:600;padding:4px 12px;border-radius:20px;animation:pop .5s .2s both">Speed bonus</span></sc-if>
+            </div>
+          </sc-if>
+          <p style="margin:0 0 10px">{{cur.why}}</p>
+          <p style="margin:0 0 16px;font-size:14px">Source: <a href="{{cur.ref}}" target="_blank">travel.state.gov</a></p>
+          <button onClick="{{ next }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#14233f;color:#fff;font-size:16px;font-weight:600">{{nextLabel}}</button>
+        </div>
+      </sc-if>
+    </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isResult }}" hint-placeholder-val="{{ false }}">
+    <div style="background:#fff;border:2px solid #14233f;border-radius:12px;padding:28px;animation:rise .4s both;position:relative;overflow:hidden">
+      <sc-if value="{{ showConfetti }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;inset:0;pointer-events:none;overflow:hidden" aria-hidden="true"><sc-for list="{{ confetti }}" as="k" hint-placeholder-count="1"><span style="{{k.style}}"></span></sc-for></div></sc-if>
+      <div style="display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:12px;position:relative">
+        <div style="position:absolute;top:0;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0,rgba(255,233,168,0) 68%);animation:pulse 2.4s infinite" aria-hidden="true"></div>
+        <div style="position:relative"><svg viewBox="0 0 100 120" width="190" height="228" role="img" aria-label="{{hero.n}}" style="{{hero.svgStyle}};animation:spinIn 1s cubic-bezier(.2,1.5,.4,1) both,float 3s 1.1s ease-in-out infinite">
+  <polygon points="34,84 20,116 36,110 47,92" fill="#3b49b5" opacity="{{hero.rib}}"/><polygon points="66,84 80,116 64,110 53,92" fill="#2b3690" opacity="{{hero.rib}}"/>
+  <path d="{{hero.pd}}" fill="{{hero.fill}}" stroke="{{hero.fill}}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="{{hero.pd}}" transform="translate(10 10.8) scale(.8)" fill="rgba(0,0,0,.2)"/>
+  <circle cx="50" cy="52" r="23" fill="#fff"/><circle cx="50" cy="52" r="26.5" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="7 7.1" stroke-linecap="round"/>
+  <circle cx="50" cy="52" r="18" fill="none" stroke="{{hero.ring}}" stroke-width="2.5"/>
+  <text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-size="22">{{hero.emoji}}</text>
+  <path d="M16 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" style="transform-origin:16px 35px;animation:twinkle 2s infinite"/>
+  <path d="M84 70l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff" style="transform-origin:84px 76px;animation:twinkle 2.4s .6s infinite"/>
+  <path d="M80 14l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff" style="transform-origin:80px 20px;animation:twinkle 1.8s 1s infinite"/>
+</svg></div>
+      </div>
+      <div style="font-size:14px;font-weight:600;color:#4a5568;text-align:center">{{endLabel}}</div>
+      <h1 style="font-family:'Space Grotesk',sans-serif;font-size:36px;margin:4px 0 8px;text-align:center">{{rank}}</h1>
+      <p style="margin:0 auto 20px;font-size:17px;text-align:center;max-width:620px">{{rankMsg}}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;justify-content:center">
+        <div style="background:#f3efe4;padding:12px 18px;border-radius:8px;animation:pop .5s both"><div style="font-size:13px">✅ Correct</div><div style="font-size:28px;font-weight:700">{{right}} / {{total}}</div></div>
+        <div style="background:#f3efe4;padding:12px 18px;border-radius:8px;animation:pop .5s .1s both"><div style="font-size:13px">⭐ Score</div><div style="font-size:28px;font-weight:700">{{shown}}</div></div>
+        <div style="background:#f3efe4;padding:12px 18px;border-radius:8px;animation:pop .5s .2s both"><div style="font-size:13px">⏳ Processing delay</div><div style="font-size:28px;font-weight:700">+{{delay}} days</div></div>
+        <div style="background:#f3efe4;padding:12px 18px;border-radius:8px;animation:pop .5s .3s both"><div style="font-size:13px">🔥 Best streak</div><div style="font-size:28px;font-weight:700">{{best}}</div></div>
+        <div style="background:#e8d9a8;padding:12px 18px;border-radius:8px;animation:pop .5s .4s both"><div style="font-size:13px">✨ XP earned</div><div style="font-size:28px;font-weight:700">+{{xpGain}}</div></div>
+      </div>
+      <sc-if value="{{ lvlUp }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#14233f;color:#e8d9a8;padding:14px 18px;border-radius:8px;margin-bottom:16px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;animation:glow 1.6s 3">🎉 Level up! You are now Level {{level}} · {{levelTitle}}</div>
+      </sc-if>
+      <sc-if value="{{ hasNew }}" hint-placeholder-val="{{ false }}">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 8px">🏅 New badges unlocked</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px">
+          <sc-for list="{{ newBadges }}" as="b" hint-placeholder-count="1">
+            <div style="background:#e3f1e8;border:2px solid #1f6a45;border-radius:10px;padding:10px 16px;animation:pop .6s both;text-align:center"><svg viewBox="0 0 100 120" width="80" height="96" role="img" aria-label="{{b.n}}" style="{{b.svgStyle}}">
+  <polygon points="34,84 20,116 36,110 47,92" fill="#3b49b5" opacity="{{b.rib}}"/><polygon points="66,84 80,116 64,110 53,92" fill="#2b3690" opacity="{{b.rib}}"/>
+  <path d="{{b.pd}}" fill="{{b.fill}}" stroke="{{b.fill}}" stroke-width="6" stroke-linejoin="round"/>
+  <path d="{{b.pd}}" transform="translate(10 10.8) scale(.8)" fill="rgba(0,0,0,.2)"/>
+  <circle cx="50" cy="52" r="23" fill="#fff"/><circle cx="50" cy="52" r="26.5" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="7 7.1" stroke-linecap="round"/>
+  <circle cx="50" cy="52" r="18" fill="none" stroke="{{b.ring}}" stroke-width="2.5"/>
+  <text x="50" y="53" text-anchor="middle" dominant-baseline="central" font-size="22">{{b.emoji}}</text>
+  <path d="M16 28l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff" style="transform-origin:16px 35px;animation:twinkle 2s infinite"/>
+  <path d="M84 70l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff" style="transform-origin:84px 76px;animation:twinkle 2.4s .6s infinite"/>
+  <path d="M80 14l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="#fff" style="transform-origin:80px 20px;animation:twinkle 1.8s 1s infinite"/>
+</svg><div style="font-weight:700">{{b.n}}</div><div style="font-size:13px">{{b.d}}</div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <p style="margin:0 0 20px;font-size:15px">{{boardMsg}}</p>
+      <sc-if value="{{ hasMissed }}" hint-placeholder-val="{{ false }}">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 10px">📚 Review these before your next shift</h2>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">
+          <sc-for list="{{ missed }}" as="m" hint-placeholder-count="2">
+            <div style="border:2px solid #cdc6b0;border-radius:8px;padding:12px 16px">
+              <div style="font-weight:700">{{m.title}} <span style="font-weight:500;color:#4a5568;font-size:14px">· {{m.catName}}</span></div>
+              <div style="font-size:15px">{{m.why}}</div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <button onClick="{{ again }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#a8321f;color:#fff;font-size:16px;font-weight:600">🔁 Play again</button>
+        <button onClick="{{ goHome }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:2px solid #14233f;background:transparent;color:#14233f;font-size:16px;font-weight:600">🏆 Desk and leaderboard</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isRef }}" hint-placeholder-val="{{ false }}">
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:34px;margin:0 0 6px">Quick reference sheet</h1>
+    <p style="margin:0 0 20px;color:#3b475c">Every rule from the game in one place. Verify against travel.state.gov before relying on it.</p>
+    <div style="background:#fff;border:2px solid #1b3a6b;border-radius:8px;padding:16px 20px;margin:0 0 16px;font-size:15px">
+      <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;margin:0 0 4px">💳 Fee chart (State Department, October 2026)</div>
+      <div style="color:#3b475c;margin:0 0 10px">The counter takes credit cards only. Checks are reviewed only by the courier / 5-day service area.</div>
+      <table style="border-collapse:collapse;width:100%;max-width:720px;font-size:15px">
+        <tr style="background:#e8d9a8;text-align:left"><th style="padding:6px 10px">Applicant and form</th><th style="padding:6px 10px">Book</th><th style="padding:6px 10px">Card</th><th style="padding:6px 10px">Book + card</th></tr>
+        <tr><td style="padding:6px 10px;border-top:1px solid #cdc6b0">Adult 16+ · first time (DS-11)</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$130</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$30</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$160</td></tr>
+        <tr><td style="padding:6px 10px;border-top:1px solid #cdc6b0">Under 16 · (DS-11)</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$100</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$15</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$115</td></tr>
+        <tr><td style="padding:6px 10px;border-top:1px solid #cdc6b0">Adult renewal (DS-82)</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$130</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$30</td><td style="padding:6px 10px;border-top:1px solid #cdc6b0">$160</td></tr>
+      </table>
+      <ul style="margin:10px 0 0;padding-left:20px;line-height:1.55">
+        <li><b>Execution (acceptance) fee: $35</b> on every DS-11, paid to the acceptance facility. Not charged on a mail renewal.</li>
+        <li><b>Expedite: +$60</b>, optional. <b>1-3 day delivery: +$26.87</b>, optional, return shipping only.</li>
+        <li>The application fee is paid to the Department of State. The execution fee is a separate payment.</li>
+        <li>The chart also lists a $150 file search fee. Check the current chart for when it applies.</li>
+      </ul>
+      <div style="margin-top:8px;font-size:14px"><a href="https://travel.state.gov/content/dam/tsg_aem/passports/documents/forms-fees/Passport_Fees_OCT_2026.pdf" target="_blank">Official fee chart (PDF)</a> · <a href="https://travel.state.gov/content/travel/en/passports/how-apply/fees.html" target="_blank">travel.state.gov fees page</a>. Fees change, so confirm before relying on them.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <sc-for list="{{ allCases }}" as="m" hint-placeholder-count="6">
+        <div style="background:#fff;border:2px solid #cdc6b0;border-radius:8px;padding:14px 18px">
+          <div style="font-size:13px;font-weight:600;color:#1b3a6b">{{m.catName}}</div>
+          <div style="font-weight:700;font-size:17px">{{m.title}}</div>
+          <div style="font-size:15px">{{m.why}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  </main>
+</div>
+</template>
+<script src="config.js"></script>
+<script src="dc-mini.js"></script>
+<script src="app.js"></script>
+<script>DCMini.mount(document.getElementById('app'), document.getElementById('tpl').content, window.__Component);</script>
+</body>
+</html>
