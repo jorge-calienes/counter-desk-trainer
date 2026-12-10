@@ -215,7 +215,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
         </div>
       </section>
       <section style="flex:1 1 380px">
-        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 12px">🏆 Leaderboard</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0">🏆 Leaderboard</h2><button onClick="{{ refreshBoard }}" style="min-height:40px;padding:0 14px;border-radius:8px;border:2px solid #14233f;background:#fff;color:#14233f;font-size:14px;font-weight:600">↻ Refresh</button></div>
+        <p style="margin:0 0 10px;font-size:13px;color:#4a5568">Each person appears once, with their best score. {{boardAgo}}</p>
         <sc-if value="{{ noBoard }}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:#4a5568">No scores yet. Finish a shift to get on the board.</p></sc-if>
         <div style="display:flex;flex-direction:column;gap:6px">
           <sc-for list="{{ board }}" as="e" hint-placeholder-count="3">

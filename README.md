@@ -13,6 +13,8 @@ A static web app (no build step). Folder contents:
 
 A Supabase project named `counter-desk-trainer` was created, the `scores` table from `supabase/schema.sql` was applied, and `config.js` already holds its URL and publishable key. Nothing to do here unless you move to a different project: in that case run `schema.sql` in the SQL editor and paste the new URL and publishable (anon) key into `config.js`. Never put the `service_role` key in this folder.
 
+Leaderboard: the app shows one row per person, with their best score (names are matched ignoring capital letters and extra spaces). It reads the `leaderboard` view in `schema.sql`, which keeps the best score per name, and the page also removes duplicates itself. The board refreshes after every game, when you return to the desk, with the Refresh button, and every 45 seconds while the home screen is open.
+
 What the table allows: anyone with the link can read the top scores and add a score. Nobody can edit or delete scores from the browser. Names are not verified, and a determined person could submit a fake score, so treat the board as friendly competition, not a record.
 
 ### Saved progress (name + TDIS number)

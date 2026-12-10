@@ -70,3 +70,25 @@ end $$;
 drop trigger if exists profiles_keep_progress on public.profiles;
 create trigger profiles_keep_progress before update on public.profiles
   for each row execute function public.profiles_keep_progress();
+
+
+-- Leaderboard: one row per person (best score per name, case and spaces ignored).
+-- Blank or default "Agent" names count per device. The app reads this view.
+alter table public.scores add column if not exists player_key text
+  check (player_key is null or char_length(player_key) between 1 and 80);
+create index if not exists scores_player_key_idx on public.scores (player_key);
+
+create or replace view public.leaderboard
+with (security_invoker = true) as
+select distinct on (pk)
+  name, score, right_count, total, mode, created_at, pk as player_key
+from (
+  select s.*,
+    case when lower(btrim(s.name)) in ('agent', '')
+         then 'dev:' || coalesce(s.player_key, s.client_id)
+         else 'name:' || lower(regexp_replace(btrim(s.name), '\s+', ' ', 'g')) end as pk
+  from public.scores s
+) t
+order by pk, score desc, created_at asc;
+
+grant select on public.leaderboard to anon, authenticated;
