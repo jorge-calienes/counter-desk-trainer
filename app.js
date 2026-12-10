@@ -820,12 +820,55 @@ const CASES = [
     story: "At Window 20 you open a package. The manifest lists 8 applications, but only 7 are inside.",
     q: "What do you do?",
     o: ["Initial the manifest at 8 and carry on", "Do not initial the full count. Tell the TL, who has you fill out the discrepancy form", "Take an application from another package to fill the gap", "Send the whole package back"],
-    c: [1], why: "A package that does not match its manifest is a discrepancy. Notify the TL, who has you complete the form. Never initial a count you did not verify.", ref: U }
+    c: [1], why: "A package that does not match its manifest is a discrepancy. Notify the TL, who has you complete the form. Never initial a count you did not verify.", ref: U },
+  { id: 136, cat: 'chk', delay: 6, game: 'sort', title: "Sort the checks",
+    story: "Today is December 8, 2026. Seven check problems come through the 5-day tray.",
+    q: "Drag each problem into Can accept or Cannot accept.",
+    buckets: [{ e: '✅', t: 'Can accept' }, { e: '⛔', t: 'Cannot accept (process as zero)' }],
+    items: [{ t: 'No date written', b: 1 }, { t: 'No applicant name', b: 0 }, { t: 'No address', b: 0 }, { t: 'Dated Dec 20, 2026', b: 1 }, { t: 'Dated 90 days ago', b: 0 }, { t: 'Dated 200 days ago', b: 1 }, { t: 'Numbers and words differ', b: 1 }],
+    o: [], c: [], why: "Cannot accept: no date, forward-dated, older than 180 days, numbers and words that disagree. Can accept: a missing applicant name or address (the specialist writes them in) and a backdated check up to 180 days.", ref: U + 'how-apply/fees.html' },
+  { id: 137, cat: 'pay', delay: 5, game: 'sort', title: "Who gets which payment?",
+    story: "A 5-day application is ready to be paid. Each charge goes either to the Department of State or to the acceptance facility.",
+    q: "Drag each charge to where it is paid.",
+    buckets: [{ e: '🏛️', t: 'Department of State' }, { e: '🏢', t: 'Acceptance facility' }],
+    items: [{ t: 'Application fee', b: 0 }, { t: 'Expedite fee, $60', b: 0 }, { t: '1-3 day delivery, $26.87', b: 0 }, { t: 'Execution fee, $35', b: 1 }],
+    o: [], c: [], why: "The application fee, the expedite fee and the optional 1-3 day delivery fee are paid to the Department of State. The $35 execution fee is a separate payment to the acceptance facility and is never combined with the State payment.", ref: U + 'how-apply/fees.html' },
+  { id: 138, cat: 'pay', delay: 6, game: 'sort', title: "Match the total",
+    story: "Four customers are waiting. Each total includes the execution fee and any expedite.",
+    q: "Drag each customer to the total they owe.",
+    buckets: [{ e: '💵', t: '$165' }, { e: '💵', t: '$210' }, { e: '💵', t: '$225' }, { e: '💵', t: '$255' }],
+    items: [{ t: 'Adult first book, routine', b: 0 }, { t: 'Child book and card, 5-day', b: 1 }, { t: 'Adult first book with expedite', b: 2 }, { t: 'Adult book and card, 5-day', b: 3 }],
+    o: [], c: [], why: "Adult book routine: $130 + $35 = $165. Child book and card, 5-day: $100 + $15 + $60 + $35 = $210. Adult book with expedite: $130 + $60 + $35 = $225. Adult book and card, 5-day: $130 + $30 + $60 + $35 = $255.", ref: U + 'how-apply/fees.html' },
+  { id: 139, cat: 'cour', delay: 6, game: 'order', title: "A courier package, step by step",
+    story: "A courier package is waiting at Window 20.",
+    q: "Put the steps in the right order. Tap a step to place it, tap a placed step to take it back.",
+    steps: ["Collect the package at Window 20 (7:30am to 9:00am)", "Check the courier signed it on the manifest", "Verify the count and initial the manifest", "Prepare each application: barcode, '5 days', courier number", "Click Accept in TDIS and clip the receipts", "Batch up to 25 and log it on the Courier Tracker"],
+    o: [], c: [], why: "Take the package in at Window 20, confirm the courier's signature and the count against the manifest, prepare each application, accept it in TDIS (three receipts), then batch no more than 25 and log the batch. Follow your own SOP if its order differs.", ref: U },
+  { id: 140, cat: 'chk', delay: 6, game: 'order', title: "Check review, in order",
+    story: "You pick up a check from the 5-day tray.",
+    q: "Put your review steps in order. Tap a step to place it.",
+    steps: ["Is there a date? No date: process as zero", "Is the date in the future? Forward-dated: process as zero", "Is it older than 180 days? Too old: process as zero", "Do the numbers and words match? If not: process as zero", "Missing name or address? The specialist writes it in", "All clear: accept the check"],
+    o: [], c: [], why: "Work through the date first (present, not forward, within 180 days), then the amounts, then the fields the specialist can fill in. Only a clean check is accepted.", ref: U + 'how-apply/fees.html' },
+  { id: 141, cat: 'cour', delay: 5, game: 'memory', title: "Courier numbers memory",
+    story: "Flip the cards and pair each courier rule with its number or place.",
+    q: "Match all six pairs. Fewer misses means a better score.",
+    pairs: [["Applications per package", "Up to 12"], ["Applications per batch", "No more than 25"], ["Courier collection time", "7:30am to 9:00am"], ["Courier intake", "Window 20"], ["Where '5 days' is written", "Upper left corner"], ["Congressional courier days", "Tuesday and Thursday"]],
+    o: [], c: [], why: "Up to 12 applications per package, no more than 25 per batch, collection 7:30am to 9:00am, courier intake at Window 20, '5 days' goes in the upper left corner, and Congressional courier arrives Tuesday and Thursday (yellow batch).", ref: U },
+  { id: 142, cat: 'pay', delay: 5, game: 'memory', title: "Fee memory",
+    story: "Flip the cards and pair each fee with its amount.",
+    q: "Match all six pairs.",
+    pairs: [["Child book (under 16)", "$100"], ["Adult book", "$130"], ["Child card", "$15"], ["Adult card", "$30"], ["Execution fee", "$35"], ["Expedite fee", "$60"]],
+    o: [], c: [], why: "Child book $100, adult book $130, child card $15, adult card $30, execution fee $35 (paid to the facility), expedite $60. The 1-3 day delivery fee is $26.87.", ref: U + 'how-apply/fees.html' },
+  { id: 143, cat: 'chk', delay: 5, game: 'memory', title: "Check rules memory",
+    story: "Flip the cards and pair each check problem with what happens.",
+    q: "Match all six pairs.",
+    pairs: [["Backdated limit", "180 days"], ["No date", "Process as zero"], ["Forward-dated", "Not acceptable: future date"], ["No applicant name", "Specialist writes it"], ["No address", "Specialist writes it too"], ["Numbers differ from words", "Not acceptable: amounts disagree"]],
+    o: [], c: [], why: "Backdated up to 180 days is fine. No date is processed as zero, a forward-dated check or one whose amounts disagree cannot be accepted, and the specialist writes in a missing name or address.", ref: U + 'how-apply/fees.html' },
 ];
 // Shuffle answer order once per page load so the correct answer is not always in the same position.
 CASES.forEach(cs => { if (!cs.spot && cs.o && cs.o.length > 1) { const idx = cs.o.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; } cs.o = idx.map(i => cs.o[i]); cs.c = cs.c.map(k => idx.indexOf(k)); } });
 const CAT_NAME = {}; CATS.forEach(c => CAT_NAME[c.id] = c.e + ' ' + c.n);
-const NAMES = {1:'Maria Santos',2:'Daniel Reyes',3:'Priya Nair',4:'Omar Haddad',5:'Linda Brooks',6:'Tom Becker',7:'Amina Yusuf',8:'Carlos Mena',9:'Jessica Hall',10:'Rosa Delgado',11:'Ken Watanabe',12:'Maria Lopez',13:'Walk-in applicant',14:'Mother with child',15:'Sam Porter',16:'Nina Kowalski',17:'Ahmed Farouk',18:'Elena Petrova',19:'Grace Okafor',20:'Hector Ruiz',21:'Walter Grant',22:'Beatrice Lang',23:'Paulo Costa',24:'Sofia Marin',25:'Ana Vidal',26:'Jordan Tate',27:'Mei Lin',28:'Dean Murphy',29:'Lucille Bates',30:'Erik Solberg',31:'Yuki Tanaka',32:'Father at the window',33:'Nadia Karim',34:'Rafael Ortiz',35:'Helen Wright',36:'Isabel Moreau',37:'Tony Russo',38:'Your own desk',74:'Mr. Alvarez',75:'Customer with cash',76:'Dana Cole',77:'Marcus Bell',78:'Priya Nair',79:'Mother with child',80:'Father at the window',81:'Carlos Mena',82:'Helen Ward',83:'Maria Santos',84:'Sofia Reed',85:'Jordan Pike',86:'Cashier desk',87:'Mother with two kids',88:'Nora Hale',89:'Victor Lam',90:'Courier tray',91:'Courier tray',92:'Courier tray',93:'Courier tray',94:'Courier tray',95:'Courier tray',96:'Courier tray',97:'Courier tray',98:'Courier tray',99:'Customer with a check',100:'Courier package',101:'Courier package',102:'Courier package',103:'Courier company',104:'Courier application',105:'Courier application',106:'Courier application',107:'Courier batch',108:'Congressional courier',109:'Courier desk',110:'Courier package',111:'Courier desk',123:'Courier tray',124:'Courier tray',125:'Courier tray',126:'Courier tray',127:'Courier tray',128:'Courier tray',129:'Courier tray',130:'Courier tray',131:'Courier tray',132:'Courier tray',133:'Courier tray',134:'Courier tray',135:'Courier tray',112:'Courier driver',113:'Courier package',114:'Parent at the window',115:'Courier package',116:'Courier package',117:'Courier package',118:'Courier package',119:'Courier worksheet',120:'Courier package',121:'Courier package',122:'Window 20'};
+const NAMES = {1:'Maria Santos',2:'Daniel Reyes',3:'Priya Nair',4:'Omar Haddad',5:'Linda Brooks',6:'Tom Becker',7:'Amina Yusuf',8:'Carlos Mena',9:'Jessica Hall',10:'Rosa Delgado',11:'Ken Watanabe',12:'Maria Lopez',13:'Walk-in applicant',14:'Mother with child',15:'Sam Porter',16:'Nina Kowalski',17:'Ahmed Farouk',18:'Elena Petrova',19:'Grace Okafor',20:'Hector Ruiz',21:'Walter Grant',22:'Beatrice Lang',23:'Paulo Costa',24:'Sofia Marin',25:'Ana Vidal',26:'Jordan Tate',27:'Mei Lin',28:'Dean Murphy',29:'Lucille Bates',30:'Erik Solberg',31:'Yuki Tanaka',32:'Father at the window',33:'Nadia Karim',34:'Rafael Ortiz',35:'Helen Wright',36:'Isabel Moreau',37:'Tony Russo',38:'Your own desk',74:'Mr. Alvarez',75:'Customer with cash',76:'Dana Cole',77:'Marcus Bell',78:'Priya Nair',79:'Mother with child',80:'Father at the window',81:'Carlos Mena',82:'Helen Ward',83:'Maria Santos',84:'Sofia Reed',85:'Jordan Pike',86:'Cashier desk',87:'Mother with two kids',88:'Nora Hale',89:'Victor Lam',90:'Courier tray',91:'Courier tray',92:'Courier tray',93:'Courier tray',94:'Courier tray',95:'Courier tray',96:'Courier tray',97:'Courier tray',98:'Courier tray',99:'Customer with a check',100:'Courier package',101:'Courier package',102:'Courier package',103:'Courier company',104:'Courier application',105:'Courier application',106:'Courier application',107:'Courier batch',108:'Congressional courier',109:'Courier desk',110:'Courier package',111:'Courier desk',123:'Courier tray',124:'Courier tray',125:'Courier tray',126:'Courier tray',127:'Courier tray',128:'Courier tray',129:'Courier tray',130:'Courier tray',131:'Courier tray',132:'Courier tray',133:'Courier tray',134:'Courier tray',135:'Courier tray',136:'Check tray',137:'Cashier desk',138:'Four customers',139:'Window 20',140:'Courier tray',141:'Courier desk',142:'Cashier desk',143:'Courier tray',112:'Courier driver',113:'Courier package',114:'Parent at the window',115:'Courier package',116:'Courier package',117:'Courier package',118:'Courier package',119:'Courier worksheet',120:'Courier package',121:'Courier package',122:'Window 20'};
 const COLORS = ['#1b3a6b','#a8321f','#1f6a45','#6a3d8f','#8a5a00','#0f6b7a'];
 const BADGES = [
   { id: 'first', n: 'First Shift', d: 'Finish any shift or drill.' },
@@ -840,7 +883,7 @@ const BASE = 'display:flex;align-items:center;gap:12px;text-align:left;width:100
 const KEY = 'counterdesk.v1';
 const ROLES = [{ id: 'all', e: '🌐', n: 'All roles', d: 'Every case, mixed.' }, { id: 'greeter', e: '👋', n: 'Greeter / Check-in', d: 'Catch problems at the door, before the customer reaches the window.' },
   { id: 'agent', e: '🛂', n: 'Acceptance agent', d: 'Verify identity, citizenship evidence, photocopies and signatures.' }, { id: 'data', e: '⌨️', n: 'Data entry', d: 'Type exactly what the documents say and catch mismatches.' }, { id: 'cashier', e: '💵', n: 'Cashier', d: 'Get fees, expedite and payees right.' }, { id: 'courier', e: '📦', n: 'Courier / 5-day service', d: 'Review the checks that arrive with 5-day service packets.' }];
-const RMAP = { greeter: [88,74,75,82,83,68,69,70,71,72,73,22,1,2,3,4,5,6,7,8,19,20,21,23,24,25,26,27,28,29,32,33,39,41,45,46,48,49,50,52,55,56,58,59,60,62,63,64,65,66], cashier: [99,90,91,92,93,94,95,96,97,98,88,89,74,75,76,77,78,79,80,81,82,83,84,85,86,87,1,2,3,4,19,22,44,66], courier: [111,100,101,102,103,104,105,106,107,108,109,110,90,91,92,93,94,95,96,97,98,99], data: [11,12,13,14,15,33,34,35,36,37,40,41,42,43,47,53,54,55,56,57,60,61,62,63,67] };
+const RMAP = { greeter: [88,74,75,82,83,68,69,70,71,72,73,22,1,2,3,4,5,6,7,8,19,20,21,23,24,25,26,27,28,29,32,33,39,41,45,46,48,49,50,52,55,56,58,59,60,62,63,64,65,66], cashier: [136,137,138,140,142,143,113,114,115,116,117,118,119,120,123,124,125,126,127,128,129,130,131,132,133,134,135,99,90,91,92,93,94,95,96,97,98,88,89,74,75,76,77,78,79,80,81,82,83,84,85,86,87,1,2,3,4,19,22,44,66], courier: [136,137,138,139,140,141,142,143,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,111,100,101,102,103,104,105,106,107,108,109,110,90,91,92,93,94,95,96,97,98,99], data: [11,12,13,14,15,33,34,35,36,37,40,41,42,43,47,53,54,55,56,57,60,61,62,63,67] };
 const rolesOf = id => ['agent'].concat(Object.keys(RMAP).filter(r => RMAP[r].indexOf(id) >= 0));
 const poolIds = (role, cat) => CASES.filter(c => (role === 'all' || rolesOf(c.id).indexOf(role) >= 0) && (!cat || c.cat === cat)).map(c => c.id);
 const shuf = a => a.slice().sort(() => Math.random() - 0.5);
@@ -855,6 +898,16 @@ const RINGS = { gGold: '#f6d3b3', gSilver: '#d6d6d6', gBronze: '#cdb8ad', gBlue:
 const BEMOJI = { first: '🎟️', perfect: '💯', combo: '🔥', speed: '⚡', clean: '✅', survivor: '🛡️', eagle: '🦅', pro_svc: '💵', pro_pay: '💳', pro_chk: '🧾', pro_cour: '📦', pro_photo: '📸', pro_id: '🆔', pro_info: '📝', pro_orig: '📜' };
 const art = (i, locked, emoji) => { const sh = SHAPES[i % 3], g = locked ? 'gGray' : GR[i % GR.length];
   return { pd: sh.pd, rib: sh.rib, fill: 'url(#' + g + ')', ring: RINGS[g], emoji: locked ? '🔒' : emoji, svgStyle: locked ? 'opacity:.65;' : '' }; };
+const tMaxOf = c => c.game ? 60000 : c.multi ? 40000 : 30000;
+// Mini-games: 'sort' (drag items into boxes), 'order' (put steps in sequence), 'memory' (flip and match pairs).
+const gm = c => c.game === 'order'
+  ? { cap: 1, buckets: c.steps.map((_, i) => ({ e: String(i + 1), t: '' })), items: c.steps.map((t, i) => ({ t, b: i })) }
+  : { cap: 99, buckets: c.buckets, items: c.items };
+const initGame = c => {
+  if (!c || !c.game) return null;
+  if (c.game === 'memory') { const deck = []; c.pairs.forEach((p, i) => { deck.push({ p: i, t: p[0] }); deck.push({ p: i, t: p[1] }); }); return { deck: shuf(deck), open: [], matched: [], miss: 0, lock: false }; }
+  return { place: {}, hold: null, order: shuf(gm(c).items.map((_, i) => i)) };
+};
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -962,16 +1015,16 @@ class Component extends DCLogic {
     const q = ids.slice();
     for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = q[i]; q[i] = q[j]; q[j] = t; }
     const first = CASES.find(c => c.id === q[0]);
-    const tMax = first.multi ? 40000 : 30000;
+    const tMax = tMaxOf(first);
     this.setState({ screen: 'play', mode, cat: cat || '', queue: q, idx: 0, sel: [], done: false, ok: false, timeout: false, score: 0, streak: 0, best: 0, delay: 0,
-      hearts: 3, log: [], t: tMax, tMax, lastPts: 0, lastFast: false, fast: 0, retired: false, spotOk: 0 });
+      hearts: 3, log: [], t: tMax, tMax, lastPts: 0, lastFast: false, fast: 0, retired: false, spotOk: 0, gs: initGame(first) });
     this.beep([[440, 0.08], [660, 0.1]]);
   }
-  answer(sel, timeout) {
+  answer(sel, timeout, forced) {
     const s = this.state;
     const cur = CASES.find(c => c.id === s.queue[s.idx]);
     const norm = sel.map(i => (cur.eq && cur.eq[i] !== undefined ? cur.eq[i] : i)).filter((v, k, a) => a.indexOf(v) === k);
-    const ok = !timeout && norm.slice().sort().join(',') === cur.c.slice().sort().join(',');
+    const ok = !timeout && (forced !== undefined ? !!forced : norm.slice().sort().join(',') === cur.c.slice().sort().join(','));
     const streak = ok ? s.streak + 1 : 0;
     const mult = Math.min(4, 1 + Math.floor(streak / 3));
     const fastHit = ok && s.timerOn && s.t > s.tMax * 0.6;
@@ -1015,6 +1068,38 @@ class Component extends DCLogic {
     if (s.name && s.name.trim()) this.saveProfile(s.name, s.agentId, xp, badges);
     this.beep(s.retired ? [[300, 0.2], [220, 0.3]] : [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]]);
   }
+  curCase() { const s = this.state; return CASES.find(c => c.id === s.queue[s.idx]); }
+  gPlace(ii, bi) {
+    const s = this.state, c = this.curCase(); if (s.done || !s.gs || !c) return;
+    const m = gm(c), place = Object.assign({}, s.gs.place);
+    if (m.cap === 1) Object.keys(place).forEach(k => { if (place[k] === bi && +k !== ii) delete place[k]; });
+    place[ii] = bi; this.setState({ gs: Object.assign({}, s.gs, { place, hold: null }) });
+  }
+  gUnplace(ii) {
+    const s = this.state; if (s.done || !s.gs) return;
+    const place = Object.assign({}, s.gs.place); delete place[ii]; this.setState({ gs: Object.assign({}, s.gs, { place, hold: null }) });
+  }
+  gSubmit() {
+    const s = this.state, c = this.curCase(); if (s.done || !s.gs || !c) return;
+    const m = gm(c); if (!m.items.every((_, i) => s.gs.place[i] !== undefined)) return;
+    this.answer([], false, m.items.every((it, i) => s.gs.place[i] === it.b));
+  }
+  gFlip(ci) {
+    const s = this.state, c = this.curCase(), gs = s.gs; if (s.done || !gs || !c || gs.lock || gs.open.indexOf(ci) >= 0 || gs.matched.indexOf(ci) >= 0) return;
+    const open = gs.open.concat([ci]);
+    if (open.length < 2) { this.setState({ gs: Object.assign({}, gs, { open }) }); this.beep([[440, 0.04]]); return; }
+    const a = open[0], b = open[1];
+    if (gs.deck[a].p === gs.deck[b].p) {
+      const matched = gs.matched.concat([a, b]);
+      this.beep([[660, 0.06], [880, 0.08]]);
+      this.setState({ gs: Object.assign({}, gs, { open: [], matched }) }, () => { if (matched.length === gs.deck.length) this.answer([], false, gs.miss <= c.pairs.length); });
+    } else {
+      const idx = s.idx;
+      this.beep([[200, 0.1]]);
+      this.setState({ gs: Object.assign({}, gs, { open, miss: gs.miss + 1, lock: true }) });
+      setTimeout(() => { const st = this.state; if (st.idx === idx && !st.done && st.gs) this.setState({ gs: Object.assign({}, st.gs, { open: [], lock: false }) }); }, 900);
+    }
+  }
   flag(i) {
     if (this.state.done) return;
     const sel = this.state.sel.slice(); const k = sel.indexOf(i);
@@ -1027,7 +1112,7 @@ class Component extends DCLogic {
     const who = cur0 ? (NAMES[cur0.id] || 'Applicant') : '';
     const cur = cur0 ? Object.assign({}, cur0, { catName: CAT_NAME[cur0.cat], who, initials: who.split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase() })
       : { title: '', story: '', q: '', why: '', ref: '', catName: '', multi: false, who: '', initials: '' };
-    if (cur0 && s.hard && !s.done) { cur.title = cur0.spot ? '🔍 Document check' : '🧑‍💼 Applicant at your window'; cur.catName = '❔ Situation hidden'; cur.who = 'Walk-in applicant'; }
+    if (cur0 && s.hard && !s.done) { cur.title = cur0.game ? '🎮 Mini-game' : cur0.spot ? '🔍 Document check' : '🧑‍💼 Applicant at your window'; cur.catName = '❔ Situation hidden'; cur.who = 'Walk-in applicant'; }
     const opts = cur0 ? cur0.o.map((t, i) => {
       const picked = s.sel.indexOf(i) >= 0, right = cur0.c.indexOf(i) >= 0;
       let style = BASE + 'background:#fff;border:2px solid #cdc6b0;', tag = '';
@@ -1080,8 +1165,50 @@ class Component extends DCLogic {
     const mult = Math.min(4, 1 + Math.floor(s.streak / 3));
     const hero = [art(0, false, '🥇'), art(1, false, '🥈'), art(2, false, '🥉'), art(3, false, '📘'), art(5, true, '📚')][s.tier];
     hero.n = rank; if (s.tier === 4) { hero.svgStyle = ''; hero.emoji = '📚'; }
+    const gs = s.gs, isGame = !!(cur0 && cur0.game && gs);
+    const isMem = isGame && cur0.game === 'memory', isSort = isGame && !isMem;
+    let gtray = [], ggroups = [], gcards = [], gameHint = '', gAllPlaced = false, gMisses = 0;
+    if (isSort) {
+      const m = gm(cur0);
+      const tok = (ii, placed) => {
+        const it = m.items[ii], bi = gs.place[ii];
+        let bg = '#fff', bd = '#8a8678', tag = '';
+        if (s.done && placed) { const good = bi === it.b; bg = good ? '#e3f1e8' : '#f8e3df'; bd = good ? '#1f6a45' : '#a8321f'; tag = good ? ' ✅' : ' ❌ ' + (cur0.game === 'order' ? '(step ' + (it.b + 1) + ')' : '→ ' + (m.buckets[it.b].e || '') + ' ' + m.buckets[it.b].t); }
+        else if (gs.hold === ii) { bg = '#e8eef9'; bd = '#1b3a6b'; }
+        return { t: it.t + tag, style: 'text-align:left;min-height:44px;padding:8px 12px;border-radius:8px;font-size:15px;color:#14233f;cursor:' + (s.done ? 'default' : 'grab') + ';background:' + bg + ';border:2px solid ' + bd + ';',
+          drag: e => { this._drag = ii; if (e && e.dataTransfer) { try { e.dataTransfer.setData('text/plain', String(ii)); } catch (x) {} } },
+          pick: () => {
+            if (this.state.done) return;
+            if (placed) { this.gUnplace(ii); return; }
+            if (cur0.game === 'order') { const used = Object.keys(this.state.gs.place).map(k => this.state.gs.place[k]); const free = m.buckets.findIndex((_, k) => used.indexOf(k) < 0); if (free >= 0) this.gPlace(ii, free); }
+            else this.setState({ gs: Object.assign({}, this.state.gs, { hold: this.state.gs.hold === ii ? null : ii }) });
+          } };
+      };
+      gtray = gs.order.filter(ii => gs.place[ii] === undefined).map(ii => tok(ii, false));
+      ggroups = m.buckets.map((b, bi) => ({
+        label: (b.e ? b.e + ' ' : '') + b.t, wide: cur0.game === 'order',
+        items: gs.order.filter(ii => gs.place[ii] === bi).map(ii => tok(ii, true)),
+        style: 'flex:1 1 ' + (cur0.game === 'order' ? '100%' : '200px') + ';min-height:' + (cur0.game === 'order' ? '52px' : '110px') + ';padding:10px;border-radius:10px;border:2px dashed ' + (gs.hold !== null && !s.done ? '#1b3a6b' : '#8a8678') + ';background:' + (gs.hold !== null && !s.done ? '#eef3fb' : '#faf8f1') + ';display:flex;flex-direction:' + (cur0.game === 'order' ? 'row' : 'column') + ';gap:8px;align-items:' + (cur0.game === 'order' ? 'center' : 'stretch') + ';box-sizing:border-box;',
+        pick: () => { const h = this.state.gs && this.state.gs.hold; if (!this.state.done && h !== null && h !== undefined) this.gPlace(h, bi); },
+        drop: e => { if (e && e.preventDefault) e.preventDefault(); if (this._drag !== undefined && this._drag !== null && !this.state.done) this.gPlace(this._drag, bi); this._drag = null; } }));
+      gAllPlaced = m.items.every((_, i) => gs.place[i] !== undefined);
+      gameHint = cur0.game === 'order' ? 'Tap a step to put it in the next free slot (or drag it to a slot). Tap a placed step to take it back. Submit when every slot is filled.'
+        : 'Tap an item, then tap the box it belongs in (or drag it there). Tap a placed item to take it back. Submit when everything is placed.';
+    }
+    if (isMem) {
+      gMisses = gs.miss;
+      gcards = gs.deck.map((cd, ci) => {
+        const matched = gs.matched.indexOf(ci) >= 0, open = gs.open.indexOf(ci) >= 0 || s.done;
+        return { face: open || matched ? cd.t : '❓', style: 'min-height:84px;padding:8px;border-radius:10px;font-size:' + (open || matched ? '15px' : '28px') + ';font-weight:600;text-align:center;border:2px solid ' + (matched ? '#1f6a45' : open ? '#b27300' : '#14233f') + ';background:' + (matched ? '#e3f1e8' : open ? '#fff3d6' : '#1b3a6b') + ';color:' + (open || matched ? '#14233f' : '#fff') + ';cursor:pointer;',
+          pick: () => this.gFlip(ci) };
+      });
+      gameHint = 'Flip two cards at a time and match each pair. ' + gs.matched.length / 2 + ' of ' + cur0.pairs.length + ' matched · ' + gs.miss + ' misses.';
+    }
     const mood = s.done ? (s.ok ? '😊 Happy' : s.timeout ? '🚶 Walked away' : '😞 Frustrated') : (!s.timerOn || tp > 50) ? '🙂 Patient' : tp > 25 ? '😐 Waiting' : '😠 Losing patience';
     return {
+      isGame, isSort, isMem, gtray, ggroups, gcards, gameHint, hasTray: gtray.length > 0, showGameSubmit: isSort && !s.done, gameOver: e => { if (e && e.preventDefault) e.preventDefault(); },
+      gameSubmit: () => this.gSubmit(), trayDrop: e => { if (e && e.preventDefault) e.preventDefault(); if (this._drag !== undefined && this._drag !== null && !this.state.done) this.gUnplace(this._drag); this._drag = null; },
+      gameSubmitStyle: 'align-self:flex-start;min-height:48px;padding:0 24px;border-radius:8px;border:0;color:#fff;font-size:16px;font-weight:600;background:' + (gAllPlaced ? '#1b3a6b' : '#8a93a6'),
       docs, hasDocs: docs.length > 0, showMultiHint: !!(cur0 && cur0.multi && !cur0.spot),
       spotHint: 'Tap every field that is wrong or missing, then press Submit. If the packet is clean, submit with nothing flagged.',
       shiftN: Math.min(10, pool.length), roleDesc: ROLES.find(r => r.id === s.role).d,
@@ -1144,8 +1271,8 @@ class Component extends DCLogic {
           if (dead) this.setState({ retired: true }, () => this.finish()); else this.finish();
         } else {
           const nc = CASES.find(c => c.id === st.queue[st.idx + 1]);
-          const tMax = nc.multi ? 40000 : 30000;
-          this.setState({ idx: st.idx + 1, sel: [], done: false, ok: false, timeout: false, t: tMax, tMax });
+          const tMax = tMaxOf(nc);
+          this.setState({ idx: st.idx + 1, sel: [], done: false, ok: false, timeout: false, t: tMax, tMax, gs: initGame(nc) });
           this.beep([[392, 0.06]]);
         }
       }

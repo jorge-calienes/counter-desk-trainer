@@ -69,7 +69,7 @@
         for (var c = tplContent.firstChild; c; c = c.nextSibling) build(c, { vars: vals, parent: null }, holder);
         morphKids(root, holder);
       };
-      ['click', 'change', 'input'].forEach(function (type) {
+      ['click', 'change', 'input', 'dragstart', 'dragover', 'drop'].forEach(function (type) {
         root.addEventListener(type, function (e) {
           for (var el = e.target; el && el !== root.parentNode; el = el.parentNode) { if (el._h && typeof el._h[type] === 'function') { el._h[type](e); return; } }
         });

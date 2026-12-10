@@ -248,6 +248,37 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
         <p style="margin:8px 0 0;font-size:12px;color:#4a5568">Fictional people and data. Training samples that follow the layout and field numbers of the current forms (DS-11, DS-5504, DS-3053, DS-5525, DS-64). They are not official forms: download the current forms from travel.state.gov.</p>
       </div>
     </sc-if>
+      <sc-if value="{{ isGame }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:0 24px 16px">
+        <p style="margin:0 0 10px;font-size:14px;color:#4a5568">{{gameHint}}</p>
+        <sc-if value="{{ isSort }}" hint-placeholder-val="{{ false }}">
+          <div onDragOver="{{ gameOver }}" onDrop="{{ trayDrop }}" style="display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:10px;border-radius:10px;background:#efe9d6;margin-bottom:12px;box-sizing:border-box">
+            <sc-for list="{{ gtray }}" as="t" hint-placeholder-count="3">
+              <button draggable="true" onClick="{{ t.pick }}" onDragStart="{{ t.drag }}" style="{{t.style}}">{{t.t}}</button>
+            </sc-for>
+            <sc-if value="{{ hasTray }}" hint-placeholder-val="{{ true }}"></sc-if>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px">
+            <sc-for list="{{ ggroups }}" as="g" hint-placeholder-count="2">
+              <div onClick="{{ g.pick }}" onDragOver="{{ gameOver }}" onDrop="{{ g.drop }}" style="{{g.style}}">
+                <div style="font-weight:700;font-size:15px;min-width:90px">{{g.label}}</div>
+                <sc-for list="{{ g.items }}" as="t" hint-placeholder-count="1">
+                  <button draggable="true" onClick="{{ t.pick }}" onDragStart="{{ t.drag }}" style="{{t.style}}">{{t.t}}</button>
+                </sc-for>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ showGameSubmit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ gameSubmit }}" style="{{gameSubmitStyle}}">📨 Submit</button></sc-if>
+        </sc-if>
+        <sc-if value="{{ isMem }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
+            <sc-for list="{{ gcards }}" as="c" hint-placeholder-count="12">
+              <button onClick="{{ c.pick }}" style="{{c.style}}">{{c.face}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+      </sc-if>
       <div style="padding:0 24px 20px;display:flex;flex-direction:column;gap:10px">
         <sc-for list="{{ opts }}" as="o" hint-placeholder-count="4">
           <button onClick="{{ o.pick }}" style="{{o.style}}">
@@ -386,6 +417,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
 <script src="config.js"></script>
 <script src="dc-mini.js"></script>
 <script src="app.js"></script>
-<script>DCMini.mount(document.getElementById('app'), document.getElementById('tpl').content, window.__Component);</script>
+<script>window.__app = DCMini.mount(document.getElementById('app'), document.getElementById('tpl').content, window.__Component);</script>
 </body>
 </html>
