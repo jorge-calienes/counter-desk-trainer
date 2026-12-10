@@ -145,196 +145,196 @@ const CASES = [
   { id: 1, cat: 'svc', delay: 4, title: 'Wants the commemorative design',
     story: 'Maria is applying for a first adult passport book. She has no trips planned. She just loves the new 250th anniversary commemorative design and asks if she has to pay extra to get it.',
     q: 'How do you set up her service?',
-    o: ['Process it as routine service with no expedite fee', 'Add the $60 expedite fee so she gets it faster', 'Send her to an urgent passport agency appointment', 'Tell her she must wait until she has a trip planned'],
+    o: ["Process it as routine with no expedite fee", "Add the $60 expedite fee so the design arrives sooner", "Send her to an urgent passport agency appointment", "Ask her to wait until she has a trip planned"],
     c: [0], why: 'Choosing the commemorative design is not a reason to expedite. With no travel coming up, routine service is correct and the $60 expedite fee is optional, not required. Do not charge it by default.', ref: U + 'how-apply/fees.html' },
   { id: 2, cat: 'svc', delay: 10, title: 'Flying to Lisbon in 10 days',
     story: 'Daniel has a flight booked in 10 days and has no passport. He wants to hand in his application today and hopes it arrives in time.',
     q: 'What is the right advice?',
-    o: ['Take it as routine, it usually arrives in time', 'Add the $60 expedite fee and mail it from the acceptance facility, that is enough', 'Explain that travel within 14 days calls for an in-person appointment at a passport agency, and expedite alone is not the safe plan', 'Tell him nothing can be done'],
-    c: [2], why: 'Urgent travel (within 14 calendar days) is handled by an in-person appointment at a passport agency or center. The State Department does not recommend mailing or using an acceptance facility when travel is less than 2 to 3 weeks away. Expedite adds $60 but does not guarantee arrival in time.', ref: U + 'get-fast.html' },
+    o: ["Explain travel within 14 days needs an agency appointment; expedite alone is not enough", "Take it as routine, since most passports arrive within ten days", "Add the $60 expedite fee and mail it, which is enough for his flight", "Tell him nothing can be done and he should rebook his flight"],
+    c: [0], why: 'Urgent travel (within 14 calendar days) is handled by an in-person appointment at a passport agency or center. The State Department does not recommend mailing or using an acceptance facility when travel is less than 2 to 3 weeks away. Expedite adds $60 but does not guarantee arrival in time.', ref: U + 'get-fast.html' },
   { id: 3, cat: 'svc', delay: 5, title: 'Trip in six weeks',
     story: 'Priya travels to Mexico in about six weeks. She asks whether she needs an urgent appointment.',
     q: 'What do you tell her?',
-    o: ['Book her an urgent agency appointment', 'Routine is fine, but offer the optional $60 expedite fee if she wants faster processing', 'Tell her expedite is mandatory', 'Refuse her application until closer to travel'],
-    c: [1], why: 'Travel six weeks away is outside the 14-day urgent window, so no urgent appointment is needed. Expedite service ($60 extra) is simply an option she can choose for faster processing. Let the applicant decide.', ref: U + 'how-apply/fees.html' },
+    o: ["Routine is fine; offer the optional $60 expedite if she wants it faster", "Book her an urgent appointment at a passport agency this week", "Make her wait to apply until closer to her travel date", "Tell her the $60 expedite fee is required for travel to Mexico"],
+    c: [0], why: 'Travel six weeks away is outside the 14-day urgent window, so no urgent appointment is needed. Expedite service ($60 extra) is simply an option she can choose for faster processing. Let the applicant decide.', ref: U + 'how-apply/fees.html' },
   { id: 4, cat: 'svc', delay: 7, title: 'Needs a foreign visa',
     story: 'Omar leaves in 24 days and needs a foreign visa before he can board. He asks if he qualifies for an urgent appointment.',
     q: 'What applies here?',
-    o: ['No, urgent appointments are only within 14 days, always', 'Yes, travel within 28 days that needs a foreign visa can qualify for an in-person agency appointment', 'Yes, but only if he pays by mail', 'Only if he has already been denied a visa'],
-    c: [1], why: 'The urgent window is 14 days, extended to 28 days when a foreign visa is needed. He can book an in-person appointment at a passport agency, with proof of travel.', ref: U + 'get-fast.html' },
+    o: ["Yes, travel within 28 days that needs a foreign visa can qualify for an agency appointment", "No, urgent appointments are only for travel within 14 days, with no exceptions", "Yes, but only if he sends the application by mail rather than in person", "Only if his visa application was already denied once before"],
+    c: [0], why: 'The urgent window is 14 days, extended to 28 days when a foreign visa is needed. He can book an in-person appointment at a passport agency, with proof of travel.', ref: U + 'get-fast.html' },
   { id: 5, cat: 'photo', delay: 8, title: 'The reused photo',
     story: 'Linda brings a photo and says she used the same one from her last passport application. The print date on the back is from two years ago.',
     q: 'What do you do with the photo?',
-    o: ['Accept it, it is the same person', 'Accept it and note it for the specialist', 'Do not accept it, a new photo taken within the last 6 months is required', 'Accept it if she signs the form'],
-    c: [2], why: 'The photo must be recent, taken within the last 6 months, and show your current appearance. A reused older photo causes the application to be suspended while the applicant sends a new one.', ref: U + 'how-apply/photos.html' },
+    o: ["Reject it; a new photo taken within the last 6 months is required", "Accept it if she signs the back of the photo to confirm it is her", "Accept it, because it is the same person as in the old application", "Accept it and note the print date for the specialist to review"],
+    c: [0], why: 'The photo must be recent, taken within the last 6 months, and show your current appearance. A reused older photo causes the application to be suspended while the applicant sends a new one.', ref: U + 'how-apply/photos.html' },
   { id: 6, cat: 'photo', delay: 8, title: 'Glasses in the photo',
     story: 'Tom wears his glasses in the photo and says he always wears them. He has no medical note.',
     q: 'Your decision?',
-    o: ['Accept, glasses are fine if there is no glare', 'Do not accept, glasses are not allowed. A new photo without glasses is needed, unless a signed medical statement says they cannot be removed', 'Accept and ask him to write the reason on the application', 'Ask for a photo with tinted lenses'],
-    c: [1], why: 'Glasses are not allowed in passport photos. The only exception is when they cannot be removed for a medical reason, which needs a signed statement from a medical professional. Catch this at the counter or the application is suspended.', ref: U + 'how-apply/photos.html' },
+    o: ["Reject it; glasses are not allowed unless a signed medical statement says they cannot be removed", "Accept it if there is no glare, since he says he always wears them", "Accept it and have him write the reason on the application", "Ask for a new photo taken with lightly tinted lenses instead"],
+    c: [0], why: 'Glasses are not allowed in passport photos. The only exception is when they cannot be removed for a medical reason, which needs a signed statement from a medical professional. Catch this at the counter or the application is suspended.', ref: U + 'how-apply/photos.html' },
   { id: 7, cat: 'photo', delay: 7, title: 'Head covering, no statement',
     story: 'Amina wears a head covering for religious reasons in her photo. Her whole face is visible. She did not bring any statement.',
     q: 'What do you do?',
-    o: ['Accept the photo as is, her face is visible', 'Reject the photo, head coverings are never allowed', 'Have her sign a statement that the covering is worn daily for religious reasons and attach it to the application', 'Tell her to mail the statement later'],
-    c: [2], why: 'A head covering is allowed only for religious or medical reasons, and needs a signed statement saying it is worn daily for that reason (a medical one from a doctor). The face must still be fully visible from chin to forehead. Collect it before submitting, so the application is not suspended.', ref: U + 'how-apply/photos.html' },
+    o: ["Have her sign a statement that it is worn daily for religious reasons, and attach it", "Tell her to mail the signed statement in later, after the application", "Accept the photo as is, because her whole face is visible", "Reject the photo, because head coverings are never allowed"],
+    c: [0], why: 'A head covering is allowed only for religious or medical reasons, and needs a signed statement saying it is worn daily for that reason (a medical one from a doctor). The face must still be fully visible from chin to forehead. Collect it before submitting, so the application is not suspended.', ref: U + 'how-apply/photos.html' },
   { id: 8, cat: 'photo', delay: 6, title: 'Printed at home',
     story: 'Carlos hands you a 2x2 photo printed on plain office paper. There is a visible shadow on the left side of his face.',
     q: 'Spot every problem. Select all that apply.',
     multi: true,
-    o: ['Plain copy paper is not acceptable, it must be on photo-quality paper', 'Shadows on the face are not acceptable', 'Size 2x2 inches is correct, so the photo is fine', 'It is fine because the background looks white'],
-    c: [0, 1], why: 'Photos must be printed on matte or glossy photo-quality paper, with no shadows on the face or behind the head. The 2x2 size is only one of the requirements, so a correct size does not make the photo acceptable.', ref: U + 'how-apply/photos.html' },
+    o: ["The background looks white, so the photo is acceptable", "Plain office paper is not acceptable; it must be photo-quality paper", "Shadows on the face are not acceptable", "The 2 x 2 inch size is correct, so nothing else matters"],
+    c: [1, 2], why: 'Photos must be printed on matte or glossy photo-quality paper, with no shadows on the face or behind the head. The 2x2 size is only one of the requirements, so a correct size does not make the photo acceptable.', ref: U + 'how-apply/photos.html' },
   { id: 9, cat: 'id', delay: 9, title: 'Driver license at the window',
     story: 'Jessica gives you her driver license as her primary ID. She does not have any photocopies with her.',
     q: 'Select all the right steps.',
     multi: true,
-    o: ['Photocopy the front and back of the ID on one side of a single sheet of plain white 8.5 x 11 paper', 'Return the original ID to the applicant after checking it', 'Photocopy only the front of the license', 'Keep the original ID and attach it to the application', 'Skip the photocopy because you already looked at the ID'],
-    c: [0, 1], why: 'Applicants must submit a photocopy of the front and back of the ID, on one side of plain white paper. Without it the specialist cannot verify identity and the application is delayed. The original ID stays with the applicant.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Copy only the front of the license, since the back has no photo", "Skip the copy, because you already looked at the original ID", "Copy front and back on one side of one sheet of plain white 8.5 x 11 paper", "Return the original ID to the applicant after checking it", "Keep the original ID and attach it to the application"],
+    c: [2, 3], why: 'Applicants must submit a photocopy of the front and back of the ID, on one side of plain white paper. Without it the specialist cannot verify identity and the application is delayed. The original ID stays with the applicant.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 10, cat: 'id', delay: 6, title: 'The copy that was forgotten',
     story: 'You are about to seal Rosa\'s packet and notice there is no photocopy of her ID in it. She is still at your window.',
     q: 'What is the best move?',
-    o: ['Let it go, the specialist can look at her signature', 'Make the front and back copy now, check the original, and attach it before the application leaves', 'Ask her to mail a copy later', 'Write the license number on the form instead'],
-    c: [1], why: 'Fix gaps before the packet is sent. A missing ID copy means the specialist has to contact the applicant or suspend the case. The check at the counter is the cheapest place to catch it.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Make the front and back copy now, check the original, and attach it", "Ask her to mail a copy in later, once the application is sealed", "Let it go, because the specialist can compare her signature", "Write the license number on the form instead of making a copy"],
+    c: [0], why: 'Fix gaps before the packet is sent. A missing ID copy means the specialist has to contact the applicant or suspend the case. The check at the counter is the cheapest place to catch it.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 11, cat: 'info', delay: 9, title: 'No Social Security number',
     story: 'Ken left the SSN field blank because he does not remember it and has no card on him.',
     q: 'What should you do?',
-    o: ['Leave it blank, the specialist can find it', 'Write in zeros', 'Stop and have him complete the SSN, or if he truly has none, the required statement, before accepting', 'Take the application and ask him to call later'],
-    c: [2], why: 'An SSN is required on the application. If the applicant has never been issued one, a signed statement is needed and a fee may apply. A blank SSN delays the whole case.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Stop; he completes the SSN, or the required statement if he has none", "Leave it blank, because the specialist can look it up later", "Accept it and ask him to call in the number when he finds it", "Write in zeros, so the field is not empty on the form"],
+    c: [0], why: 'An SSN is required on the application. If the applicant has never been issued one, a signed statement is needed and a fee may apply. A blank SSN delays the whole case.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 12, cat: 'info', delay: 10, title: 'Different names on documents',
     story: 'Her driver license reads "Maria Lopez-Ruiz". Her birth certificate reads "Maria Lopez". She mentions she got married a few years ago.',
     q: 'What do you collect?',
-    o: ['Nothing extra, the names are similar enough', 'The marriage certificate as proof of the name change, original plus a photocopy', 'A new photo with her married name', 'Only a signed note explaining the difference'],
-    c: [1], why: 'When the name on the application differs from the citizenship evidence, the applicant needs a legal name change document, such as a marriage certificate or court order. Submit the original and a photocopy so the specialist can connect the names.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Collect the marriage certificate as proof of the name change, with a copy", "Collect a signed note from her explaining why the names differ", "Collect nothing, because the two names are close enough to match", "Collect a new photo showing her married name on the back"],
+    c: [0], why: 'When the name on the application differs from the citizenship evidence, the applicant needs a legal name change document, such as a marriage certificate or court order. Submit the original and a photocopy so the specialist can connect the names.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 13, cat: 'info', delay: 4, title: 'No phone number',
     story: 'The applicant left the phone number and email fields empty because they do not like getting calls.',
     q: 'What do you tell them?',
-    o: ['Fine, no one needs to contact them', 'Explain the specialist may need to reach them about a problem, and complete the contact fields', 'Use the acceptance facility phone number', 'Write N/A'],
-    c: [1], why: 'A complete phone number and email are how the specialist reaches an applicant about a missing item. With no way to reach them, a small problem can become a long delay.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Explain the specialist may need to reach them, and complete the contact fields", "Write N/A, since contact details are optional for a passport application", "Use the facility's phone number so the specialist can reach someone", "Accept it as is, because nobody ever needs to contact applicants"],
+    c: [0], why: 'A complete phone number and email are how the specialist reaches an applicant about a missing item. With no way to reach them, a small problem can become a long delay.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 14, cat: 'info', delay: 12, title: 'Child with one parent',
     story: 'A mother arrives with her 12-year-old to apply for a passport. The father is not present and has not signed anything.',
     q: 'What is needed?',
-    o: ['Her signature is enough', 'Both parents must appear in person, or the absent parent must sign the notarized statement of consent (form DS-3053) with a photocopy of that parent\'s ID', 'Mail the application and let the father sign later', 'Call the father on speaker'],
-    c: [1], why: 'For applicants under 16, both parents or guardians must consent. If one cannot appear, a notarized DS-3053 with a copy of their ID is the extra form that prevents suspension.', ref: U + 'need-passport/under-16.html' },
+    o: ["Both parents appear, or the absent parent signs a notarized DS-3053 with an ID copy", "Call the father on speaker and note his verbal consent on the form", "Accept the mother's signature alone, since she brought the child in", "Mail the application and let the father sign it at home later"],
+    c: [0], why: 'For applicants under 16, both parents or guardians must consent. If one cannot appear, a notarized DS-3053 with a copy of their ID is the extra form that prevents suspension.', ref: U + 'need-passport/under-16.html' },
   { id: 15, cat: 'info', delay: 8, title: 'Stolen passport',
     story: 'Sam says his passport was stolen last month and wants to replace it.',
     q: 'Which extra form is needed?',
-    o: ['None, treat it as a renewal', 'DS-64 (statement regarding lost or stolen passport) together with the DS-11 in person', 'A police report only', 'DS-82 by mail'],
-    c: [1], why: 'A lost or stolen passport cannot be renewed by mail. The applicant applies in person with the DS-11 and also submits the DS-64 statement.', ref: U + 'have-passport/lost-stolen.html' },
+    o: ["DS-64 (lost or stolen statement) together with a DS-11 in person", "DS-82 renewal form sent by mail with a copy of the police report", "A police report alone, filed with the facility instead of a form", "No extra form, since a stolen passport is handled like a renewal"],
+    c: [0], why: 'A lost or stolen passport cannot be renewed by mail. The applicant applies in person with the DS-11 and also submits the DS-64 statement.', ref: U + 'have-passport/lost-stolen.html' },
   { id: 16, cat: 'orig', delay: 10, title: 'Only a copy of the birth certificate',
     story: 'Nina brings a photocopy of her birth certificate and says the original is in a safe at home.',
     q: 'Can you accept this as citizenship evidence?',
-    o: ['Yes, a clear copy is acceptable', 'No, original or certified evidence is required, plus a photocopy of it', 'Yes if she signs that it is genuine', 'Yes, take a photo of it with your phone'],
-    c: [1], why: 'Citizenship evidence such as a birth certificate must be the original or a certified copy with a registrar seal. A photocopy alone is never accepted, and the case will be suspended while the applicant finds the original.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["No, original or certified evidence is required, plus a photocopy", "Yes, if she signs a statement that the copy is genuine", "Yes, because a clear photocopy is acceptable for citizenship", "Yes, if you take a photo of the document with your phone"],
+    c: [0], why: 'Citizenship evidence such as a birth certificate must be the original or a certified copy with a registrar seal. A photocopy alone is never accepted, and the case will be suspended while the applicant finds the original.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 17, cat: 'orig', delay: 7, title: 'Handing over the original',
     story: 'Ahmed gives you his certified birth certificate and marriage certificate. He asks if he gets them back at the counter.',
     q: 'Select the right actions.',
     multi: true,
-    o: ['Photocopy each document on one side of a plain 8.5 x 11 sheet', 'Record in your log which original documents were collected', 'Tell him the originals go with the application and are mailed back separately from the passport', 'Give them back after copying, the copy is enough', 'Say nothing, he will find out later'],
-    c: [0, 1, 2], why: 'Originals travel with the application so the specialist can verify them. Keep a record of what was collected, and set expectations: documents come back in a separate mailing, usually not at the same time as the passport.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Record in your log which original documents were collected", "Photocopy each document on one side of plain 8.5 x 11 paper", "Say nothing, he will find out later", "Give them back after copying, the copy is enough", "Tell him the originals go with the application and are mailed back separately from the passport"],
+    c: [0, 1, 4], why: 'Originals travel with the application so the specialist can verify them. Keep a record of what was collected, and set expectations: documents come back in a separate mailing, usually not at the same time as the passport.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 18, cat: 'orig', delay: 9, title: 'Naturalization certificate',
     story: 'Elena is a naturalized citizen. She gives you her naturalization certificate as proof of citizenship.',
     q: 'Which is right?',
-    o: ['Return it to her, only birth certificates count', 'Accept the original certificate, record it in the log, and tell her it will be mailed back separately', 'Take a photo of it and return it', 'Ask her to mail it later'],
-    c: [1], why: 'A naturalization certificate is valid citizenship evidence. Submit the original with the application, log it so nothing is lost, and tell the applicant about the separate return.', ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Accept the original, log it, and tell her it is mailed back separately", "Return it to her, because only birth certificates count as citizenship proof", "Photograph it with the work phone and hand the original back", "Ask her to mail it in later with a copy of her photo ID"],
+    c: [0], why: 'A naturalization certificate is valid citizenship evidence. Submit the original with the application, log it so nothing is lost, and tell the applicant about the separate return.', ref: U + 'need-passport/apply-in-person.html' },
   { id: 19, cat: 'svc', delay: 6, title: 'Passport card for a flight',
     story: "Grace is flying to Paris next month. To save money she asks for the passport card only, instead of the book.",
     q: "What do you explain?",
-    o: ["The card is fine, it works for any international travel", "The passport card is only for land and sea entry from Canada, Mexico, the Caribbean and Bermuda, so she needs the passport book to fly", "The card is only for children", "She must buy both, there is no option for the book alone"],
-    c: [1], why: "The passport card cannot be used for international air travel. If she flies abroad she needs the passport book (she may choose to add the card as well).", ref: U + 'how-apply/fees.html' },
+    o: ["The card is only for land and sea entry, so she needs the book to fly", "The card works for any international trip, including flights, and costs less", "She must buy both, because the book alone is not offered with a card", "The card is only issued to children and cannot be used by adults"],
+    c: [0], why: "The passport card cannot be used for international air travel. If she flies abroad she needs the passport book (she may choose to add the card as well).", ref: U + 'how-apply/fees.html' },
   { id: 20, cat: 'svc', delay: 8, title: 'Renew by mail?',
     story: "Hector wants to renew by mail. His current passport was issued when he was 14 years old. It has not expired yet.",
     q: "Is he eligible to renew by mail?",
-    o: ["Yes, as long as it has not expired", "No, a passport issued before age 16 cannot be renewed by mail. He applies in person with a DS-11", "Yes, if he adds the expedite fee", "No, he can never renew"],
-    c: [1], why: "Mail renewal requires the passport to have been issued when the applicant was 16 or older. A passport issued at 14 means a new DS-11 application in person, with all of the usual evidence and a photo.", ref: U + 'have-passport/renew.html' },
+    o: ["No, a passport issued before age 16 cannot be renewed by mail; he applies in person", "Yes, because it has not expired, he can renew by mail with a DS-82", "Yes, if he pays the $60 expedite fee to move the renewal along", "No, he can never renew and must wait for the passport to expire"],
+    c: [0], why: "Mail renewal requires the passport to have been issued when the applicant was 16 or older. A passport issued at 14 means a new DS-11 application in person, with all of the usual evidence and a photo.", ref: U + 'have-passport/renew.html' },
   { id: 21, cat: 'svc', delay: 7, title: 'The 20-year-old passport',
     story: "Walter's last passport was issued 20 years ago. He wants to just \"renew\" and brought only the old book and a new photo.",
     q: "What is the right path?",
-    o: ["Accept it as a renewal by mail", "A passport issued more than 15 years ago cannot be renewed. Treat it as a new DS-11 in person, with ID, citizenship evidence and photocopies", "Accept it as renewal if he pays expedite", "Tell him to ask a specialist by phone"],
-    c: [1], why: "Mail renewal is only for passports issued within the last 15 years. Older ones need a new in-person DS-11 application. Bring the old passport too: it is submitted with the application.", ref: U + 'have-passport/renew.html' },
+    o: ["No, it is over 15 years old, so he applies in person with a new DS-11", "Yes, he can renew by mail since he has the old book and a new photo", "Yes, but only if he pays the $60 expedite fee with the renewal", "Not sure, so tell him to call a specialist and come back another day"],
+    c: [0], why: "Mail renewal is only for passports issued within the last 15 years. Older ones need a new in-person DS-11 application. Bring the old passport too: it is submitted with the application.", ref: U + 'have-passport/renew.html' },
   { id: 22, cat: 'pay', delay: 5, title: 'Two payments, one check',
     story: "Beatrice offers a single personal check to cover everything: the passport application fee and the acceptance facility fee.",
     q: "What do you do?",
-    o: ["Accept it, the specialist will split it", "Explain that the counter takes credit cards only (no checks or money orders), and that the application fee and the execution fee are two separate payments", "Take the check and hold it until she brings a money order", "Send the check to the Department of State with the packet"],
-    c: [1], why: "The counter no longer accepts checks, money orders or cash: card payments only. The application fee (to the Department of State) and the execution fee (to the acceptance facility) are separate payments, never one combined payment.", ref: U + 'how-apply/fees.html' },
+    o: ["Explain the counter takes cards only, and the two fees are separate payments", "Accept the check and let the specialist split it between the two fees", "Send the check to the Department of State along with the packet", "Hold the check at the counter until she returns with a money order"],
+    c: [0], why: "The counter no longer accepts checks, money orders or cash: card payments only. The application fee (to the Department of State) and the execution fee (to the acceptance facility) are separate payments, never one combined payment.", ref: U + 'how-apply/fees.html' },
   { id: 23, cat: 'photo', delay: 6, title: 'Eyes half closed',
     story: "In Paulo's photo he is squinting and tilting his head. His mouth is slightly open as he talks.",
     q: "Your decision?",
-    o: ["Accept, it is clearly him", "Reject: a new photo is needed with a neutral expression or natural smile, both eyes open, facing the camera straight on", "Accept if he signs it", "Accept it for a child but not for an adult"],
-    c: [1], why: "Photos must show a neutral expression or a natural smile, both eyes open, facing the camera directly. A tilted head or half-closed eyes is a common reason for suspending the application.", ref: U + 'how-apply/photos.html' },
+    o: ["Reject it; a neutral expression with both eyes open is required", "Accept it for a child, but ask an adult to retake theirs", "Accept it, because he is clearly the person in the photo", "Accept it if he signs the back to confirm it is him"],
+    c: [0], why: "Photos must show a neutral expression or a natural smile, both eyes open, facing the camera directly. A tilted head or half-closed eyes is a common reason for suspending the application.", ref: U + 'how-apply/photos.html' },
   { id: 24, cat: 'photo', delay: 8, title: 'The filtered selfie',
     story: "Sofia printed a selfie she took on her phone. The skin looks very smooth, and the background has been swapped to white by an app.",
     q: "What do you do?",
-    o: ["Accept, the background is white", "Reject: selfies and digitally altered or filtered photos are not allowed", "Accept and write a note for the specialist", "Accept if it is on photo paper"],
-    c: [1], why: "Selfies and photos altered with filters or editing apps are not acceptable. A normal photo that shows the natural appearance is required.", ref: U + 'how-apply/photos.html' },
+    o: ["Reject it; selfies and filtered or digitally altered photos are not allowed", "Accept it, because the background is now white and plain", "Accept it if it is printed on real photo-quality paper", "Accept it and write a note on it for the specialist"],
+    c: [0], why: "Selfies and photos altered with filters or editing apps are not acceptable. A normal photo that shows the natural appearance is required.", ref: U + 'how-apply/photos.html' },
   { id: 25, cat: 'photo', delay: 6, title: 'Baby photo with a helping hand',
     story: "Ana brings her 3-month-old's photo. A parent's hand is visible holding the baby up on the left side of the picture.",
     q: "Is it acceptable?",
-    o: ["Yes, babies need support", "No: no other person or hand may appear in the photo. Retake with the baby on a plain white sheet", "Yes, if the hand is small", "No, babies do not need photos"],
-    c: [1], why: "Nobody else (including a hand) may be in the photo. For infants, lay the baby on a plain white sheet and photograph from above. A visible hand will get the photo rejected.", ref: U + 'how-apply/photos.html' },
+    o: ["No: no hand or person may appear, so retake the photo on a plain white sheet", "Yes, babies need support, so a parent's hand is allowed in the photo", "Yes, as long as the hand is small and does not cover the face", "Yes, but only for babies under six months old"],
+    c: [0], why: "Nobody else (including a hand) may be in the photo. For infants, lay the baby on a plain white sheet and photograph from above. A visible hand will get the photo rejected.", ref: U + 'how-apply/photos.html' },
   { id: 26, cat: 'photo', delay: 6, title: 'Earbuds and a cap',
     story: "Jordan's photo shows him wearing a baseball cap and wireless earbuds.",
     q: "What do you say?",
-    o: ["Fine, he looks like himself", "Not acceptable: hats and headphones or wireless devices are not allowed, unless it is a religious or medical head covering with a signed statement", "Fine, if the cap is plain", "Only the earbuds are a problem"],
-    c: [1], why: "Hats, headphones and wireless hands-free devices are not allowed. Only a religious or medical head covering is accepted, with a signed statement, and the face must be fully visible.", ref: U + 'how-apply/photos.html' },
+    o: ["Not acceptable: hats and headphones are not allowed, apart from a signed religious or medical covering", "Only the earbuds are a problem; the plain baseball cap is allowed", "Fine, because a plain cap does not hide any part of the face", "Fine, he still looks like himself and both ears are visible"],
+    c: [0], why: "Hats, headphones and wireless hands-free devices are not allowed. Only a religious or medical head covering is accepted, with a signed statement, and the face must be fully visible.", ref: U + 'how-apply/photos.html' },
   { id: 27, cat: 'photo', delay: 5, title: 'The uncut 4x6 print',
     story: "Mei hands you a 4x6 inch drugstore print that has two photos on it, still uncut.",
     q: "What is needed?",
-    o: ["Accept it as is", "Have her cut one photo to exactly 2 x 2 inches, or retake it. The photo must be 2 x 2 inches", "Staple the whole sheet", "Reject because it has two photos"],
-    c: [1], why: "The photo must be 2 x 2 inches (51 x 51 mm). An uncut print will not be accepted, so make sure it is trimmed correctly before it goes in the packet.", ref: U + 'how-apply/photos.html' },
+    o: ["Have her cut one photo to exactly 2 x 2 inches, or retake it", "Accept the uncut 4x6 print as it is, with both photos on it", "Reject it only because it has two photos on the same sheet", "Staple the whole sheet to the application for the specialist"],
+    c: [0], why: "The photo must be 2 x 2 inches (51 x 51 mm). An uncut print will not be accepted, so make sure it is trimmed correctly before it goes in the packet.", ref: U + 'how-apply/photos.html' },
   { id: 28, cat: 'id', delay: 9, title: 'Expired driver license',
     story: "Dean's driver license expired three months ago. It is his only photo ID.",
     q: "What do you do?",
-    o: ["Accept it, he is obviously the same person", "Do not accept it as primary ID. It must be valid, so ask for another acceptable ID, or the identifying witness route if he has none", "Accept it and photocopy it", "Accept it with the expedite fee"],
-    c: [1], why: "Primary ID must be current (not expired) and undamaged. An expired license is not accepted, so look for another valid ID such as a current passport or state ID.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Do not accept it as primary ID; ask for another valid ID or an identifying witness", "Accept it, but charge the expedite fee for the added verification", "Accept it and photocopy it, because it expired only three months ago", "Accept it, because he is obviously the same person in the photo"],
+    c: [0], why: "Primary ID must be current (not expired) and undamaged. An expired license is not accepted, so look for another valid ID such as a current passport or state ID.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 29, cat: 'id', delay: 10, title: 'No photo ID at all',
     story: "Lucille has no photo ID. She brought a neighbor who has known her for years.",
     q: "What form can solve this?",
-    o: ["None, she cannot apply", "DS-71, an affidavit by an identifying witness, signed in front of the acceptance agent, with the witness's valid ID and a photocopy of it", "DS-64", "DS-3053"],
-    c: [1], why: "An applicant with no acceptable ID may use an identifying witness who knows them. The witness completes form DS-71 in front of the agent and shows valid ID, with a photocopy for the packet.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["DS-71, an identifying witness affidavit signed in front of you, with the witness's ID copied", "DS-64, the lost or stolen statement, signed by her neighbor", "DS-3053, the parental consent form, signed by a witness", "None, because she cannot apply without a photo ID of her own"],
+    c: [0], why: "An applicant with no acceptable ID may use an identifying witness who knows them. The witness completes form DS-71 in front of the agent and shows valid ID, with a photocopy for the packet.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 30, cat: 'id', delay: 6, title: 'Both sides, different pages',
     story: "A trainee copied Erik's driver license front on one sheet and the back on a second sheet, using double-sided printing.",
     q: "What is wrong?",
-    o: ["Nothing, both sides are covered", "The front and back should be on one side of a single sheet of paper. Redo the copy, not duplex", "Only the front is required", "It should be in color"],
-    c: [1], why: "The copy of the ID must be front and back on one side of a single 8.5 x 11 sheet of plain white paper. Double-sided or split copies are difficult to scan and cause delays.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["It must be one side of one sheet; redo the copy without duplex", "It should be in color, so redo the copy on the color copier", "Only the front of the license is required, so the back can go", "Nothing is wrong, since both sides are covered by two sheets"],
+    c: [0], why: "The copy of the ID must be front and back on one side of a single 8.5 x 11 sheet of plain white paper. Double-sided or split copies are difficult to scan and cause delays.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 31, cat: 'id', delay: 9, title: 'Signed at home',
     story: "Yuki arrives with the DS-11 filled out and already signed at home in advance.",
     q: "What do you do?",
-    o: ["Accept it, a signature is a signature", "Do not accept the signature. The form must be signed in front of the acceptance agent, so have her sign a fresh DS-11", "Sign it yourself", "Cross out the signature and keep the form"],
-    c: [1], why: "The applicant must sign the DS-11 in your presence, after you verify identity and administer the oath. A pre-signed form is invalid and must be replaced.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Do not accept the signature; she signs a fresh DS-11 in front of you", "Cross out the signature and keep the form she brought in", "Accept it, because a signature is a signature wherever it was made", "Sign it yourself on her behalf to save time"],
+    c: [0], why: "The applicant must sign the DS-11 in your presence, after you verify identity and administer the oath. A pre-signed form is invalid and must be replaced.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 32, cat: 'info', delay: 10, title: 'Child stays in the car',
     story: "A father brings the DS-11 and the photo for his 8-year-old son, who is waiting at home. He says the form is complete.",
     q: "What is required?",
-    o: ["Accept it, the parent signed", "The child must appear in person with the parent. Applicants under 16 may not apply without being present", "Accept it with a note", "Accept it if the photo is recent"],
-    c: [1], why: "Children under 16 must appear in person with their parent or guardian, even infants. Both parents consent (or one provides DS-3053). Without the child, the application cannot be accepted.", ref: U + 'need-passport/under-16.html' },
+    o: ["The child must appear in person; under-16 applicants cannot apply without being present", "Accept it, because the photo is recent and the parent signed the form", "Accept it and add a note for the specialist about the absent child", "Accept it if the father brings a copy of the child's birth certificate"],
+    c: [0], why: "Children under 16 must appear in person with their parent or guardian, even infants. Both parents consent (or one provides DS-3053). Without the child, the application cannot be accepted.", ref: U + 'need-passport/under-16.html' },
   { id: 33, cat: 'info', delay: 8, title: 'The old passport at home',
     story: "Nadia needs a new passport and says her old passport is at home. It is valid and undamaged.",
     q: "What do you tell her?",
-    o: ["Leave it at home, she does not need it", "Her most recent passport should be submitted with the application, and she should return with it", "Photocopy it only", "Tell her to mail it later by regular mail"],
-    c: [1], why: "A previous passport that is available must be submitted with the application. It is cancelled and returned. Forgetting it can cause delays or a request for more evidence.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Her recent passport must be submitted with the application, so she returns with it", "Photocopy the old passport only and keep the original at home", "Have her mail the old passport in later by regular mail", "Leave it at home, because a valid passport is not needed"],
+    c: [0], why: "A previous passport that is available must be submitted with the application. It is cancelled and returned. Forgetting it can cause delays or a request for more evidence.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 34, cat: 'orig', delay: 10, title: 'Short-form birth certificate',
     story: "Rafael's birth certificate is a small wallet-size abstract with his name, date and place of birth. It does not list his parents.",
     q: "Can you accept it?",
-    o: ["Yes, it shows birth in the U.S.", "No. Birth evidence must show full names of the parents, so ask for the long-form (certified full) copy", "Yes if he signs", "Yes, add a note"],
-    c: [1], why: "A birth certificate used as evidence must list the applicant's full name, date and place of birth and the full names of the parents, with the registrar's seal. Short forms are a common cause of suspension.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["No, birth evidence must list the parents' full names; ask for the long-form copy", "Yes, because it shows birth in the U.S. with a date and place", "Yes, but add a note for the specialist about the missing parents", "Yes, if he signs a statement listing his parents' names"],
+    c: [0], why: "A birth certificate used as evidence must list the applicant's full name, date and place of birth and the full names of the parents, with the registrar's seal. Short forms are a common cause of suspension.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 35, cat: 'orig', delay: 8, title: 'The church marriage certificate',
     story: "Helen needs to document her name change. She hands you a decorative marriage certificate signed by her pastor.",
     q: "Is it enough?",
-    o: ["Yes, it is a marriage certificate", "No, it needs to be the certified government (civil) marriage record, with the issuing authority's seal", "Yes, if she has a photocopy", "Yes, for name changes only"],
-    c: [1], why: "A name change must be documented with a certified civil record, such as a marriage certificate issued by the government authority. Decorative or religious certificates are not accepted.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["No, it must be the certified civil record with the issuing authority's seal", "Yes, if she also brings a photocopy of the certificate", "Yes, but only for a name change and not for citizenship", "Yes, any marriage certificate signed by an officiant will do"],
+    c: [0], why: "A name change must be documented with a certified civil record, such as a marriage certificate issued by the government authority. Decorative or religious certificates are not accepted.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 36, cat: 'orig', delay: 8, title: 'Born abroad to U.S. parents',
     story: "Isabel was born abroad to U.S. citizen parents. She brings a Consular Report of Birth Abroad (FS-240).",
     q: "How do you treat it?",
-    o: ["Reject it, only U.S. birth certificates count", "Accept it as citizenship evidence: copy it, include the original, log it, and explain it will return separately", "Return it, it is not important", "Only accept a photocopy"],
-    c: [1], why: "A Consular Report of Birth Abroad is valid proof of U.S. citizenship. Treat it like any original: copy it, send the original, record it in your log and set the applicant's expectations about the separate return.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Accept it: copy it, include the original, log it, and say it returns separately", "Reject it, because only U.S. birth certificates count as citizenship proof", "Return it to her, because a consular report is not needed for citizenship", "Accept only a photocopy of it, and keep the original at home"],
+    c: [0], why: "A Consular Report of Birth Abroad is valid proof of U.S. citizenship. Treat it like any original: copy it, send the original, record it in your log and set the applicant's expectations about the separate return.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 37, cat: 'orig', delay: 9, title: 'Late-filed birth record',
     story: "Tony's birth certificate was filed when he was seven years old. The certificate shows the late filing date.",
     q: "What is the next step?",
-    o: ["Accept it, no problem", "Ask for additional early public records such as baptismal or hospital records, since it was filed more than a year after birth", "Reject the application", "Ask him to get a new copy with today's date"],
-    c: [1], why: "A birth certificate filed more than one year after birth is considered late-filed. Additional evidence such as early baptismal, hospital or school records is needed, or the case is suspended.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Ask for early records like baptismal or hospital records, since it was filed late", "Ask him for a new copy of the certificate with today's date on it", "Reject the application, because late-filed certificates are never valid", "Accept it, because a late filing date is not a problem at all"],
+    c: [0], why: "A birth certificate filed more than one year after birth is considered late-filed. Additional evidence such as early baptismal, hospital or school records is needed, or the case is suspended.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 38, cat: 'orig', delay: 7, title: 'The missing entry in the log',
     story: "At end of day you count the documents and find one original marriage certificate in the tray that is not in your log.",
     q: "Best practice?",
-    o: ["Leave it for tomorrow", "Identify which application it belongs to, record it in the log right away, attach it to the packet and tell your supervisor", "Throw it away", "Mail it to the applicant with no record"],
-    c: [1], why: "Good practice for acceptance agents is to keep an accurate record of every original document handled, so that the specialist gets it with the right application and nothing is lost. Follow your office procedure and notify your supervisor.", ref: U + 'need-passport/apply-in-person.html' },
+    o: ["Find the application it belongs to, log it, attach it, and tell your supervisor", "Throw it away, because it is not in the log and cannot be matched", "Mail it to the applicant with no record, to avoid delays", "Leave it in the tray overnight and sort it out tomorrow"],
+    c: [0], why: "Good practice for acceptance agents is to keep an accurate record of every original document handled, so that the specialist gets it with the right application and nothing is lost. Follow your office procedure and notify your supervisor.", ref: U + 'need-passport/apply-in-person.html' },
   { id: 44, cat: 'svc', delay: 7, spot: true, multi: true, title: "Cashier: fee worksheet",
     story: "A customer with a trip in five months and no request to hurry is at your window. Check the fee worksheet.",
     q: "Tap the lines that are wrong.", o: [], c: [3, 4],
@@ -513,63 +513,63 @@ const CASES = [
   { id: 74, cat: 'pay', delay: 4, title: 'Checkbook at the door',
     story: "Mr. Alvarez waits in line with his checkbook out. A friend told him that passports must be paid with a check or money order.",
     q: "What does the greeter tell him?",
-    o: ["Checks are fine if they are made out to the Department of State", "At the counter payment is by credit card only. No checks, money orders or cash, so he should have a card ready", "Tell him to go buy a money order and come back", "Say nothing, the cashier will sort it out"],
-    c: [1], why: "Payments at the counter are credit card only. Checks are handled only by the courier / 5-day service area. Telling people at the door saves them a wasted trip and keeps the line moving. Confirm the cards your office accepts with your lead.", ref: U + 'how-apply/fees.html' },
+    o: ["At the counter payment is by credit card only, so he should have a card ready", "Say nothing, because the cashier will explain the payment later", "Tell him to buy a money order and come back to the line", "Checks are fine if they are made out to the Department of State"],
+    c: [0], why: "Payments at the counter are credit card only. Checks are handled only by the courier / 5-day service area. Telling people at the door saves them a wasted trip and keeps the line moving. Confirm the cards your office accepts with your lead.", ref: U + 'how-apply/fees.html' },
   { id: 75, cat: 'pay', delay: 5, title: 'Cash and a money order',
     story: "A customer reaches the window with $200 in cash and a blank money order. His old paperwork says to pay the Department of State with a money order.",
     q: "What is correct?",
-    o: ["Take the cash for the execution fee and the money order for the application fee", "Take the money order, cash is not allowed", "Explain that the counter now takes credit cards only, so he cannot pay with cash or a money order here. Do not start the application until payment is possible", "Accept both and give change"],
-    c: [2], why: "Cash, checks and money orders are no longer accepted at this counter. Older instructions and websites may still mention them, so politely explain the counter's card-only rule before the packet is started.", ref: U + 'how-apply/fees.html' },
+    o: ["The counter takes cards only, so do not start until he has a card", "Accept both, give him change, and start the application", "Take the cash for the execution fee and the money order for the other", "Take the money order for the application fee, but refuse the cash"],
+    c: [0], why: "Cash, checks and money orders are no longer accepted at this counter. Older instructions and websites may still mention them, so politely explain the counter's card-only rule before the packet is started.", ref: U + 'how-apply/fees.html' },
   { id: 76, cat: 'pay', delay: 5, title: 'First adult passport book',
     story: "Dana is 34 and applies for her first passport book, routine service, in person.",
     q: "How much does she pay in total?",
-    o: ["$130", "$165 ($130 application fee + $35 execution fee)", "$195", "$225"],
-    c: [1], why: "Adult first-time book: $" + FEE.bookAdult + " application fee (Department of State) plus the $" + FEE.exec + " execution fee (acceptance facility) = $" + (FEE.bookAdult + FEE.exec) + ". Two payments, both by credit card at this counter.", ref: U + 'how-apply/fees.html' },
+    o: ["$165", "$130", "$195", "$225"],
+    c: [0], why: "Adult first-time book: $" + FEE.bookAdult + " application fee (Department of State) plus the $" + FEE.exec + " execution fee (acceptance facility) = $" + (FEE.bookAdult + FEE.exec) + ". Two payments, both by credit card at this counter.", ref: U + 'how-apply/fees.html' },
   { id: 77, cat: 'pay', delay: 5, title: 'Adult passport card only',
     story: "Marcus is 41, applies for his first passport card, routine service, in person.",
     q: "How much does he pay in total?",
-    o: ["$30", "$65 ($30 application fee + $35 execution fee)", "$130", "$165"],
-    c: [1], why: "Adult passport card: $" + FEE.cardAdult + " application fee plus the $" + FEE.exec + " execution fee = $" + (FEE.cardAdult + FEE.exec) + ". Remember the card is not valid for international air travel.", ref: U + 'how-apply/fees.html' },
+    o: ["$65", "$30", "$130", "$165"],
+    c: [0], why: "Adult passport card: $" + FEE.cardAdult + " application fee plus the $" + FEE.exec + " execution fee = $" + (FEE.cardAdult + FEE.exec) + ". Remember the card is not valid for international air travel.", ref: U + 'how-apply/fees.html' },
   { id: 78, cat: 'pay', delay: 6, title: 'Book and card together',
     story: "Priya, 29, asks for both a passport book and a passport card on her first application, routine service.",
     q: "How much does she pay in total?",
-    o: ["$165", "$160", "$195 ($130 + $30 application fees + $35 execution fee)", "$230"],
-    c: [2], why: "Adult book $" + FEE.bookAdult + " + adult card $" + FEE.cardAdult + " = $" + (FEE.bookAdult + FEE.cardAdult) + " in application fees, plus the single $" + FEE.exec + " execution fee = $" + (FEE.bookAdult + FEE.cardAdult + FEE.exec) + ". The execution fee is charged once per application, not once per document.", ref: U + 'how-apply/fees.html' },
+    o: ["$195", "$160", "$165", "$230"],
+    c: [0], why: "Adult book $" + FEE.bookAdult + " + adult card $" + FEE.cardAdult + " = $" + (FEE.bookAdult + FEE.cardAdult) + " in application fees, plus the single $" + FEE.exec + " execution fee = $" + (FEE.bookAdult + FEE.cardAdult + FEE.exec) + ". The execution fee is charged once per application, not once per document.", ref: U + 'how-apply/fees.html' },
   { id: 79, cat: 'pay', delay: 5, title: 'A ten-year-old needs a book',
     story: "Mom applies for her 10-year-old, first passport book, routine service.",
     q: "What is the total for the child's application?",
-    o: ["$100", "$130", "$135 ($100 application fee + $35 execution fee)", "$165"],
-    c: [2], why: "Applicants under 16 pay the lower application fee: $" + FEE.bookMinor + " for the book plus the $" + FEE.exec + " execution fee = $" + (FEE.bookMinor + FEE.exec) + ".", ref: U + 'how-apply/fees.html' },
+    o: ["$135", "$165", "$130", "$100"],
+    c: [0], why: "Applicants under 16 pay the lower application fee: $" + FEE.bookMinor + " for the book plus the $" + FEE.exec + " execution fee = $" + (FEE.bookMinor + FEE.exec) + ".", ref: U + 'how-apply/fees.html' },
   { id: 80, cat: 'pay', delay: 5, title: 'A 15-year-old passport card',
     story: "A father applies for a passport card for his 15-year-old (no book), routine service.",
     q: "What is the total?",
-    o: ["$15", "$30", "$50 ($15 application fee + $35 execution fee)", "$65"],
-    c: [2], why: "Minor (under 16) passport card: $" + FEE.cardMinor + " application fee plus the $" + FEE.exec + " execution fee = $" + (FEE.cardMinor + FEE.exec) + ".", ref: U + 'how-apply/fees.html' },
+    o: ["$50", "$65", "$30", "$15"],
+    c: [0], why: "Minor (under 16) passport card: $" + FEE.cardMinor + " application fee plus the $" + FEE.exec + " execution fee = $" + (FEE.cardMinor + FEE.exec) + ".", ref: U + 'how-apply/fees.html' },
   { id: 81, cat: 'pay', delay: 6, title: 'Adult book with expedite',
     story: "Carlos, 38, applies for a first adult passport book and chooses the optional expedite service because he wants it sooner. His trip is two months away.",
     q: "How much does he pay in total?",
-    o: ["$165", "$190", "$225 ($130 + $60 expedite + $35 execution)", "$255"],
-    c: [2], why: "$" + FEE.bookAdult + " application + $" + FEE.expedite + " expedite + $" + FEE.exec + " execution = $" + (FEE.bookAdult + FEE.expedite + FEE.exec) + ". Expedite is the customer's choice, never added by default.", ref: U + 'how-apply/fees.html' },
+    o: ["$225", "$255", "$165", "$190"],
+    c: [0], why: "$" + FEE.bookAdult + " application + $" + FEE.expedite + " expedite + $" + FEE.exec + " execution = $" + (FEE.bookAdult + FEE.expedite + FEE.exec) + ". Expedite is the customer's choice, never added by default.", ref: U + 'how-apply/fees.html' },
   { id: 82, cat: 'pay', delay: 6, title: 'Time to renew?',
     story: "Helen holds an adult passport issued 6 years ago in her current name, undamaged. She asks what she would pay to renew at your counter.",
     q: "What do you tell her?",
-    o: ["$165, the same as a first passport", "She is probably eligible to renew by mail or online with a DS-82: $130 and no $35 execution fee, so she does not need an acceptance facility", "$35 only", "$100"],
-    c: [1], why: "An eligible adult renewal pays the $" + FEE.bookAdult + " application fee only. There is no execution fee because no in-person acceptance is needed. Check eligibility first (issued in the last 15 years, at age 16 or older, in her current name or with a legal name change document).", ref: U + 'how-apply/fees.html' },
+    o: ["She may qualify for a $130 DS-82 renewal with no execution fee", "$165, the same as a first passport, with both fees", "$35 only, because the execution fee is all she pays now", "$100 at the counter, which is the renewal rate for adults"],
+    c: [0], why: "An eligible adult renewal pays the $" + FEE.bookAdult + " application fee only. There is no execution fee because no in-person acceptance is needed. Check eligibility first (issued in the last 15 years, at age 16 or older, in her current name or with a legal name change document).", ref: U + 'how-apply/fees.html' },
   { id: 83, cat: 'pay', delay: 4, title: 'Is the commemorative design extra?',
     story: "Maria asks if the 250th anniversary commemorative design costs more than the regular design on her first adult book.",
     q: "What is her total?",
-    o: ["There is an extra design fee on top of $165", "$165, the same as a standard book. The design is not a separate charge, but availability is not guaranteed", "$225, because the commemorative design is always expedited", "$130, no execution fee"],
-    c: [1], why: "Per the State Department's Passport 250 information, the commemorative book follows the standard fee schedule: $" + (FEE.bookAdult + FEE.exec) + " for a first adult book. It is not a reason to expedite, and if supplies run out she receives the standard design. Confirm the current wording on the Passport 250 page.", ref: 'https://travel.state.gov/en/passports/apply/help/security-design/passport-250.html' },
+    o: ["$165, same as a standard book; availability is not guaranteed", "$165 plus an extra design fee for the commemorative cover", "$225, because the commemorative design is always expedited", "$130, with no execution fee for the special design"],
+    c: [0], why: "Per the State Department's Passport 250 information, the commemorative book follows the standard fee schedule: $" + (FEE.bookAdult + FEE.exec) + " for a first adult book. It is not a reason to expedite, and if supplies run out she receives the standard design. Confirm the current wording on the Passport 250 page.", ref: 'https://travel.state.gov/en/passports/apply/help/security-design/passport-250.html' },
   { id: 84, cat: 'pay', delay: 6, title: 'Turned 16 last month',
     story: "Sofia turned 16 last month. She wants her first passport book, routine service, and her mother brings her in.",
     q: "Which application fee applies?",
-    o: ["The minor fee, $100, because she is not yet an adult", "The adult application fee, $130, plus the $35 execution fee = $165", "$30, she just needs a card", "No fee for teenagers"],
-    c: [1], why: "The lower application fee is for applicants under 16. Once the applicant is 16 or older, the adult fee applies: $" + FEE.bookAdult + " + $" + FEE.exec + " = $" + (FEE.bookAdult + FEE.exec) + ". Age is based on the date of application.", ref: U + 'how-apply/fees.html' },
+    o: ["The adult fee, $130 plus $35 execution, = $165", "The minor fee, $100, since she is not yet an adult", "$30, she only needs a card", "No fee for teenagers"],
+    c: [0], why: "The lower application fee is for applicants under 16. Once the applicant is 16 or older, the adult fee applies: $" + FEE.bookAdult + " + $" + FEE.exec + " = $" + (FEE.bookAdult + FEE.exec) + ". Age is based on the date of application.", ref: U + 'how-apply/fees.html' },
   { id: 85, cat: 'pay', delay: 5, title: 'Name change after 5 months',
     story: "Jordan's passport was issued five months ago. Last month she married and changed her name, and she asks whether she will be charged the full price again.",
     q: "What do you tell her?",
-    o: ["She pays the full $165 again", "A name change within one year of issue is done with a DS-5504 and no application fee, with the marriage certificate and her passport sent in", "The marriage certificate is enough, nothing needs to be sent", "She must wait until the passport expires"],
-    c: [1], why: "A passport issued less than one year ago can be updated for a legal name change with form DS-5504 at no application fee. She sends in the passport, the original or certified marriage certificate and a new photo. Verify the eligibility rules on the DS-5504 page.", ref: U + 'have-passport.html' },
+    o: ["A DS-5504 with no application fee, sending the certificate and her passport", "She pays the full $165 again, as with any new passport application", "She must wait until the passport expires before changing her name", "The marriage certificate alone is enough, so nothing needs to be mailed"],
+    c: [0], why: "A passport issued less than one year ago can be updated for a legal name change with form DS-5504 at no application fee. She sends in the passport, the original or certified marriage certificate and a new photo. Verify the eligibility rules on the DS-5504 page.", ref: U + 'have-passport.html' },
   { id: 86, cat: 'pay', delay: 7, spot: true, multi: true, title: "Cashier: the receipt",
     story: "An adult first-time book applicant, routine service, no expedite requested, is ready to pay. Review the receipt before charging the card.",
     q: "Tap the lines that are wrong.", o: [], c: [2, 3, 4],
@@ -584,13 +584,13 @@ const CASES = [
   { id: 88, cat: 'pay', delay: 6, title: 'Fast return delivery',
     story: "Nora, 30, applies for a first adult passport book, routine processing, and asks to add the 1-3 day delivery so the finished passport comes back faster.",
     q: "How much does she pay in total?",
-    o: ["$165", "$191.87 ($130 + $35 execution + $26.87 delivery)", "$225", "$251.87"],
-    c: [1], why: "1-3 day delivery is an optional $" + FEE.delivery.toFixed(2) + " charge for the return trip only. It does not speed up processing. $" + FEE.bookAdult + " + $" + FEE.exec + " + $" + FEE.delivery.toFixed(2) + " = $" + (FEE.bookAdult + FEE.exec + FEE.delivery).toFixed(2) + ".", ref: U + 'how-apply/fees.html' },
+    o: ["$191.87", "$165", "$225", "$251.87"],
+    c: [0], why: "1-3 day delivery is an optional $" + FEE.delivery.toFixed(2) + " charge for the return trip only. It does not speed up processing. $" + FEE.bookAdult + " + $" + FEE.exec + " + $" + FEE.delivery.toFixed(2) + " = $" + (FEE.bookAdult + FEE.exec + FEE.delivery).toFixed(2) + ".", ref: U + 'how-apply/fees.html' },
   { id: 89, cat: 'pay', delay: 7, title: 'Expedite plus 1-3 day delivery',
     story: "Victor, 45, needs his first adult passport book sooner. He chooses expedite service and the 1-3 day delivery, and he pays by credit card.",
     q: "How much does he pay in total?",
-    o: ["$225", "$251.87 ($130 + $60 expedite + $35 execution + $26.87 delivery)", "$191.87", "$277.87"],
-    c: [1], why: "$" + FEE.bookAdult + " application + $" + FEE.expedite + " expedite + $" + FEE.exec + " execution + $" + FEE.delivery.toFixed(2) + " delivery = $" + (FEE.bookAdult + FEE.expedite + FEE.exec + FEE.delivery).toFixed(2) + ". Expedite shortens processing and delivery shortens the return shipping: they are separate options, and both are the customer's choice.", ref: U + 'how-apply/fees.html' },
+    o: ["$251.87", "$191.87", "$225", "$277.87"],
+    c: [0], why: "$" + FEE.bookAdult + " application + $" + FEE.expedite + " expedite + $" + FEE.exec + " execution + $" + FEE.delivery.toFixed(2) + " delivery = $" + (FEE.bookAdult + FEE.expedite + FEE.exec + FEE.delivery).toFixed(2) + ". Expedite shortens processing and delivery shortens the return shipping: they are separate options, and both are the customer's choice.", ref: U + 'how-apply/fees.html' },
   { id: 90, cat: 'chk', delay: 6, spot: true, multi: true, title: "Check with no date",
     story: "A 5-day service packet arrives with this check. Today is December 8, 2026. Review it against the check rules.",
     q: "Tap every problem that stops you from accepting this check, or submit with nothing flagged if it can be accepted.", o: [], c: [903],
@@ -634,13 +634,13 @@ const CASES = [
   { id: 98, cat: 'chk', delay: 6, title: "Which checks go back?",
     story: "Four checks are in the 5-day tray today, December 8, 2026. A: no date. B: no applicant name and no address. C: dated Aug 12, 2026. D: dated Dec 20, 2026.",
     q: "Which checks can you accept?",
-    o: ["Only B and C. B needs the specialist to write the name and address, and C is 118 days old", "A and B", "All four, the specialist will fix them", "Only C and D"],
+    o: ["Only B and C", "A and B", "All four, the specialist will fix them", "Only C and D"],
     c: [0], why: "A has no date, so it cannot be accepted. D is forward-dated, so it cannot be accepted. B can be accepted: the specialist writes the missing name and address. C is backdated 118 days, within the 180-day limit, so it can be accepted.", ref: U + 'how-apply/fees.html' },
   { id: 99, cat: 'chk', delay: 5, title: "Cashier or courier, who takes the check?",
     story: "A customer at the counter hands the cashier a personal check for the application fee.",
     q: "What happens?",
-    o: ["The cashier accepts it and the courier reviews it later", "The counter takes credit cards only. Checks are handled only through the courier / 5-day service area, so the cashier asks for a card", "The cashier accepts it if it is dated today", "The cashier writes the missing date on it"],
-    c: [1], why: "At the counter payments are by credit card only. Check review is the courier / 5-day service area's job, and a cashier never fills in or fixes a missing date.", ref: U + 'how-apply/fees.html' },
+    o: ["The cashier asks for a card; checks go only through the courier area", "The cashier accepts it and lets the courier review it later", "The cashier accepts it if it is dated today and signed", "The cashier writes in the missing date and accepts it"],
+    c: [0], why: "At the counter payments are by credit card only. Check review is the courier / 5-day service area's job, and a cashier never fills in or fixes a missing date.", ref: U + 'how-apply/fees.html' },
   { id: 123, cat: 'chk', delay: 6, spot: true, multi: true, title: "Backdated 171 days",
     story: "A check in the 5-day tray. Today is December 8, 2026.",
     q: "Tap every problem that stops you from accepting this check, or submit with nothing flagged if it can be accepted.", o: [], c: [],
@@ -689,8 +689,8 @@ const CASES = [
   { id: 132, cat: 'chk', delay: 6, title: "The specialist writes it in",
     story: "A check has no applicant name and no address, but the date and amounts are fine.",
     q: "What happens?",
-    o: ["It is returned because of the blanks", "It can be accepted, and the specialist writes in the name and address", "The cashier writes in the name and address", "The courier calls the customer to fix it"],
-    c: [1], why: "Missing applicant name and missing address do not stop acceptance. The specialist writes them in, not the cashier and not the courier.", ref: U + 'how-apply/fees.html' },
+    o: ["It can be accepted; the specialist writes in the name and address", "It is returned to the courier because of the two blank fields", "The cashier writes in the name and address before it is accepted", "The courier phones the customer to fix both fields first"],
+    c: [0], why: "Missing applicant name and missing address do not stop acceptance. The specialist writes them in, not the cashier and not the courier.", ref: U + 'how-apply/fees.html' },
   { id: 133, cat: 'chk', delay: 6, title: "Count the 180 days",
     story: "Today is December 8, 2026. Four checks are dated Jun 20, Jun 5, Aug 30 and Dec 1, 2026, and none has other problems.",
     q: "Which can be accepted?",
@@ -704,28 +704,28 @@ const CASES = [
   { id: 135, cat: 'chk', delay: 6, title: "A check that cannot be accepted",
     story: "A courier package has a check with no date. The rest of the application is complete.",
     q: "What do you do with the payment?",
-    o: ["Write today's date on it", "Process the payment as zero, since no date is written", "Accept it and let the cashier date it", "Hold the whole package for a week"],
-    c: [1], why: "Nobody writes a date in. If no date is written or pre-written on the payment, process that payment as zero (courier SOP). Never fill in a date for the customer.", ref: U + 'how-apply/fees.html' },
+    o: ["Process the payment as zero, since no date is written", "Write today's date on the check so that it can be accepted", "Accept it, and let the cashier add the date later", "Hold the whole package for a week until the customer calls"],
+    c: [0], why: "Nobody writes a date in. If no date is written or pre-written on the payment, process that payment as zero (courier SOP). Never fill in a date for the customer.", ref: U + 'how-apply/fees.html' },
   { id: 100, cat: 'cour', delay: 6, title: "Name on the manifest, not in the package",
     story: "You open a courier package and tick each name against the manifest. One applicant is listed on the manifest, but the application is not physically in the package.",
     q: "What do you do?",
-    o: ["Process the rest and ignore the missing one", "Notify the TL, who will have you complete the discrepancy form", "Write the missing applicant's name on another application", "Return the whole package to the courier"],
-    c: [1], why: "If an application is listed on the manifest but is not in the package, notify the TL. Do not guess or skip it.", ref: U },
+    o: ["Notify the TL, who has you complete the discrepancy form", "Return the whole package to the courier", "Process the rest and ignore the missing one", "Write the missing name on another application"],
+    c: [0], why: "If an application is listed on the manifest but is not in the package, notify the TL. Do not guess or skip it.", ref: U },
   { id: 101, cat: 'cour', delay: 6, title: "A thirteenth application",
     story: "The courier package holds 13 applications. The manifest also lists 13.",
     q: "What is correct?",
-    o: ["Process all 13, the manifest matches", "More than the allotted 12 applications in a package: notify the TL", "Send the 13th back to the courier", "Hold the 13th until the next day"],
-    c: [1], why: "A package holds up to 12 applications. If more than that are submitted, notify the TL, who then has you fill out the form with the courier company, date received, courier employee name, your employee number and a comment such as which applicant was in the package but not on the manifest.", ref: U },
+    o: ["Notify the TL, since a package holds at most 12 applications", "Process all 13 because the manifest matches", "Send the 13th back to the courier", "Hold the 13th until the next day"],
+    c: [0], why: "A package holds up to 12 applications. If more than that are submitted, notify the TL, who then has you fill out the form with the courier company, date received, courier employee name, your employee number and a comment such as which applicant was in the package but not on the manifest.", ref: U },
   { id: 102, cat: 'cour', delay: 5, title: "A second manifest inside the package",
     story: "You remove the manifest from the outside of the package. Inside, you find another manifest.",
     q: "What do you do?",
-    o: ["Throw the second one away", "Place it at the back of the first manifest, and set both aside to be filed", "Keep the second one at your desk", "Fill in the second manifest and discard the first"],
-    c: [1], why: "Remove the manifest from the outside of the package and set it aside to be filed. If there is a second (or additional) manifest inside, place it in the back of the first manifest.", ref: U },
+    o: ["Place it behind the first manifest and file both together", "Throw the second one away, because the first one is enough", "Keep the second one at your desk until the end of the day", "Fill in the second one and discard the first manifest"],
+    c: [0], why: "Remove the manifest from the outside of the package and set it aside to be filed. If there is a second (or additional) manifest inside, place it in the back of the first manifest.", ref: U },
   { id: 103, cat: 'cour', delay: 6, title: "Handwritten application",
     story: "A courier company submits an application that was filled out by hand. A second paper is stapled to it.",
     q: "What do you do?",
-    o: ["Process the copy and discard the handwritten application", "Process the original handwritten one. The 2D bar-coded copy accompanies it, and its barcode is used to scan the application", "Process both as two separate applications", "Reject it, handwritten applications are not allowed"],
-    c: [1], why: "Review the application to make sure you are processing the original and not a copy. Some courier applications are completed by hand: a 2D bar-coded copy should accompany the handwritten one, and you scan its 2D barcode.", ref: U },
+    o: ["Process the handwritten original, scanning the 2D barcode on its copy", "Process both papers as two separate applications in the system", "Reject it, because handwritten applications are not allowed from couriers", "Process the typed copy and discard the handwritten original"],
+    c: [0], why: "Review the application to make sure you are processing the original and not a copy. Some courier applications are completed by hand: a 2D bar-coded copy should accompany the handwritten one, and you scan its 2D barcode.", ref: U },
   { id: 104, cat: 'cour', delay: 7, spot: true, multi: true, title: "Application prep",
     story: "You are preparing a 5-day courier application before processing it.",
     q: "Tap every step that was done wrong.", o: [], c: [1, 3],
@@ -734,63 +734,63 @@ const CASES = [
   { id: 105, cat: 'cour', delay: 6, title: "Which delivery type?",
     story: "In TDIS you reach the Delivery Type selection. The applicant did not pay a postal fee.",
     q: "What do you select?",
-    o: ["USPS Express Mail", "Priority Mail", "Counter pickup", "Leave it blank"],
-    c: [1], why: "Select USPS Express Mail when the postal fee was paid. If the applicant is not paying the postal fee, select Priority Mail.", ref: U },
+    o: ["Priority Mail", "USPS Express Mail", "Counter pickup", "Leave it blank"],
+    c: [0], why: "Select USPS Express Mail when the postal fee was paid. If the applicant is not paying the postal fee, select Priority Mail.", ref: U },
   { id: 106, cat: 'cour', delay: 5, title: "After you click Accept",
     story: "You finish a 5-day courier application in TDIS and click Accept.",
     q: "How many receipts print, and where do they go?",
-    o: ["One receipt, kept with the application", "Three: customer copy, acceptance, and cashier copy. The customer and cashier copies are paper-clipped on the same side as the payment", "Four, stapled to the envelope", "None, 5-day courier does not issue receipts"],
-    c: [1], why: "Accept gives three receipts: customer copy, acceptance and cashier copy. The customer and cashier copies are paper-clipped on the same side as your payment.", ref: U },
+    o: ["Three receipts: customer, acceptance and cashier, clipped on the payment side", "No receipts, because 5-day courier work does not print receipts", "Four receipts, all stapled to the courier's envelope", "One receipt, kept inside the application for the specialist"],
+    c: [0], why: "Accept gives three receipts: customer copy, acceptance and cashier copy. The customer and cashier copies are paper-clipped on the same side as your payment.", ref: U },
   { id: 107, cat: 'cour', delay: 6, title: "Batching 5-day work",
     story: "You have 30 completed 5-day courier applications ready to batch.",
     q: "What is correct?",
-    o: ["Put all 30 in one purple batch", "No more than 25 applications per batch, in a purple or white batch with a Courier tab, with the 5-day courier cover sheet on top", "Use a yellow batch", "Mix them into the counter batch"],
-    c: [1], why: "Batch 5-day courier work with no more than 25 applications per batch, in a purple or white batch with a Courier tab, with the cover sheet on top. Yellow batches are for Congressional courier. Then log the batch number, application number and time sent to the cashier office on the Courier Tracker.", ref: U },
+    o: ["No more than 25 per batch, purple or white with a Courier tab and cover sheet", "Put all 30 into one purple batch with a Courier tab", "Use a yellow batch for all of them, with the cover sheet on top", "Mix them into the counter batch to save time"],
+    c: [0], why: "Batch 5-day courier work with no more than 25 applications per batch, in a purple or white batch with a Courier tab, with the cover sheet on top. Yellow batches are for Congressional courier. Then log the batch number, application number and time sent to the cashier office on the Courier Tracker.", ref: U },
   { id: 108, cat: 'cour', delay: 7, title: "Wednesday's Congressional courier",
     story: "You are processing Congressional courier applications on a Wednesday.",
     q: "Which setup is correct?",
-    o: ["Counter Accept, ticket number 0000, Will Call date set to Tuesday, time 2:00pm, Courier selected. No '5 days' or courier number written on the application", "Mail Open, delivery type Priority Mail, Will Call Thursday", "Counter Accept, ticket number 1234, Will Call Wednesday", "Same as 5-day courier, with '5 days' in the upper left"],
+    o: ["Counter Accept, ticket 0000, Will Call Tuesday 2:00pm, Courier selected, no '5 days'", "Counter Accept, ticket 1234, Will Call Wednesday 2:00pm, Courier selected", "Mail Open, Priority Mail, Will Call Thursday, with the courier number written", "Same as 5-day courier, with '5 days' written in the upper left"],
     c: [0], why: "Congressional courier arrives Tuesday and Thursday and is in a yellow batch. Use Counter Accept, ticket number 0000, Will Call Tuesday when processing on Wednesday (Thursday when processing on Friday), time stays 2:00pm, and select Courier. Do not write '5 days' or the courier number. You receive four receipts.", ref: U },
   { id: 109, cat: 'cour', delay: 4, title: "Where do the envelopes go?",
     story: "You have emptied the courier packages. The envelopes carry applicants' names and addresses, and you have a pile of acceptance receipts.",
     q: "What do you do with them?",
-    o: ["Throw them in the regular trash", "Shred the envelopes with PII and the acceptance receipts in the shred box under your workstation", "Send them to the cashier office", "File them with the manifests"],
-    c: [1], why: "Shred all envelopes with PII and all acceptance receipts in the shred box under your workstation. Manifests are the ones that are filed.", ref: U },
+    o: ["Shred the PII envelopes and acceptance receipts in the shred box under your workstation", "Throw them in the regular trash at the end of the shift", "File them with the manifests in the cabinet for future reference", "Send them to the cashier office with the courier tracker"],
+    c: [0], why: "Shred all envelopes with PII and all acceptance receipts in the shred box under your workstation. Manifests are the ones that are filed.", ref: U },
   { id: 110, cat: 'cour', delay: 6, title: "A suspense application in the package",
     story: "A courier package contains a suspense application. Suspense items are usually listed at the bottom of the application.",
     q: "What do you do?",
-    o: ["Process it like a normal application", "Retrieve the application from the courier suspense cabinet and match the document received to it. The TL then batches them for the courier suspense team on the adjudication side", "Return it to the courier", "Hand it to the cashier"],
-    c: [1], why: "When a suspense application arrives, retrieve the application from the courier suspense cabinet and match the document with it. Once all are collected, the TL batches them and forwards them to the courier suspense team on the adjudication side.", ref: U },
+    o: ["Pull it from the suspense cabinet, match the document, and let the TL batch it", "Process it like a normal application, since the file is complete", "Return it to the courier, who will resubmit it later", "Hand it to the cashier to match against the payment"],
+    c: [0], why: "When a suspense application arrives, retrieve the application from the courier suspense cabinet and match the document with it. Once all are collected, the TL batches them and forwards them to the courier suspense team on the adjudication side.", ref: U },
   { id: 111, cat: 'cour', delay: 5, title: "Courier sign-in window",
     story: "Courier packages are taken in at Window 20. You check each one against the manifest.",
     q: "Which is correct?",
-    o: ["Take them any time and sign the manifest yourself", "Collect 5-day submissions from 7:30am to 9:00am, check that the courier signed each package on the manifest, and initial the manifest with the verified application count. File the manifests in the cabinet", "Throw the manifest away once opened", "Let the courier initial it for you"],
-    c: [1], why: "All 5-day courier work is collected daily from 7:30am to 9:00am. The authorized courier signs each package on the manifest, the employee initials it to show the package was verified against the total number of applications, and all manifests are filed in the cabinet for future reference.", ref: U },
+    o: ["Collect from 7:30am to 9:00am, check the signature, initial the count, file the manifest", "Take packages any time, and sign the manifest yourself afterwards", "Throw the manifest away once the package has been opened", "Let the courier initial the manifest for you before leaving"],
+    c: [0], why: "All 5-day courier work is collected daily from 7:30am to 9:00am. The authorized courier signs each package on the manifest, the employee initials it to show the package was verified against the total number of applications, and all manifests are filed in the cabinet for future reference.", ref: U },
   { id: 112, cat: 'cour', delay: 4, title: "Where is courier intake?",
     story: "A courier driver walks into the lobby with two packages of applications and asks where to drop them off.",
     q: "Where do you send the driver?",
-    o: ["Any open window, the next available agent will take them", "Window 20, where courier intake is accepted", "The cashier office, which opens the packages", "Leave them with the greeter at check-in"],
-    c: [1], why: "Courier intake is accepted at Window 20. Packages are not dropped at random windows or with the greeter, because each one has to be checked against its manifest and signed for.", ref: U },
+    o: ["Window 20, where courier intake is accepted", "The cashier office, which opens the packages", "The greeter at check-in", "Any open window, the next agent takes them"],
+    c: [0], why: "Courier intake is accepted at Window 20. Packages are not dropped at random windows or with the greeter, because each one has to be checked against its manifest and signed for.", ref: U },
   { id: 113, cat: 'cour', delay: 6, title: "Child book and card, 5-day",
     story: "A courier package contains an application for a 10-year-old who wants both a passport book and a passport card. The service is 5-day (expedited), no 1-3 day delivery.",
     q: "What is the total owed, execution fee included?",
-    o: ["$115", "$175", "$210 ($100 + $15 + $60 expedite + $35 execution)", "$245"],
-    c: [2], why: "Under 16, book and card together: $" + (FEE.bookMinor + FEE.cardMinor) + " application fee, plus $" + FEE.expedite + " expedite for 5-day service, plus the $" + FEE.exec + " execution fee = $" + (FEE.bookMinor + FEE.cardMinor + FEE.expedite + FEE.exec) + ". It is one application with both boxes checked.", ref: U + 'how-apply/fees.html' },
+    o: ["$210", "$175", "$115", "$245"],
+    c: [0], why: "Under 16, book and card together: $" + (FEE.bookMinor + FEE.cardMinor) + " application fee, plus $" + FEE.expedite + " expedite for 5-day service, plus the $" + FEE.exec + " execution fee = $" + (FEE.bookMinor + FEE.cardMinor + FEE.expedite + FEE.exec) + ". It is one application with both boxes checked.", ref: U + 'how-apply/fees.html' },
   { id: 114, cat: 'cour', delay: 7, title: "Which payment goes where?",
     story: "The same 10-year-old's package needs a book and a card with 5-day service. The parent asks how the money is split.",
     q: "What is the amount for the payment to the Department of State, and what is paid separately?",
-    o: ["$210 to the Department of State, nothing separate", "$175 ($100 + $15 + $60 expedite) to the Department of State, and the $35 execution fee paid separately to the facility", "$115 to the Department of State, and $95 to the facility", "$145 to the Department of State, and $65 to the facility"],
-    c: [1], why: "The State Department payment is the application fee plus the expedite fee: $" + (FEE.bookMinor + FEE.cardMinor + FEE.expedite) + ". The $" + FEE.exec + " execution fee is a separate payment to the acceptance facility and is never combined with the State payment.", ref: U + 'how-apply/fees.html' },
+    o: ["$175 to the Department of State, and the $35 execution fee separately to the facility", "$210 to the Department of State, with nothing paid separately", "$145 to the Department of State, and $65 to the facility", "$115 to the Department of State, and $95 to the facility"],
+    c: [0], why: "The State Department payment is the application fee plus the expedite fee: $" + (FEE.bookMinor + FEE.cardMinor + FEE.expedite) + ". The $" + FEE.exec + " execution fee is a separate payment to the acceptance facility and is never combined with the State payment.", ref: U + 'how-apply/fees.html' },
   { id: 115, cat: 'cour', delay: 6, title: "Adult book and card, 5-day",
     story: "A 34-year-old applying for the first time wants a book and a card with 5-day service.",
     q: "What is the total owed, execution fee included?",
-    o: ["$160", "$220", "$255 ($130 + $30 + $60 expedite + $35 execution)", "$290"],
-    c: [2], why: "Adult book and card: $" + (FEE.bookAdult + FEE.cardAdult) + " application fee, $" + FEE.expedite + " expedite and $" + FEE.exec + " execution = $" + (FEE.bookAdult + FEE.cardAdult + FEE.expedite + FEE.exec) + ".", ref: U + 'how-apply/fees.html' },
+    o: ["$255", "$290", "$160", "$220"],
+    c: [0], why: "Adult book and card: $" + (FEE.bookAdult + FEE.cardAdult) + " application fee, $" + FEE.expedite + " expedite and $" + FEE.exec + " execution = $" + (FEE.bookAdult + FEE.cardAdult + FEE.expedite + FEE.exec) + ".", ref: U + 'how-apply/fees.html' },
   { id: 116, cat: 'cour', delay: 6, title: "Child book with 1-3 day delivery",
     story: "A 7-year-old's package is for a passport book only, 5-day service, and the parent also paid for the 1-3 day delivery.",
     q: "What is the total owed, execution fee included?",
-    o: ["$160", "$195", "$221.87 ($100 + $60 expedite + $26.87 delivery + $35 execution)", "$247.87"],
-    c: [2], why: "$" + FEE.bookMinor + " minor book fee + $" + FEE.expedite + " expedite + $" + FEE.delivery.toFixed(2) + " delivery + $" + FEE.exec + " execution = $" + (FEE.bookMinor + FEE.expedite + FEE.delivery + FEE.exec).toFixed(2) + ". The delivery fee is only for the return shipping.", ref: U + 'how-apply/fees.html' },
+    o: ["$221.87", "$247.87", "$195", "$160"],
+    c: [0], why: "$" + FEE.bookMinor + " minor book fee + $" + FEE.expedite + " expedite + $" + FEE.delivery.toFixed(2) + " delivery + $" + FEE.exec + " execution = $" + (FEE.bookMinor + FEE.expedite + FEE.delivery + FEE.exec).toFixed(2) + ". The delivery fee is only for the return shipping.", ref: U + 'how-apply/fees.html' },
   { id: 117, cat: 'cour', delay: 6, title: "Turned 16 last month, 5-day",
     story: "A package holds a first passport book application for a girl who turned 16 last month. Service is 5-day.",
     q: "Which fee applies and what is the total?",
@@ -799,8 +799,8 @@ const CASES = [
   { id: 118, cat: 'cour', delay: 6, title: "Adult renewal in a courier package",
     story: "A DS-82 renewal for an adult book and card arrives in a 5-day package.",
     q: "What is the total owed?",
-    o: ["$255, with the $35 execution fee", "$220 ($130 + $30 + $60 expedite) and no execution fee", "$160", "$190"],
-    c: [1], why: "A DS-82 renewal has no execution fee because no in-person acceptance is needed: $" + (FEE.bookAdult + FEE.cardAdult) + " + $" + FEE.expedite + " expedite = $" + (FEE.bookAdult + FEE.cardAdult + FEE.expedite) + ".", ref: U + 'how-apply/fees.html' },
+    o: ["$220, with no execution fee", "$255, with the $35 execution fee", "$160, with no expedite fee", "$190, with the card fee left out"],
+    c: [0], why: "A DS-82 renewal has no execution fee because no in-person acceptance is needed: $" + (FEE.bookAdult + FEE.cardAdult) + " + $" + FEE.expedite + " expedite = $" + (FEE.bookAdult + FEE.cardAdult + FEE.expedite) + ".", ref: U + 'how-apply/fees.html' },
   { id: 119, cat: 'cour', delay: 7, spot: true, multi: true, title: "Fee worksheet: child book and card",
     story: "A 12-year-old's 5-day package asks for a book and a card. Review the worksheet the courier attached.",
     q: "Tap every line that is wrong.", o: [], c: [0, 4],
@@ -814,13 +814,13 @@ const CASES = [
   { id: 121, cat: 'cour', delay: 5, title: "Book and card: one application or two?",
     story: "A courier submits one DS-11 for a child with both the book and card boxes checked. A coworker says it needs two applications.",
     q: "What is correct?",
-    o: ["Two applications are needed, one per product", "One application with both boxes checked covers both. The fees are added together", "Process the book now and ask for the card later", "Reject it as incomplete"],
-    c: [1], why: "A book and a card can be requested on one application. Check both boxes, then add the application fees together and apply the expedite and execution fees as usual.", ref: U },
+    o: ["One application with both boxes checked covers both, and the fees add together", "Two applications are needed, one for the book and one for the card", "Process the book now and ask for the card application later", "Reject it as incomplete and send it back to the courier"],
+    c: [0], why: "A book and a card can be requested on one application. Check both boxes, then add the application fees together and apply the expedite and execution fees as usual.", ref: U },
   { id: 122, cat: 'cour', delay: 6, title: "Fewer applications than the manifest",
     story: "At Window 20 you open a package. The manifest lists 8 applications, but only 7 are inside.",
     q: "What do you do?",
-    o: ["Initial the manifest at 8 and carry on", "Do not initial the full count. Tell the TL, who has you fill out the discrepancy form", "Take an application from another package to fill the gap", "Send the whole package back"],
-    c: [1], why: "A package that does not match its manifest is a discrepancy. Notify the TL, who has you complete the form. Never initial a count you did not verify.", ref: U },
+    o: ["Do not initial the full count; tell the TL, who has you fill out the form", "Initial the manifest at 8, then carry on with the seven you have", "Take an application from another package to fill the gap", "Send the whole package back to the courier company"],
+    c: [0], why: "A package that does not match its manifest is a discrepancy. Notify the TL, who has you complete the form. Never initial a count you did not verify.", ref: U },
   { id: 136, cat: 'chk', delay: 6, game: 'sort', title: "Sort the checks",
     story: "Today is December 8, 2026. Seven check problems come through the 5-day tray.",
     q: "Drag each problem into Can accept or Cannot accept.",
@@ -864,11 +864,111 @@ const CASES = [
     q: "Match all six pairs.",
     pairs: [["Backdated limit", "180 days"], ["No date", "Process as zero"], ["Forward-dated", "Not acceptable: future date"], ["No applicant name", "Specialist writes it"], ["No address", "Specialist writes it too"], ["Numbers differ from words", "Not acceptable: amounts disagree"]],
     o: [], c: [], why: "Backdated up to 180 days is fine. No date is processed as zero, a forward-dated check or one whose amounts disagree cannot be accepted, and the specialist writes in a missing name or address.", ref: U + 'how-apply/fees.html' },
+  { id: 150, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "The counter accepts personal checks for the execution fee.", q: "True or false?", o: ["True", "False"], c: [1], why: "The counter takes credit cards only. Checks are reviewed only by the courier / 5-day area.", ref: U },
+  { id: 151, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "The adult passport book application fee is $130.", q: "True or false?", o: ["True", "False"], c: [0], why: "Adult book application fee is $130 (the $35 execution fee is separate).", ref: U },
+  { id: 152, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "The execution fee on a DS-11 is $35.", q: "True or false?", o: ["True", "False"], c: [0], why: "Every DS-11 carries a $35 execution fee, paid to the acceptance facility.", ref: U },
+  { id: 153, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "An eligible adult DS-82 renewal pays a $35 execution fee.", q: "True or false?", o: ["True", "False"], c: [1], why: "A DS-82 renewal has no execution fee because no in-person acceptance is needed.", ref: U },
+  { id: 154, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "Expedite service costs $60 extra.", q: "True or false?", o: ["True", "False"], c: [0], why: "Expedite is $60 and is the customer's choice (5-day courier work always includes it).", ref: U },
+  { id: 155, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "The passport book application fee for a child under 16 is $100.", q: "True or false?", o: ["True", "False"], c: [0], why: "Under 16: $100 for the book, $15 for the card.", ref: U },
+  { id: 156, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "The 1-3 day delivery fee is $26.87 and speeds up processing.", q: "True or false?", o: ["True", "False"], c: [1], why: "The $26.87 delivery fee only speeds up the return shipping. It does not speed up processing.", ref: U },
+  { id: 157, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "The application fee and the execution fee are paid to the same place.", q: "True or false?", o: ["True", "False"], c: [1], why: "The application fee goes to the Department of State; the execution fee goes to the acceptance facility.", ref: U },
+  { id: 158, cat: "pay", delay: 3, quick: true, title: "Quick call", story: "A 16-year-old pays the minor book fee of $100.", q: "True or false?", o: ["True", "False"], c: [1], why: "From age 16 the adult fee of $130 applies.", ref: U },
+  { id: 159, cat: "chk", delay: 3, quick: true, title: "Quick call", story: "A check with no date can be accepted.", q: "True or false?", o: ["True", "False"], c: [1], why: "No date: cannot accept; process the payment as zero.", ref: U },
+  { id: 160, cat: "chk", delay: 3, quick: true, title: "Quick call", story: "A check with no applicant name can be accepted and the specialist writes the name in.", q: "True or false?", o: ["True", "False"], c: [0], why: "A missing applicant name does not stop acceptance.", ref: U },
+  { id: 161, cat: "chk", delay: 3, quick: true, title: "Quick call", story: "A check dated tomorrow can be accepted.", q: "True or false?", o: ["True", "False"], c: [1], why: "A forward-dated check cannot be accepted.", ref: U },
+  { id: 162, cat: "chk", delay: 3, quick: true, title: "Quick call", story: "A check backdated 100 days can be accepted.", q: "True or false?", o: ["True", "False"], c: [0], why: "Backdated checks can be accepted up to 180 days.", ref: U },
+  { id: 163, cat: "chk", delay: 3, quick: true, title: "Quick call", story: "A check backdated 200 days can be accepted.", q: "True or false?", o: ["True", "False"], c: [1], why: "Past 180 days the check is too old.", ref: U },
+  { id: 164, cat: "chk", delay: 3, quick: true, title: "Quick call", story: "If the numbers and the words on a check disagree, it can still be accepted.", q: "True or false?", o: ["True", "False"], c: [1], why: "The numerical and written amounts must match, or it cannot be accepted.", ref: U },
+  { id: 165, cat: "chk", delay: 3, quick: true, title: "Quick call", story: "A check with no address can be accepted and the specialist writes the address in.", q: "True or false?", o: ["True", "False"], c: [0], why: "A missing address does not stop acceptance.", ref: U },
+  { id: 166, cat: "cour", delay: 3, quick: true, title: "Quick call", story: "A courier package holds up to 12 applications.", q: "True or false?", o: ["True", "False"], c: [0], why: "Up to 12 per package; more than that goes to the TL.", ref: U },
+  { id: 167, cat: "cour", delay: 3, quick: true, title: "Quick call", story: "A courier batch holds up to 25 applications.", q: "True or false?", o: ["True", "False"], c: [0], why: "No more than 25 applications per batch.", ref: U },
+  { id: 168, cat: "cour", delay: 3, quick: true, title: "Quick call", story: "Courier intake is accepted at Window 20.", q: "True or false?", o: ["True", "False"], c: [0], why: "Courier intake is accepted at Window 20.", ref: U },
+  { id: 169, cat: "cour", delay: 3, quick: true, title: "Quick call", story: "A yellow batch is used for 5-day courier work.", q: "True or false?", o: ["True", "False"], c: [1], why: "Yellow is for Congressional courier. 5-day work goes in a purple or white batch.", ref: U },
+  { id: 170, cat: "cour", delay: 3, quick: true, title: "Quick call", story: "'5 days' is written in the lower right corner of a 5-day courier application.", q: "True or false?", o: ["True", "False"], c: [1], why: "'5 days' is written in the upper left corner.", ref: U },
+  { id: 171, cat: "cour", delay: 3, quick: true, title: "Quick call", story: "Envelopes with PII and acceptance receipts are shredded.", q: "True or false?", o: ["True", "False"], c: [0], why: "Shred envelopes with PII and acceptance receipts in the shred box under your workstation.", ref: U },
+  { id: 172, cat: "cour", delay: 3, quick: true, title: "Quick call", story: "Manifests are shredded once the package has been checked.", q: "True or false?", o: ["True", "False"], c: [1], why: "Manifests are initialed and filed in the cabinet, not shredded.", ref: U },
+  { id: 173, cat: "photo", delay: 3, quick: true, title: "Quick call", story: "A passport photo must be 2 x 2 inches.", q: "True or false?", o: ["True", "False"], c: [0], why: "Photos must be exactly 2 x 2 inches.", ref: U },
+  { id: 174, cat: "photo", delay: 3, quick: true, title: "Quick call", story: "A photo taken 8 months ago is acceptable.", q: "True or false?", o: ["True", "False"], c: [1], why: "The photo must have been taken within the last 6 months.", ref: U },
+  { id: 175, cat: "photo", delay: 3, quick: true, title: "Quick call", story: "Eyeglasses are allowed in a passport photo.", q: "True or false?", o: ["True", "False"], c: [1], why: "Glasses are not allowed unless a signed medical statement says they cannot be removed.", ref: U },
+  { id: 176, cat: "id", delay: 3, quick: true, title: "Quick call", story: "The front and back of the ID go on one side of a single sheet.", q: "True or false?", o: ["True", "False"], c: [0], why: "Copy front and back on one side of one sheet of plain white 8.5 x 11 paper.", ref: U },
+  { id: 177, cat: "info", delay: 3, quick: true, title: "Quick call", story: "Applicants under 16 may apply without being present.", q: "True or false?", o: ["True", "False"], c: [1], why: "Applicants under 16 must appear in person.", ref: U },
+  { id: 178, cat: "orig", delay: 3, quick: true, title: "Quick call", story: "A photocopy of a birth certificate is enough as citizenship evidence.", q: "True or false?", o: ["True", "False"], c: [1], why: "Original or certified evidence is required, plus a photocopy.", ref: U },
+  { id: 179, cat: "id", delay: 3, quick: true, title: "Quick call", story: "An expired driver license is acceptable primary ID.", q: "True or false?", o: ["True", "False"], c: [1], why: "Primary ID must be valid.", ref: U },
+  { id: 180, cat: "id", delay: 3, quick: true, title: "Quick call", story: "Form DS-71 is used when an applicant has no photo ID and needs an identifying witness.", q: "True or false?", o: ["True", "False"], c: [0], why: "DS-71 is the affidavit of an identifying witness.", ref: U },
+  { id: 181, cat: "svc", delay: 3, quick: true, title: "Quick call", story: "A passport card can be used to fly internationally.", q: "True or false?", o: ["True", "False"], c: [1], why: "The card is for land and sea entry from Canada, Mexico, the Caribbean and Bermuda only.", ref: U },
+  { id: 190, cat: "pay", delay: 5, game: "build", title: "Register: first adult book", story: "A 34-year-old applies for a first passport book, routine service, in person.", q: "Tap the charges that belong on the bill. The total updates as you go, then press Charge.", chips: [{"t": "Adult book application fee", "v": 130}, {"t": "Child book application fee", "v": 100}, {"t": "Execution fee", "v": 35}, {"t": "Expedite fee", "v": 60}, {"t": "1-3 day delivery", "v": 26.87}], correct: [0, 2], o: [], c: [], why: "$130 application + $35 execution = $165.", ref: U + 'how-apply/fees.html' },
+  { id: 191, cat: "pay", delay: 5, game: "build", title: "Register: adult card only", story: "A 41-year-old applies for a first passport card only, routine service, in person.", q: "Tap the charges that belong on the bill. The total updates as you go, then press Charge.", chips: [{"t": "Adult card application fee", "v": 30}, {"t": "Child card application fee", "v": 15}, {"t": "Execution fee", "v": 35}, {"t": "Expedite fee", "v": 60}], correct: [0, 2], o: [], c: [], why: "$30 application + $35 execution = $65.", ref: U + 'how-apply/fees.html' },
+  { id: 192, cat: "pay", delay: 5, game: "build", title: "Register: child book and card, 5-day", story: "A 10-year-old's courier package asks for a book and a card with 5-day service.", q: "Tap the charges that belong on the bill. The total updates as you go, then press Charge.", chips: [{"t": "Child book application fee", "v": 100}, {"t": "Child card application fee", "v": 15}, {"t": "Adult book application fee", "v": 130}, {"t": "Expedite fee", "v": 60}, {"t": "Execution fee", "v": 35}], correct: [0, 1, 3, 4], o: [], c: [], why: "$100 + $15 + $60 expedite + $35 execution = $210.", ref: U + 'how-apply/fees.html' },
+  { id: 193, cat: "pay", delay: 5, game: "build", title: "Register: DS-82 renewal", story: "An adult renews a passport book by mail with a DS-82, routine service.", q: "Tap the charges that belong on the bill. The total updates as you go, then press Charge.", chips: [{"t": "Adult book application fee", "v": 130}, {"t": "Execution fee", "v": 35}, {"t": "Expedite fee", "v": 60}, {"t": "Adult card application fee", "v": 30}], correct: [0], o: [], c: [], why: "A DS-82 renewal pays only the $130 application fee. There is no execution fee.", ref: U + 'how-apply/fees.html' },
+  { id: 194, cat: "pay", delay: 5, game: "build", title: "Register: expedite and fast return", story: "An adult first book with expedite service and the 1-3 day delivery.", q: "Tap the charges that belong on the bill. The total updates as you go, then press Charge.", chips: [{"t": "Adult book application fee", "v": 130}, {"t": "Expedite fee", "v": 60}, {"t": "Execution fee", "v": 35}, {"t": "1-3 day delivery", "v": 26.87}, {"t": "Adult card application fee", "v": 30}], correct: [0, 1, 2, 3], o: [], c: [], why: "$130 + $60 + $35 + $26.87 = $251.87.", ref: U + 'how-apply/fees.html' },
+  { id: 195, cat: "pay", delay: 5, game: "build", title: "Register: 16-year-old, 5-day", story: "A courier package: first passport book for a 16-year-old, 5-day service.", q: "Tap the charges that belong on the bill. The total updates as you go, then press Charge.", chips: [{"t": "Adult book application fee", "v": 130}, {"t": "Child book application fee", "v": 100}, {"t": "Expedite fee", "v": 60}, {"t": "Execution fee", "v": 35}], correct: [0, 2, 3], o: [], c: [], why: "From age 16 the adult fee applies: $130 + $60 + $35 = $225.", ref: U + 'how-apply/fees.html' },
+  { id: 200, cat: "chk", delay: 5, logic: true, title: "Odd one out: the check tray",
+    story: "Today is December 8, 2026. Four otherwise clean checks are dated Sep 14, Oct 28, Dec 3 and Dec 14, 2026.",
+    q: "Three can be accepted. Which one cannot?",
+    o: ["The check dated Dec 14, 2026", "The check dated Sep 14, 2026", "The check dated Oct 28, 2026", "The check dated Dec 3, 2026"],
+    c: [0], why: "Dec 14 is in the future, so it is forward-dated. Sep 14 (85 days), Oct 28 (41 days) and Dec 3 (5 days) are all within 180 days.", ref: U + 'how-apply/fees.html' },
+  { id: 201, cat: "pay", delay: 5, logic: true, title: "Impossible total",
+    story: "Every one of these customers is in a 5-day courier package. Only one of the totals below could never be right for a single application (execution fee included).",
+    q: "Which total is impossible?",
+    o: ["$200", "$195", "$210", "$225"],
+    c: [0], why: "With $60 expedite and $35 execution: child book $195, child book and card $210, adult book $225 are all possible. Nothing adds up to $200.", ref: U + 'how-apply/fees.html' },
+  { id: 202, cat: "pay", delay: 5, logic: true, title: "Work backwards: $225",
+    story: "A customer paid exactly $225 in total on a first adult application, execution fee included.",
+    q: "What did they buy?",
+    o: ["Passport book with expedite service", "Passport book and card, routine", "Passport book with 1-3 day delivery", "Child book and card with expedite"],
+    c: [0], why: "$130 + $60 expedite + $35 execution = $225. Book and card routine is $195, book with delivery is $191.87, and child book and card with expedite is $210.", ref: U + 'how-apply/fees.html' },
+  { id: 203, cat: "pay", delay: 5, logic: true, title: "Work backwards: $135",
+    story: "A parent paid $135 at the counter for one child, routine service.",
+    q: "What was it for?",
+    o: ["A passport book for a child under 16", "A passport book for an adult", "A passport card for an adult", "A passport card for a child under 16"],
+    c: [0], why: "Child book $100 + $35 execution = $135. An adult book is $165, an adult card $65 and a child card $50.", ref: U + 'how-apply/fees.html' },
+  { id: 204, cat: "cour", delay: 5, logic: true, title: "Room left in the batch",
+    story: "A purple batch already holds 18 applications. A new package of 12 arrives at Window 20.",
+    q: "How many of the 12 can go into this batch?",
+    o: ["7", "12", "6", "25"],
+    c: [0], why: "A batch holds no more than 25 applications, so 25 - 18 = 7 more can go in. The rest start the next batch.", ref: U + 'how-apply/fees.html' },
+  { id: 205, cat: "chk", delay: 5, logic: true, title: "How many problems?",
+    story: "Today is December 8, 2026. A check is dated Nov 30. The applicant name and address are blank, and the numbers and words both say $175.",
+    q: "How many problems stop you from accepting it?",
+    o: ["None, it can be accepted", "One", "Two", "Three"],
+    c: [0], why: "The date is 8 days old and the amounts match. A missing name and address are filled in by the specialist, so nothing stops acceptance.", ref: U + 'how-apply/fees.html' },
+  { id: 206, cat: "photo", delay: 5, logic: true, title: "What is NOT a reason to reject?",
+    story: "Four photos are on your desk. Each has one feature listed below.",
+    q: "Which feature is NOT a reason to reject a photo?",
+    o: ["Exactly 2 x 2 inches in size", "A shadow across the face", "Glasses with no medical statement", "Taken nine months ago"],
+    c: [0], why: "A 2 x 2 inch size is the correct size. A shadow, glasses without a medical statement, and a photo older than 6 months each need a retake.", ref: U + 'how-apply/fees.html' },
+  { id: 207, cat: "cour", delay: 5, logic: true, title: "Which comes second?",
+    story: "In a 5-day courier package, the steps run: collect at Window 20, check the courier signature, verify and initial the count, prepare, accept in TDIS, batch.",
+    q: "Which step comes right after checking the courier signature?",
+    o: ["Verify the count and initial the manifest", "Prepare each application", "Click Accept in TDIS", "Batch the applications"],
+    c: [0], why: "After confirming the signature, verify the package against the manifest count and initial it, before preparing and accepting applications.", ref: U + 'how-apply/fees.html' },
+  { id: 210, cat: 'photo', delay: 6, game: 'sort', title: "Photo: accept or retake",
+    story: "Six photos come across the desk.",
+    q: "Drag each photo into Accept or Retake.",
+    buckets: [{ e: '✅', t: 'Accept' }, { e: '🔁', t: 'Retake' }],
+    items: [{ t: 'Taken 2 months ago, plain white background', b: 0 }, { t: 'Glasses, no medical statement', b: 1 }, { t: 'Shadow across the face', b: 1 }, { t: 'Neutral expression, both eyes open, 2 x 2 inches', b: 0 }, { t: 'Filtered selfie from a phone', b: 1 }, { t: 'A parent\'s hand holds the baby in the picture', b: 1 }],
+    o: [], c: [], why: "Accept a recent 2 x 2 photo with a plain white background and a neutral expression. Retake glasses (without a medical statement), shadows, filtered or altered selfies, and any photo showing another person or hand.", ref: U },
+  { id: 211, cat: 'info', delay: 5, game: 'memory', title: "Forms memory",
+    story: "Flip the cards and pair each form with what it is for.",
+    q: "Match all six pairs.",
+    pairs: [["DS-11", "First-time or in-person application"], ["DS-82", "Renewal by mail"], ["DS-64", "Lost or stolen passport statement"], ["DS-71", "Identifying witness affidavit"], ["DS-3053", "Consent of an absent parent"], ["DS-5504", "Name change within one year"]],
+    o: [], c: [], why: "DS-11 first-time or in-person, DS-82 renewal by mail, DS-64 lost or stolen statement, DS-71 identifying witness, DS-3053 notarized consent of an absent parent, DS-5504 name change or correction for a recent passport.", ref: U },
+  { id: 212, cat: 'id', delay: 6, game: 'order', title: "Photocopy the ID, in order",
+    story: "An applicant hands you a valid driver license as primary ID.",
+    q: "Put the steps in the right order. Tap a step to place it.",
+    steps: ["Check the ID is valid and the photo matches the applicant", "Copy the front and back on one side of one sheet of plain white 8.5 x 11 paper", "Check both sides are readable on the copy", "Return the original ID to the applicant", "Attach the copy to the application"],
+    o: [], c: [], why: "Check the ID, make one copy with both sides on one side of a single plain white sheet, check it is readable, give the original back, and attach the copy.", ref: U },
+  { id: 213, cat: 'orig', delay: 6, game: 'sort', title: "Keep it or hand it back?",
+    story: "An applicant brings several documents and asks which ones leave with the application.",
+    q: "Drag each document to where it goes.",
+    buckets: [{ e: '📎', t: 'Goes with the application' }, { e: '🤝', t: 'Returned at the counter' }],
+    items: [{ t: 'Original birth certificate (citizenship evidence)', b: 0 }, { t: 'Naturalization certificate', b: 0 }, { t: 'Driver license after it is copied', b: 1 }, { t: 'Original marriage certificate for a name change', b: 0 }, { t: 'Most recent passport book', b: 0 }, { t: 'Her own photocopies of the ID', b: 0 }],
+    o: [], c: [], why: "Citizenship evidence, name-change documents and the most recent passport go with the application (originals are mailed back separately). The ID is checked, copied and handed back at the counter.", ref: U },
 ];
 // Shuffle answer order once per page load so the correct answer is not always in the same position.
-CASES.forEach(cs => { if (!cs.spot && cs.o && cs.o.length > 1) { const idx = cs.o.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; } cs.o = idx.map(i => cs.o[i]); cs.c = cs.c.map(k => idx.indexOf(k)); } });
+CASES.forEach(cs => { if (!cs.spot && !cs.quick && cs.o && cs.o.length > 1) { const idx = cs.o.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; } cs.o = idx.map(i => cs.o[i]); cs.c = cs.c.map(k => idx.indexOf(k)); } });
 const CAT_NAME = {}; CATS.forEach(c => CAT_NAME[c.id] = c.e + ' ' + c.n);
-const NAMES = {1:'Maria Santos',2:'Daniel Reyes',3:'Priya Nair',4:'Omar Haddad',5:'Linda Brooks',6:'Tom Becker',7:'Amina Yusuf',8:'Carlos Mena',9:'Jessica Hall',10:'Rosa Delgado',11:'Ken Watanabe',12:'Maria Lopez',13:'Walk-in applicant',14:'Mother with child',15:'Sam Porter',16:'Nina Kowalski',17:'Ahmed Farouk',18:'Elena Petrova',19:'Grace Okafor',20:'Hector Ruiz',21:'Walter Grant',22:'Beatrice Lang',23:'Paulo Costa',24:'Sofia Marin',25:'Ana Vidal',26:'Jordan Tate',27:'Mei Lin',28:'Dean Murphy',29:'Lucille Bates',30:'Erik Solberg',31:'Yuki Tanaka',32:'Father at the window',33:'Nadia Karim',34:'Rafael Ortiz',35:'Helen Wright',36:'Isabel Moreau',37:'Tony Russo',38:'Your own desk',74:'Mr. Alvarez',75:'Customer with cash',76:'Dana Cole',77:'Marcus Bell',78:'Priya Nair',79:'Mother with child',80:'Father at the window',81:'Carlos Mena',82:'Helen Ward',83:'Maria Santos',84:'Sofia Reed',85:'Jordan Pike',86:'Cashier desk',87:'Mother with two kids',88:'Nora Hale',89:'Victor Lam',90:'Courier tray',91:'Courier tray',92:'Courier tray',93:'Courier tray',94:'Courier tray',95:'Courier tray',96:'Courier tray',97:'Courier tray',98:'Courier tray',99:'Customer with a check',100:'Courier package',101:'Courier package',102:'Courier package',103:'Courier company',104:'Courier application',105:'Courier application',106:'Courier application',107:'Courier batch',108:'Congressional courier',109:'Courier desk',110:'Courier package',111:'Courier desk',123:'Courier tray',124:'Courier tray',125:'Courier tray',126:'Courier tray',127:'Courier tray',128:'Courier tray',129:'Courier tray',130:'Courier tray',131:'Courier tray',132:'Courier tray',133:'Courier tray',134:'Courier tray',135:'Courier tray',136:'Check tray',137:'Cashier desk',138:'Four customers',139:'Window 20',140:'Courier tray',141:'Courier desk',142:'Cashier desk',143:'Courier tray',112:'Courier driver',113:'Courier package',114:'Parent at the window',115:'Courier package',116:'Courier package',117:'Courier package',118:'Courier package',119:'Courier worksheet',120:'Courier package',121:'Courier package',122:'Window 20'};
+const NAMES = {1:'Maria Santos',2:'Daniel Reyes',3:'Priya Nair',4:'Omar Haddad',5:'Linda Brooks',6:'Tom Becker',7:'Amina Yusuf',8:'Carlos Mena',9:'Jessica Hall',10:'Rosa Delgado',11:'Ken Watanabe',12:'Maria Lopez',13:'Walk-in applicant',14:'Mother with child',15:'Sam Porter',16:'Nina Kowalski',17:'Ahmed Farouk',18:'Elena Petrova',19:'Grace Okafor',20:'Hector Ruiz',21:'Walter Grant',22:'Beatrice Lang',23:'Paulo Costa',24:'Sofia Marin',25:'Ana Vidal',26:'Jordan Tate',27:'Mei Lin',28:'Dean Murphy',29:'Lucille Bates',30:'Erik Solberg',31:'Yuki Tanaka',32:'Father at the window',33:'Nadia Karim',34:'Rafael Ortiz',35:'Helen Wright',36:'Isabel Moreau',37:'Tony Russo',38:'Your own desk',74:'Mr. Alvarez',75:'Customer with cash',76:'Dana Cole',77:'Marcus Bell',78:'Priya Nair',79:'Mother with child',80:'Father at the window',81:'Carlos Mena',82:'Helen Ward',83:'Maria Santos',84:'Sofia Reed',85:'Jordan Pike',86:'Cashier desk',87:'Mother with two kids',88:'Nora Hale',89:'Victor Lam',90:'Courier tray',91:'Courier tray',92:'Courier tray',93:'Courier tray',94:'Courier tray',95:'Courier tray',96:'Courier tray',97:'Courier tray',98:'Courier tray',99:'Customer with a check',100:'Courier package',101:'Courier package',102:'Courier package',103:'Courier company',104:'Courier application',105:'Courier application',106:'Courier application',107:'Courier batch',108:'Congressional courier',109:'Courier desk',110:'Courier package',111:'Courier desk',123:'Courier tray',124:'Courier tray',125:'Courier tray',126:'Courier tray',127:'Courier tray',128:'Courier tray',129:'Courier tray',130:'Courier tray',131:'Courier tray',132:'Courier tray',133:'Courier tray',134:'Courier tray',135:'Courier tray',136:'Check tray',137:'Cashier desk',138:'Four customers',139:'Window 20',140:'Courier tray',141:'Courier desk',142:'Cashier desk',143:'Courier tray',150:'Quick call',151:'Quick call',152:'Quick call',153:'Quick call',154:'Quick call',155:'Quick call',156:'Quick call',157:'Quick call',158:'Quick call',159:'Quick call',160:'Quick call',161:'Quick call',162:'Quick call',163:'Quick call',164:'Quick call',165:'Quick call',166:'Quick call',167:'Quick call',168:'Quick call',169:'Quick call',170:'Quick call',171:'Quick call',172:'Quick call',173:'Quick call',174:'Quick call',175:'Quick call',176:'Quick call',177:'Quick call',178:'Quick call',179:'Quick call',180:'Quick call',181:'Quick call',190:'Cashier register',191:'Cashier register',192:'Cashier register',193:'Cashier register',194:'Cashier register',195:'Cashier register',200:'Check tray',201:'Courier tray',202:'Customer',203:'Parent at the window',204:'Courier desk',205:'Check tray',206:'Photo desk',207:'Window 20',210:'Photo desk',211:'Forms desk',212:'ID desk',213:'Document desk',112:'Courier driver',113:'Courier package',114:'Parent at the window',115:'Courier package',116:'Courier package',117:'Courier package',118:'Courier package',119:'Courier worksheet',120:'Courier package',121:'Courier package',122:'Window 20'};
 const COLORS = ['#1b3a6b','#a8321f','#1f6a45','#6a3d8f','#8a5a00','#0f6b7a'];
 const BADGES = [
   { id: 'first', n: 'First Shift', d: 'Finish any shift or drill.' },
@@ -885,6 +985,8 @@ const ROLES = [{ id: 'all', e: '🌐', n: 'All roles', d: 'Every case, mixed.' }
   { id: 'agent', e: '🛂', n: 'Acceptance agent', d: 'Verify identity, citizenship evidence, photocopies and signatures.' }, { id: 'data', e: '⌨️', n: 'Data entry', d: 'Type exactly what the documents say and catch mismatches.' }, { id: 'cashier', e: '💵', n: 'Cashier', d: 'Get fees, expedite and payees right.' }, { id: 'courier', e: '📦', n: 'Courier / 5-day service', d: 'Review the checks that arrive with 5-day service packets.' }];
 const RMAP = { greeter: [88,74,75,82,83,68,69,70,71,72,73,22,1,2,3,4,5,6,7,8,19,20,21,23,24,25,26,27,28,29,32,33,39,41,45,46,48,49,50,52,55,56,58,59,60,62,63,64,65,66], cashier: [136,137,138,140,142,143,113,114,115,116,117,118,119,120,123,124,125,126,127,128,129,130,131,132,133,134,135,99,90,91,92,93,94,95,96,97,98,88,89,74,75,76,77,78,79,80,81,82,83,84,85,86,87,1,2,3,4,19,22,44,66], courier: [136,137,138,139,140,141,142,143,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,111,100,101,102,103,104,105,106,107,108,109,110,90,91,92,93,94,95,96,97,98,99], data: [11,12,13,14,15,33,34,35,36,37,40,41,42,43,47,53,54,55,56,57,60,61,62,63,67] };
 const rolesOf = id => ['agent'].concat(Object.keys(RMAP).filter(r => RMAP[r].indexOf(id) >= 0));
+CASES.forEach(c => { const rs = (c.quick || c.logic || c.game === 'build') ? (c.cat === 'pay' || c.cat === 'chk' ? ['cashier', 'courier'] : c.cat === 'cour' ? ['courier'] : (c.game === 'build' ? ['cashier', 'courier'] : ['greeter'])) : []; rs.forEach(r => { if (RMAP[r].indexOf(c.id) < 0) RMAP[r].push(c.id); }); });
+[210, 211, 212, 213].forEach(id => ['greeter', 'data'].forEach(r => { if (RMAP[r].indexOf(id) < 0) RMAP[r].push(id); }));
 const poolIds = (role, cat) => CASES.filter(c => (role === 'all' || rolesOf(c.id).indexOf(role) >= 0) && (!cat || c.cat === cat)).map(c => c.id);
 const shuf = a => a.slice().sort(() => Math.random() - 0.5);
 const LEVELS = ['Trainee', 'Counter Clerk', 'Acceptance Agent', 'Senior Agent', 'Lead Agent', 'Master Verifier', 'Passport Pro'];
@@ -898,7 +1000,29 @@ const RINGS = { gGold: '#f6d3b3', gSilver: '#d6d6d6', gBronze: '#cdb8ad', gBlue:
 const BEMOJI = { first: '🎟️', perfect: '💯', combo: '🔥', speed: '⚡', clean: '✅', survivor: '🛡️', eagle: '🦅', pro_svc: '💵', pro_pay: '💳', pro_chk: '🧾', pro_cour: '📦', pro_photo: '📸', pro_id: '🆔', pro_info: '📝', pro_orig: '📜' };
 const art = (i, locked, emoji) => { const sh = SHAPES[i % 3], g = locked ? 'gGray' : GR[i % GR.length];
   return { pd: sh.pd, rib: sh.rib, fill: 'url(#' + g + ')', ring: RINGS[g], emoji: locked ? '🔒' : emoji, svgStyle: locked ? 'opacity:.65;' : '' }; };
-const tMaxOf = c => c.game ? 60000 : c.multi ? 40000 : 30000;
+const dayStr = (d) => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const yesterdayStr = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); };
+const seedPick = (arr, n, seed) => {
+  let h = 2166136261; for (let i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rnd = () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const a = arr.slice().sort((x, y) => x - y);
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a.slice(0, n);
+};
+const typeOf = c => c.quick ? 'quick' : c.game ? c.game : c.logic ? 'logic' : c.spot ? 'spot' : 'mcq';
+// Build a queue that alternates formats (multiple choice, document check, drag and drop, order, memory, register, logic, true/false).
+const mixQueue = (ids, n) => {
+  const b = {}; shuf(ids).forEach(id => { const t = typeOf(CASES.find(c => c.id === id)); (b[t] = b[t] || []).push(id); });
+  const out = [], used = {}; let prev = null; const total = Math.min(n || ids.length, ids.length);
+  while (out.length < total) {
+    const types = Object.keys(b).filter(t => b[t].length); if (!types.length) break;
+    let cand = types.filter(t => t !== prev); if (!cand.length) cand = types;
+    cand.sort((x, y) => (used[x] || 0) - (used[y] || 0) || b[y].length - b[x].length || Math.random() - 0.5);
+    const t = cand[0]; out.push(b[t].pop()); used[t] = (used[t] || 0) + 1; prev = t;
+  }
+  return out;
+};
+const tMaxOf = c => c.quick ? 12000 : c.game ? 60000 : c.multi ? 40000 : 30000;
 // Mini-games: 'sort' (drag items into boxes), 'order' (put steps in sequence), 'memory' (flip and match pairs).
 const gm = c => c.game === 'order'
   ? { cap: 1, buckets: c.steps.map((_, i) => ({ e: String(i + 1), t: '' })), items: c.steps.map((t, i) => ({ t, b: i })) }
@@ -906,6 +1030,7 @@ const gm = c => c.game === 'order'
 const initGame = c => {
   if (!c || !c.game) return null;
   if (c.game === 'memory') { const deck = []; c.pairs.forEach((p, i) => { deck.push({ p: i, t: p[0] }); deck.push({ p: i, t: p[1] }); }); return { deck: shuf(deck), open: [], matched: [], miss: 0, lock: false }; }
+  if (c.game === 'build') return { sel: [] };
   return { place: {}, hold: null, order: shuf(gm(c).items.map((_, i) => i)) };
 };
 class Component extends DCLogic {
@@ -913,12 +1038,12 @@ class Component extends DCLogic {
     super(props);
     this.state = { screen: 'home', mode: 'shift', cat: '', queue: [], idx: 0, sel: [], done: false, ok: false, timeout: false,
       score: 0, streak: 0, best: 0, delay: 0, hearts: 3, log: [], t: 30000, tMax: 30000, lastPts: 0, lastFast: false, fast: 0,
-      name: '', xp: 0, badges: [], board: [], rboard: null, rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
+      name: '', xp: 0, badges: [], daily: { last: '', streak: 0 }, board: [], rboard: null, rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
   }
   componentDidMount() {
     try {
       const p = JSON.parse(window.localStorage.getItem(KEY) || 'null');
-      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: p.agentId || '' });
+      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: p.agentId || '', daily: p.daily || { last: '', streak: 0 } });
     } catch (e) {}
     this.fetchBoard();
     if ((this.state.name && this.state.name.trim()) || this.state.agentId) this.syncProfile(this.state.name, this.state.agentId);
@@ -999,7 +1124,7 @@ class Component extends DCLogic {
   componentWillUnmount() { clearInterval(this.timer); clearInterval(this.counter); }
   save(extra) {
     const s = Object.assign({}, this.state, extra || {});
-    try { window.localStorage.setItem(KEY, JSON.stringify({ name: s.name, xp: s.xp, badges: s.badges, board: s.board, timerOn: s.timerOn, hard: s.hard, muted: s.muted, role: s.role, progName: s.progName, agentId: s.agentId })); } catch (e) {}
+    try { window.localStorage.setItem(KEY, JSON.stringify({ name: s.name, xp: s.xp, badges: s.badges, board: s.board, timerOn: s.timerOn, hard: s.hard, muted: s.muted, role: s.role, progName: s.progName, agentId: s.agentId, daily: s.daily })); } catch (e) {}
   }
   beep(seq) {
     if (this.state.muted) return;
@@ -1012,8 +1137,10 @@ class Component extends DCLogic {
   }
   begin(ids, mode, cat) {
     if (!ids.length) return;
-    const q = ids.slice();
-    for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = q[i]; q[i] = q[j]; q[j] = t; }
+    let q = ids.slice();
+    if (mode === 'daily') { /* fixed order for everyone */ }
+    else if (mode === 'quick') q = shuf(q);
+    else q = mixQueue(q);
     const first = CASES.find(c => c.id === q[0]);
     const tMax = tMaxOf(first);
     this.setState({ screen: 'play', mode, cat: cat || '', queue: q, idx: 0, sel: [], done: false, ok: false, timeout: false, score: 0, streak: 0, best: 0, delay: 0,
@@ -1049,10 +1176,12 @@ class Component extends DCLogic {
     if (s.delay === 0 && n >= 5) add('clean');
     if (s.mode === 'marathon' && !s.retired && s.hearts > 0 && n === s.queue.length) add('survivor');
     if (s.mode === 'drill' && n >= 4 && right === n) add('pro_' + s.cat);
-    const xpGain = Math.round(s.score / 8) + (n > 0 ? 20 : 0) + earned.length * 25;
+    let daily = s.daily || { last: '', streak: 0 }, dailyBonus = 0;
+    if (s.mode === 'daily' && !s.retired && n >= s.queue.length && daily.last !== dayStr()) { daily = { last: dayStr(), streak: daily.last === yesterdayStr() ? daily.streak + 1 : 1 }; dailyBonus = 30 + Math.min(daily.streak, 7) * 5; }
+    const xpGain = Math.round(s.score / 8) + (n > 0 ? 20 : 0) + earned.length * 25 + dailyBonus;
     const xp = s.xp + xpGain;
     const lvlUp = lvlOf(xp) > lvlOf(s.xp);
-    const entry = { id: Date.now(), name: s.name.trim() || 'Agent', score: s.score, right, total: s.queue.length, mode: (s.mode === 'shift' ? 'Shift' : s.mode === 'marathon' ? 'Marathon' : 'Drill') + (s.hard ? ' · Hard' : '') + (s.role === 'all' ? '' : ' · ' + ROLES.find(r => r.id === s.role).n) };
+    const entry = { id: Date.now(), name: s.name.trim() || 'Agent', score: s.score, right, total: s.queue.length, mode: (s.mode === 'shift' ? 'Shift' : s.mode === 'marathon' ? 'Marathon' : s.mode === 'quick' ? 'Lightning' : s.mode === 'daily' ? 'Daily' : 'Drill') + (s.hard ? ' · Hard' : '') + (s.role === 'all' ? '' : ' · ' + ROLES.find(r => r.id === s.role).n) };
     const board = s.board.concat([entry]).sort((a, b) => b.score - a.score).slice(0, 10);
     const pos = board.findIndex(e => e.id === entry.id);
     const badges = s.badges.concat(earned);
@@ -1061,9 +1190,9 @@ class Component extends DCLogic {
     const confetti = Array.from({ length: 40 }, (_, i) => ({ style: 'position:absolute;top:-24px;left:' + (Math.random() * 100) + '%;width:' + (6 + Math.random() * 7) + 'px;height:' + (10 + Math.random() * 8) + 'px;background:' + cols[i % 6] + ';border-radius:2px;animation:fall ' + (2.6 + Math.random() * 2) + 's linear ' + (Math.random() * 1.2) + 's 2 both' }));
     const pc = n ? right / n : 0;
     const tier = s.retired ? 4 : pc >= 0.9 ? 0 : pc >= 0.7 ? 1 : pc >= 0.5 ? 2 : 3;
-    this.setState({ screen: 'result', shown: 0, confetti, tier, xp, badges, board, newBadges: earned, xpGain, lvlUp, boardMsg, lastEntry: entry.id,
+    this.setState({ screen: 'result', shown: 0, confetti, tier, xp, badges, daily, board, newBadges: earned, xpGain, lvlUp, boardMsg, lastEntry: entry.id,
       endLabel: s.retired ? 'SENT FOR RETRAINING' : 'END OF SHIFT' });
-    this.save({ xp, badges, board });
+    this.save({ xp, badges, board, daily });
     this.postScore(entry);
     if (s.name && s.name.trim()) this.saveProfile(s.name, s.agentId, xp, badges);
     this.beep(s.retired ? [[300, 0.2], [220, 0.3]] : [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]]);
@@ -1083,6 +1212,16 @@ class Component extends DCLogic {
     const s = this.state, c = this.curCase(); if (s.done || !s.gs || !c) return;
     const m = gm(c); if (!m.items.every((_, i) => s.gs.place[i] !== undefined)) return;
     this.answer([], false, m.items.every((it, i) => s.gs.place[i] === it.b));
+  }
+  gToggleChip(i) {
+    const s = this.state, gs = s.gs; if (s.done || !gs) return;
+    const sel = gs.sel.indexOf(i) >= 0 ? gs.sel.filter(k => k !== i) : gs.sel.concat([i]);
+    this.setState({ gs: Object.assign({}, gs, { sel }) }); this.beep([[520, 0.03]]);
+  }
+  gCharge() {
+    const s = this.state, c = this.curCase(), gs = s.gs; if (s.done || !gs || !c || !gs.sel.length) return;
+    const a = gs.sel.slice().sort().join(','), b = c.correct.slice().sort().join(',');
+    this.answer([], false, a === b);
   }
   gFlip(ci) {
     const s = this.state, c = this.curCase(), gs = s.gs; if (s.done || !gs || !c || gs.lock || gs.open.indexOf(ci) >= 0 || gs.matched.indexOf(ci) >= 0) return;
@@ -1112,7 +1251,7 @@ class Component extends DCLogic {
     const who = cur0 ? (NAMES[cur0.id] || 'Applicant') : '';
     const cur = cur0 ? Object.assign({}, cur0, { catName: CAT_NAME[cur0.cat], who, initials: who.split(' ').map(w => w.charAt(0)).join('').slice(0, 2).toUpperCase() })
       : { title: '', story: '', q: '', why: '', ref: '', catName: '', multi: false, who: '', initials: '' };
-    if (cur0 && s.hard && !s.done) { cur.title = cur0.game ? '🎮 Mini-game' : cur0.spot ? '🔍 Document check' : '🧑‍💼 Applicant at your window'; cur.catName = '❔ Situation hidden'; cur.who = 'Walk-in applicant'; }
+    if (cur0 && s.hard && !s.done) { cur.title = cur0.quick ? '⚡ Quick call' : cur0.logic ? '🧩 Logic puzzle' : cur0.game ? '🎮 Mini-game' : cur0.spot ? '🔍 Document check' : '🧑‍💼 Applicant at your window'; cur.catName = '❔ Situation hidden'; cur.who = 'Walk-in applicant'; }
     const opts = cur0 ? cur0.o.map((t, i) => {
       const picked = s.sel.indexOf(i) >= 0, right = cur0.c.indexOf(i) >= 0;
       let style = BASE + 'background:#fff;border:2px solid #cdc6b0;', tag = '';
@@ -1166,7 +1305,8 @@ class Component extends DCLogic {
     const hero = [art(0, false, '🥇'), art(1, false, '🥈'), art(2, false, '🥉'), art(3, false, '📘'), art(5, true, '📚')][s.tier];
     hero.n = rank; if (s.tier === 4) { hero.svgStyle = ''; hero.emoji = '📚'; }
     const gs = s.gs, isGame = !!(cur0 && cur0.game && gs);
-    const isMem = isGame && cur0.game === 'memory', isSort = isGame && !isMem;
+    const isMem = isGame && cur0.game === 'memory', isBuild = isGame && cur0.game === 'build', isSort = isGame && !isMem && !isBuild;
+    let gchips = [], gTotal = '$0.00';
     let gtray = [], ggroups = [], gcards = [], gameHint = '', gAllPlaced = false, gMisses = 0;
     if (isSort) {
       const m = gm(cur0);
@@ -1195,6 +1335,17 @@ class Component extends DCLogic {
       gameHint = cur0.game === 'order' ? 'Tap a step to put it in the next free slot (or drag it to a slot). Tap a placed step to take it back. Submit when every slot is filled.'
         : 'Tap an item, then tap the box it belongs in (or drag it there). Tap a placed item to take it back. Submit when everything is placed.';
     }
+    if (isBuild) {
+      const sum = a => Math.round(a.reduce((t, k) => t + cur0.chips[k].v, 0) * 100) / 100;
+      gTotal = '$' + sum(gs.sel).toFixed(2);
+      gchips = cur0.chips.map((ch, i) => {
+        const on = gs.sel.indexOf(i) >= 0, need = cur0.correct.indexOf(i) >= 0;
+        let bg = on ? '#e8eef9' : '#fff', bd = on ? '#1b3a6b' : '#8a8678', tag = on ? ' ✔' : '';
+        if (s.done) { if (on && need) { bg = '#e3f1e8'; bd = '#1f6a45'; tag = ' ✅'; } else if (on) { bg = '#f8e3df'; bd = '#a8321f'; tag = ' ❌ not on this bill'; } else if (need) { bg = '#fff3d6'; bd = '#b27300'; tag = ' ⚠️ missed'; } }
+        return { t: ch.t + ' · $' + ch.v.toFixed(2) + tag, style: 'min-height:48px;padding:8px 14px;border-radius:24px;font-size:15px;font-weight:600;color:#14233f;background:' + bg + ';border:2px solid ' + bd + ';cursor:pointer;', pick: () => this.gToggleChip(i) };
+      });
+      gameHint = 'Tap each charge that applies to this customer. Wrong or missing charges mean the bill is wrong.';
+    }
     if (isMem) {
       gMisses = gs.miss;
       gcards = gs.deck.map((cd, ci) => {
@@ -1206,7 +1357,7 @@ class Component extends DCLogic {
     }
     const mood = s.done ? (s.ok ? '😊 Happy' : s.timeout ? '🚶 Walked away' : '😞 Frustrated') : (!s.timerOn || tp > 50) ? '🙂 Patient' : tp > 25 ? '😐 Waiting' : '😠 Losing patience';
     return {
-      isGame, isSort, isMem, gtray, ggroups, gcards, gameHint, hasTray: gtray.length > 0, showGameSubmit: isSort && !s.done, gameOver: e => { if (e && e.preventDefault) e.preventDefault(); },
+      isGame, isSort, isMem, isBuild, gchips, gTotal, showCharge: isBuild && !s.done, gameCharge: () => this.gCharge(), gtray, ggroups, gcards, gameHint, hasTray: gtray.length > 0, showGameSubmit: isSort && !s.done, gameOver: e => { if (e && e.preventDefault) e.preventDefault(); },
       gameSubmit: () => this.gSubmit(), trayDrop: e => { if (e && e.preventDefault) e.preventDefault(); if (this._drag !== undefined && this._drag !== null && !this.state.done) this.gUnplace(this._drag); this._drag = null; },
       gameSubmitStyle: 'align-self:flex-start;min-height:48px;padding:0 24px;border-radius:8px;border:0;color:#fff;font-size:16px;font-weight:600;background:' + (gAllPlaced ? '#1b3a6b' : '#8a93a6'),
       docs, hasDocs: docs.length > 0, showMultiHint: !!(cur0 && cur0.multi && !cur0.spot),
@@ -1249,12 +1400,15 @@ class Component extends DCLogic {
       boardNote: this.remoteCfg() ? (s.rerr ? 'Shared leaderboard unavailable right now. Your score is still kept in this browser.' : 'Shared leaderboard: scores from everyone using this link.') : 'Scores are saved in this browser on this device.',
       allCases: CASES.map(c => ({ title: c.title, why: c.why, catName: CAT_NAME[c.cat] })),
       cats: CATS.map(c => ({ e: c.e, n: c.n, d: c.d, count: poolIds(s.role, c.id).length, go: () => this.begin(poolIds(s.role, c.id), 'drill', c.id) })),
-      startShift: () => this.begin(shuf(poolIds(s.role)).slice(0, 10), 'shift'),
+      startQuick: () => { let ids = shuf(poolIds(s.role).filter(id => CASES.find(c => c.id === id).quick)); if (ids.length < 5) ids = shuf(CASES.filter(c => c.quick).map(c => c.id)); this.begin(ids.slice(0, 10), 'quick'); },
+      startDaily: () => { const seed = dayStr() + '|' + s.role, pool = poolIds(s.role).filter(id => !CASES.find(c => c.id === id).quick), by = {}; pool.forEach(id => { const t = typeOf(CASES.find(c => c.id === id)); (by[t] = by[t] || []).push(id); }); const tys = seedPick(Object.keys(by).map((_, i) => i), Object.keys(by).length, seed).map(i => Object.keys(by).sort()[i]); const q = []; for (let r = 0; q.length < 5 && r < 6; r++) tys.forEach(t => { const pick = seedPick(by[t], by[t].length, seed + t)[r]; if (pick !== undefined && q.length < 5) q.push(pick); }); this.begin(q, 'daily'); },
+      dailyLabel: (s.daily && s.daily.last === dayStr() ? '✅ Daily challenge done today' : '📅 Daily challenge · 5 cases, same for everyone') + ((s.daily && s.daily.streak) ? ' · 🔥 ' + s.daily.streak + '-day streak' : ''),
+      startShift: () => this.begin(mixQueue(poolIds(s.role), 10), 'shift'),
       startMarathon: () => this.begin(poolIds(s.role), 'marathon'),
       again: () => {
         if (s.mode === 'drill') this.begin(poolIds(s.role, s.cat), 'drill', s.cat);
         else if (s.mode === 'marathon') this.begin(poolIds(s.role), 'marathon');
-        else this.begin(shuf(poolIds(s.role)).slice(0, 10), 'shift');
+        else this.begin(mixQueue(poolIds(s.role), 10), 'shift');
       },
       setName: e => { const v = e && e.target ? e.target.value : ''; this.setState({ name: v, profMsg: this.remoteCfg() && v.trim() ? 'Checking for saved progress…' : '' }); this.save({ name: v }); clearTimeout(this.nameTimer); this.nameTimer = setTimeout(() => this.syncProfile(this.state.name, this.state.agentId), 900); },
       setAgentId: e => { const v = this.cleanId(e && e.target ? e.target.value : ''); this.setState({ agentId: v, profMsg: this.remoteCfg() && v ? 'Checking for saved progress…' : '' }); this.save({ agentId: v }); clearTimeout(this.nameTimer); this.nameTimer = setTimeout(() => this.syncProfile(this.state.name, this.state.agentId), 900); },

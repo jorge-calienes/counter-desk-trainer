@@ -109,6 +109,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
       </div>
       <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:10px;justify-content:center">
         <button onClick="{{ startShift }}" style="min-height:56px;padding:0 24px;border-radius:8px;border:0;background:#a8321f;color:#fff;font-size:18px;font-weight:600;animation:glow 2.4s infinite">🚀 Start full shift · {{shiftN}} cases · 3 lives</button>
+        <button onClick="{{ startDaily }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#1f6a45;color:#fff;font-size:16px;font-weight:600">{{dailyLabel}}</button>
+        <button onClick="{{ startQuick }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#8a5a00;color:#fff;font-size:16px;font-weight:600">⚡ Lightning round · 10 true or false · 12 seconds each</button>
         <button onClick="{{ startMarathon }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#1b3a6b;color:#fff;font-size:16px;font-weight:600">🏃 Marathon · all {{allCount}} cases · 3 lives</button>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button onClick="{{ openRef }}" style="flex:1;min-height:48px;padding:0 16px;border-radius:8px;border:2px solid #14233f;background:transparent;color:#14233f;font-size:15px;font-weight:600">📖 Reference sheet</button>
@@ -269,6 +271,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
             </sc-for>
           </div>
           <sc-if value="{{ showGameSubmit }}" hint-placeholder-val="{{ false }}"><button onClick="{{ gameSubmit }}" style="{{gameSubmitStyle}}">📨 Submit</button></sc-if>
+        </sc-if>
+        <sc-if value="{{ isBuild }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+            <sc-for list="{{ gchips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.pick }}" style="{{c.style}}">{{c.t}}</button></sc-for>
+          </div>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="font-family:'Space Grotesk',sans-serif;font-size:30px;font-weight:700;background:#14233f;color:#9fe3b5;padding:6px 18px;border-radius:8px;min-width:140px;text-align:right">{{gTotal}}</div>
+            <sc-if value="{{ showCharge }}" hint-placeholder-val="{{ false }}"><button onClick="{{ gameCharge }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#1b3a6b;color:#fff;font-size:16px;font-weight:600">💳 Charge this total</button></sc-if>
+          </div>
         </sc-if>
         <sc-if value="{{ isMem }}" hint-placeholder-val="{{ false }}">
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">
