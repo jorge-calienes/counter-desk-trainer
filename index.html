@@ -75,29 +75,42 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
   <main style="max-width:1240px;margin:0 auto;padding:28px 20px 56px">
 
   <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
-    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:40px;line-height:1.1;margin:0 0 12px">🛂 Your shift at the counter starts now</h1>
-    <p style="max-width:700px;margin:0 0 22px;color:#3b475c">Applicants step up to your window. Pick your role: greeter, acceptance agent, data entry, cashier or courier. Decide what to collect, check and flag, and inspect sample documents for mistakes before the packet goes to the specialist. Right calls earn points and combos. Misses add processing delay days and cost you a life. Based on the passport guidance at travel.state.gov.</p>
+    <h1 style="font-family:'Space Grotesk',sans-serif;font-size:38px;line-height:1.1;margin:0 0 8px">🛂 Your shift at the counter starts now</h1>
+    <p style="max-width:720px;margin:0 0 22px;color:#3b475c;font-size:16px">Make the right call on each applicant, earn points and level up. Every shift mixes quick questions, document checks and mini-games.</p>
 
-    <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 10px">👥 Who are you training as?</h2>
-    <div role="group" aria-label="Choose your role" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-      <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5"><button aria-pressed="{{r.on}}" onClick="{{ r.go }}" style="{{r.style}}">{{r.e}} {{r.n}} <span style="font-weight:500;font-size:13px">({{r.count}})</span></button></sc-for>
-    </div>
-    <p style="margin:0 0 20px;font-size:14px;color:#3b475c">{{roleDesc}}</p>
-    <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:24px">
-      <div style="flex:1 1 300px;background:#fff;border:2px solid #14233f;border-radius:12px;padding:16px">
-        <label for="pname" style="font-size:14px;font-weight:600">Agent name (type it the same way each time to keep your progress)</label>
-        <input id="pname" type="text" value="{{name}}" onInput="{{setName}}" maxlength="20" placeholder="Type your name" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;padding:0 12px;font-size:16px;border:2px solid #cdc6b0;border-radius:8px;font-family:inherit">
-        <label for="pid" style="display:block;margin-top:10px;font-size:14px;font-weight:600">TDIS number (your unique ID, keeps your progress even if two people share a name)</label>
-        <input id="pid" type="text" value="{{agentId}}" onInput="{{setAgentId}}" maxlength="12" autocomplete="off" placeholder="Type your TDIS number" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;min-height:44px;padding:0 12px;font-size:16px;border:2px solid #cdc6b0;border-radius:8px;font-family:inherit">
-        <div style="font-size:13px;margin-top:6px;min-height:18px;color:#1b3a6b;font-weight:600">{{profMsg}}</div>
-        <div style="font-size:12px;color:#4a5568">Your number is scrambled before it is saved and is never shown on the leaderboard. Leave it empty to save progress by name only.</div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px">
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">Level {{level}} · {{levelTitle}}</div>
-          <div style="font-size:13px;color:#4a5568">{{xp}} XP</div>
+    <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-bottom:26px">
+
+      <section aria-label="Agent profile" style="flex:1 1 380px;max-width:560px;background:#fff;border:2px solid #14233f;border-radius:16px;overflow:hidden;box-shadow:0 6px 0 rgba(20,35,63,.12)">
+        <div style="background:#14233f;color:#e8d9a8;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:2px;font-weight:600"><span>AGENT ID</span><span style="{{profStyle}}">{{profLabel}}</span></div>
+        <div style="padding:18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+          <div style="position:relative;flex:none">
+            <div style="{{avStyle}}">{{initials}}</div>
+            <div style="position:absolute;right:-6px;bottom:-6px;background:#a8321f;color:#fff;font-weight:700;font-size:13px;border:3px solid #fff;border-radius:14px;padding:2px 8px">Lv {{level}}</div>
+          </div>
+          <div style="flex:1 1 200px;min-width:0">
+            <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{displayName}}</div>
+            <div style="font-size:15px;color:#3b475c;margin-top:2px">{{levelTitle}} · {{xp}} XP</div>
+            <div style="height:12px;background:#e8e2cf;border-radius:6px;overflow:hidden;margin-top:8px" role="progressbar" aria-label="Progress to next level"><div style="{{xpBar}}"></div></div>
+            <div style="font-size:13px;color:#4a5568;margin-top:4px">{{xpToNext}} XP to level {{nextLevel}} · {{nextTitle}}</div>
+          </div>
         </div>
-        <div style="height:12px;background:#e8e2cf;border-radius:6px;overflow:hidden;margin-top:6px"><div style="{{xpBar}}"></div></div>
-        <div style="font-size:13px;color:#4a5568;margin-top:4px">{{xpToNext}} XP to level {{nextLevel}}</div>
-        <details style="margin-top:12px">
+        <div style="padding:0 18px 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+          <div>
+            <label for="pname" style="font-size:13px;font-weight:600;color:#2b3445">👤 Agent name</label>
+            <input id="pname" type="text" value="{{name}}" onInput="{{setName}}" maxlength="20" placeholder="First and last name" autocomplete="off" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:48px;padding:0 12px;font-size:16px;border:2px solid #cdc6b0;border-radius:10px;font-family:inherit">
+          </div>
+          <div>
+            <label for="pid" style="font-size:13px;font-weight:600;color:#2b3445">🔢 TDIS number</label>
+            <input id="pid" type="text" value="{{agentId}}" onInput="{{setAgentId}}" maxlength="12" autocomplete="off" placeholder="Your unique ID" style="display:block;width:100%;box-sizing:border-box;margin-top:4px;min-height:48px;padding:0 12px;font-size:16px;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px;border:2px solid #cdc6b0;border-radius:10px">
+          </div>
+        </div>
+        <div style="padding:8px 18px 0;font-size:14px;min-height:20px;color:#1b3a6b;font-weight:600">{{profMsg}}</div>
+        <div style="padding:2px 18px 14px;font-size:12px;color:#4a5568">Type your name the same way each time. Add your TDIS number so two people with the same name never mix up progress. It is scrambled before it is saved and never shown on the leaderboard.</div>
+        <div style="border-top:1px solid #e2dcc8;padding:12px 18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <sc-if value="{{ hasStreak }}" hint-placeholder-val="{{ false }}"><span style="background:#fff1d6;border:1px solid #e0b25a;color:#7a4b00;font-weight:700;font-size:13px;padding:4px 10px;border-radius:14px">🔥 {{streakN}}-day streak</span></sc-if>
+          <span style="background:#e3f1e8;border:1px solid #9cc9ad;color:#1f6a45;font-weight:700;font-size:13px;padding:4px 10px;border-radius:14px">🏅 {{badgeCount}} of {{badgeTotal}} badges</span>
+        </div>
+        <details style="border-top:1px solid #e2dcc8;padding:10px 18px 14px">
           <summary style="cursor:pointer;font-size:14px;font-weight:600;color:#1b3a6b">📊 Levels chart</summary>
           <div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">
             <sc-for list="{{ levels }}" as="lv" hint-placeholder-count="7">
@@ -106,18 +119,37 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
           </div>
           <div style="font-size:12px;color:#4a5568;margin-top:6px">XP per game = score ÷ 8, +20 for finishing, +25 per new badge. Level N needs 40 × (N−1)² XP.</div>
         </details>
-      </div>
-      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:10px;justify-content:center">
-        <button onClick="{{ startShift }}" style="min-height:56px;padding:0 24px;border-radius:8px;border:0;background:#a8321f;color:#fff;font-size:18px;font-weight:600;animation:glow 2.4s infinite">🚀 Start full shift · {{shiftN}} cases · 3 lives</button>
-        <button onClick="{{ startDaily }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#1f6a45;color:#fff;font-size:16px;font-weight:600">{{dailyLabel}}</button>
-        <button onClick="{{ startQuick }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#8a5a00;color:#fff;font-size:16px;font-weight:600">⚡ Lightning round · 10 true or false · 12 seconds each</button>
-        <button onClick="{{ startMarathon }}" style="min-height:48px;padding:0 24px;border-radius:8px;border:0;background:#1b3a6b;color:#fff;font-size:16px;font-weight:600">🏃 Marathon · all {{allCount}} cases · 3 lives</button>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <button onClick="{{ openRef }}" style="flex:1;min-height:48px;padding:0 16px;border-radius:8px;border:2px solid #14233f;background:transparent;color:#14233f;font-size:15px;font-weight:600">📖 Reference sheet</button>
-          <label style="flex:1;min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid #14233f;border-radius:8px;padding:0 14px;box-sizing:border-box"><input type="checkbox" checked="{{timerOn}}" onChange="{{toggleTimer}}" style="width:20px;height:20px"> ⏱️ Countdown timer</label>
+      </section>
+
+      <section aria-label="Choose how to play" style="flex:2 1 420px;min-width:0">
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 4px">① Who are you training as?</h2>
+        <div role="group" aria-label="Choose your role" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+          <sc-for list="{{ roles }}" as="r" hint-placeholder-count="5"><button aria-pressed="{{r.on}}" onClick="{{ r.go }}" style="{{r.style}}">{{r.e}} {{r.n}} <span style="font-weight:500;font-size:13px">({{r.count}})</span></button></sc-for>
         </div>
-        <label style="min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid #a8321f;border-radius:8px;padding:0 14px;box-sizing:border-box"><input type="checkbox" checked="{{hardOn}}" onChange="{{toggleHard}}" style="width:20px;height:20px"> 🕵️ Hard mode: hide case titles and categories until you answer</label>
-      </div>
+        <p style="margin:0 0 18px;font-size:14px;color:#3b475c">{{roleDesc}}</p>
+
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 10px">② Pick how to play</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px">
+          <sc-for list="{{ modes }}" as="m" hint-placeholder-count="4">
+            <button onClick="{{ m.go }}" style="{{m.style}}">
+              <span style="display:flex;align-items:center;gap:10px"><span style="font-size:30px;line-height:1">{{m.e}}</span><span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px">{{m.t}}</span></span>
+              <span style="display:block;font-size:14px;margin-top:6px;opacity:.95">{{m.d}}</span>
+              <span style="display:block;font-size:13px;font-weight:700;margin-top:8px">{{m.meta}}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px" aria-label="Game formats you will see">
+          <span style="font-size:13px;font-weight:600;color:#3b475c;margin-right:4px">Formats:</span>
+          <sc-for list="{{ formats }}" as="f" hint-placeholder-count="8"><span style="background:#fff;border:1px solid #cdc6b0;border-radius:14px;padding:2px 10px;font-size:13px">{{f}}</span></sc-for>
+        </div>
+
+        <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 10px">③ Options</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <label style="{{timerStyle2}}"><input type="checkbox" checked="{{timerOn}}" onChange="{{toggleTimer}}" style="width:20px;height:20px"> ⏱️ Countdown timer</label>
+          <label style="{{hardStyle}}"><input type="checkbox" checked="{{hardOn}}" onChange="{{toggleHard}}" style="width:20px;height:20px"> 🕵️ Hard mode <span style="font-weight:500;font-size:13px">(titles hidden until you answer)</span></label>
+          <button onClick="{{ openRef }}" style="min-height:48px;padding:0 16px;border-radius:10px;border:2px solid #14233f;background:#fff;color:#14233f;font-size:15px;font-weight:600">📖 Reference sheet</button>
+        </div>
+      </section>
     </div>
 
     <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 12px">🎯 Drill one problem area (no lives)</h2>

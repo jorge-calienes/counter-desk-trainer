@@ -1197,6 +1197,12 @@ class Component extends DCLogic {
     if (s.name && s.name.trim()) this.saveProfile(s.name, s.agentId, xp, badges);
     this.beep(s.retired ? [[300, 0.2], [220, 0.3]] : [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]]);
   }
+  startQuickNow() {
+    const s = this.state; let ids = shuf(poolIds(s.role).filter(id => CASES.find(c => c.id === id).quick)); if (ids.length < 5) ids = shuf(CASES.filter(c => c.quick).map(c => c.id)); this.begin(ids.slice(0, 10), 'quick'); 
+  }
+  startDailyNow() {
+    const s = this.state; const seed = dayStr() + '|' + s.role, pool = poolIds(s.role).filter(id => !CASES.find(c => c.id === id).quick), by = {}; pool.forEach(id => { const t = typeOf(CASES.find(c => c.id === id)); (by[t] = by[t] || []).push(id); }); const tys = seedPick(Object.keys(by).map((_, i) => i), Object.keys(by).length, seed).map(i => Object.keys(by).sort()[i]); const q = []; for (let r = 0; q.length < 5 && r < 6; r++) tys.forEach(t => { const pick = seedPick(by[t], by[t].length, seed + t)[r]; if (pick !== undefined && q.length < 5) q.push(pick); }); this.begin(q, 'daily'); 
+  }
   curCase() { const s = this.state; return CASES.find(c => c.id === s.queue[s.idx]); }
   gPlace(ii, bi) {
     const s = this.state, c = this.curCase(); if (s.done || !s.gs || !c) return;
@@ -1400,8 +1406,27 @@ class Component extends DCLogic {
       boardNote: this.remoteCfg() ? (s.rerr ? 'Shared leaderboard unavailable right now. Your score is still kept in this browser.' : 'Shared leaderboard: scores from everyone using this link.') : 'Scores are saved in this browser on this device.',
       allCases: CASES.map(c => ({ title: c.title, why: c.why, catName: CAT_NAME[c.cat] })),
       cats: CATS.map(c => ({ e: c.e, n: c.n, d: c.d, count: poolIds(s.role, c.id).length, go: () => this.begin(poolIds(s.role, c.id), 'drill', c.id) })),
-      startQuick: () => { let ids = shuf(poolIds(s.role).filter(id => CASES.find(c => c.id === id).quick)); if (ids.length < 5) ids = shuf(CASES.filter(c => c.quick).map(c => c.id)); this.begin(ids.slice(0, 10), 'quick'); },
-      startDaily: () => { const seed = dayStr() + '|' + s.role, pool = poolIds(s.role).filter(id => !CASES.find(c => c.id === id).quick), by = {}; pool.forEach(id => { const t = typeOf(CASES.find(c => c.id === id)); (by[t] = by[t] || []).push(id); }); const tys = seedPick(Object.keys(by).map((_, i) => i), Object.keys(by).length, seed).map(i => Object.keys(by).sort()[i]); const q = []; for (let r = 0; q.length < 5 && r < 6; r++) tys.forEach(t => { const pick = seedPick(by[t], by[t].length, seed + t)[r]; if (pick !== undefined && q.length < 5) q.push(pick); }); this.begin(q, 'daily'); },
+      initials: (s.name.trim().split(/\s+/).map(w => w.charAt(0)).join('').slice(0, 2) || '?').toUpperCase(), displayName: s.name.trim() || 'New agent',
+      avStyle: 'width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:\'Space Grotesk\',sans-serif;font-weight:700;font-size:32px;color:#fff;border:4px solid #e8d9a8;box-sizing:border-box;background:' + ['#1b3a6b', '#a8321f', '#1f6a45', '#6a3d8f', '#8a5a00', '#0f6b7a', '#14233f'][Math.min(level - 1, 6)],
+      nextTitle: lvlName(level + 1),
+      profLabel: /^Welcome/.test(s.profMsg || '') ? '✔ PROGRESS LOADED' : /^New agent/.test(s.profMsg || '') ? '● NEW AGENT' : (s.profMsg ? '● CHECK ID' : '● NOT SAVED YET'),
+      profStyle: 'font-size:11px;letter-spacing:1px;padding:3px 9px;border-radius:10px;color:#fff;background:' + (/^Welcome/.test(s.profMsg || '') ? '#1f6a45' : /^New agent/.test(s.profMsg || '') ? '#1b3a6b' : s.profMsg ? '#a8321f' : '#6b7280'),
+      hasStreak: !!(s.daily && s.daily.streak), streakN: s.daily ? s.daily.streak : 0,
+      timerStyle2: 'min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid ' + (s.timerOn ? '#1f6a45' : '#cdc6b0') + ';background:' + (s.timerOn ? '#e3f1e8' : '#fff') + ';border-radius:10px;padding:0 14px;box-sizing:border-box;cursor:pointer',
+      hardStyle: 'min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid ' + (s.hard ? '#a8321f' : '#cdc6b0') + ';background:' + (s.hard ? '#fbe9e5' : '#fff') + ';border-radius:10px;padding:0 14px;box-sizing:border-box;cursor:pointer',
+      formats: ['🔘 Multiple choice', '🔍 Document check', '🧲 Drag and drop', '🔢 Put in order', '🧠 Memory match', '💳 Cashier register', '🧩 Logic', '⚡ True or false'],
+      modes: [
+        { e: '🚀', t: 'Full shift', d: 'Ten mixed cases from every format. The classic.', meta: Math.min(10, pool.length) + ' cases · 3 lives', go: () => this.begin(mixQueue(poolIds(s.role), 10), 'shift'),
+          style: 'text-align:left;border-radius:14px;padding:16px;border:2px solid #7a2416;background:#a8321f;color:#fff;box-shadow:0 5px 0 rgba(20,35,63,.2);animation:glow 2.4s infinite;min-height:44px' },
+        { e: '📅', t: s.daily && s.daily.last === dayStr() ? 'Daily challenge ✅' : 'Daily challenge', d: s.daily && s.daily.last === dayStr() ? 'Done today. Come back tomorrow to keep your streak.' : 'Five cases, the same for everyone today. Keep a streak.', meta: s.daily && s.daily.streak ? '🔥 ' + s.daily.streak + '-day streak' : '5 cases · bonus XP', go: () => this.startDailyNow(),
+          style: 'text-align:left;border-radius:14px;padding:16px;border:2px solid #1f6a45;background:#fff;color:#14233f;box-shadow:0 5px 0 rgba(31,106,69,.25);min-height:44px' },
+        { e: '⚡', t: 'Lightning round', d: 'True or false, fast. Twelve seconds each.', meta: '10 statements · 3 lives', go: () => this.startQuickNow(),
+          style: 'text-align:left;border-radius:14px;padding:16px;border:2px solid #8a5a00;background:#fff;color:#14233f;box-shadow:0 5px 0 rgba(138,90,0,.25);min-height:44px' },
+        { e: '🏃', t: 'Marathon', d: 'Every case for your role, formats mixed. How far can you get?', meta: pool.length + ' cases · 3 lives', go: () => this.begin(poolIds(s.role), 'marathon'),
+          style: 'text-align:left;border-radius:14px;padding:16px;border:2px solid #1b3a6b;background:#fff;color:#14233f;box-shadow:0 5px 0 rgba(27,58,107,.25);min-height:44px' }
+      ],
+      startQuick: () => this.startQuickNow(),
+      startDaily: () => this.startDailyNow(),
       dailyLabel: (s.daily && s.daily.last === dayStr() ? '✅ Daily challenge done today' : '📅 Daily challenge · 5 cases, same for everyone') + ((s.daily && s.daily.streak) ? ' · 🔥 ' + s.daily.streak + '-day streak' : ''),
       startShift: () => this.begin(mixQueue(poolIds(s.role), 10), 'shift'),
       startMarathon: () => this.begin(poolIds(s.role), 'marathon'),
