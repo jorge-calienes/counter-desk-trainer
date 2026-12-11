@@ -1038,7 +1038,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { screen: 'home', mode: 'shift', cat: '', queue: [], idx: 0, sel: [], done: false, ok: false, timeout: false,
       score: 0, streak: 0, best: 0, delay: 0, hearts: 3, log: [], t: 30000, tMax: 30000, lastPts: 0, lastFast: false, fast: 0,
-      step: 1, name: '', xp: 0, badges: [], daily: { last: '', streak: 0 }, board: [], rboard: null, rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
+      step: 1, name: '', xp: 0, badges: [], daily: { last: '', streak: 0 }, board: [], rboard: null, boardTab: 'Shift', rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
   }
   componentDidMount() {
     try {
@@ -1063,13 +1063,15 @@ class Component extends DCLogic {
     rows.forEach(r => { const nk = this.nameKey(r.name), k = (nk && nk !== 'agent') ? 'name:' + nk : 'dev:' + (r.key || r.id); if (!m[k] || r.score > m[k].score) m[k] = r; });
     return Object.keys(m).map(k => m[k]).sort((x, y) => y.score - x.score).slice(0, 10);
   }
+  baseMode(m) { return String(m || 'Shift').split(' · ')[0]; }
+  bestPerMode(rows) { const by = {}; rows.forEach(r => { const b = this.baseMode(r.mode); (by[b] = by[b] || []).push(r); }); return Object.keys(by).reduce((a, b) => a.concat(this.bestPerPlayer(by[b])), []); }
   fetchBoard() {
     const c = this.remoteCfg(); if (!c) return Promise.resolve();
     const h = { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey };
     const grab = (path) => fetch(c.supabaseUrl + '/rest/v1/' + path, { headers: h }).then(r => r.ok ? r.json() : Promise.reject(r.status));
-    return grab('leaderboard?select=name,score,right_count,total,mode,player_key&order=score.desc,created_at.asc&limit=50')
-      .catch(() => grab('scores?select=client_id,name,score,right_count,total,mode,player_key&order=score.desc,created_at.asc&limit=200'))
-      .then(rows => this.setState({ rboard: this.bestPerPlayer(rows.map(r => ({ id: r.player_key || r.client_id, key: r.player_key, name: r.name, score: r.score, right: r.right_count, total: r.total, mode: r.mode }))), rerr: false, boardAt: Date.now() }))
+    return grab('leaderboard_by_mode?select=name,score,right_count,total,mode,player_key&order=score.desc,created_at.asc&limit=500')
+      .catch(() => grab('scores?select=client_id,name,score,right_count,total,mode,player_key&order=score.desc,created_at.asc&limit=500'))
+      .then(rows => this.setState({ rboard: this.bestPerMode(rows.map(r => ({ id: r.player_key || r.client_id, key: r.player_key, name: r.name, score: r.score, right: r.right_count, total: r.total, mode: r.mode }))), rerr: false, boardAt: Date.now() }))
       .catch(() => this.setState({ rerr: true }));
   }
   deviceId() { try { let d = window.localStorage.getItem('counterdesk.dev'); if (!d) { d = String(Date.now()) + Math.floor(Math.random() * 1000); window.localStorage.setItem('counterdesk.dev', d); } return d; } catch (e) { return 'x' + Date.now(); } }
@@ -1081,9 +1083,9 @@ class Component extends DCLogic {
       return fetch(c.supabaseUrl + '/rest/v1/scores', { method: 'POST', headers: { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ client_id: String(entry.id), player_key: key, name: entry.name, score: entry.score, right_count: entry.right, total: entry.total, mode: entry.mode }) })
         .then(r => { if (!r.ok) throw new Error(r.status); return this.fetchBoard(); })
-        .then(() => { const b = this.state.rboard || [], k = b.findIndex(e => this.nameKey(e.name) === this.nameKey(entry.name) && (named || e.key === key || e.id === key));
+        .then(() => { const bm = this.baseMode(entry.mode), b = this.bestPerPlayer((this.state.rboard || []).filter(e => this.baseMode(e.mode) === bm)), k = b.findIndex(e => this.nameKey(e.name) === this.nameKey(entry.name) && (named || e.key === key || e.id === key));
           const best = k >= 0 ? b[k].score : entry.score;
-          this.setState({ boardMsg: k < 0 ? 'Saved. Your best score is ' + best + ', not in the top 10 yet.' : (best > entry.score ? 'Your best score is still ' + best + ' (#' + (k + 1) + '). Beat it to climb.' : 'New best! You are #' + (k + 1) + ' on the shared leaderboard with ' + best + '.') });
+          this.setState({ boardTab: bm, boardMsg: k < 0 ? 'Saved. Your best ' + bm + ' score is ' + best + ', not in the top 10 yet.' : (best > entry.score ? 'Your best ' + bm + ' score is still ' + best + ' (#' + (k + 1) + '). Beat it to climb.' : 'New best! You are #' + (k + 1) + ' on the ' + bm + ' leaderboard with ' + best + '.') });
         });
     }).catch(() => this.setState({ rerr: true }));
   }
@@ -1197,15 +1199,16 @@ class Component extends DCLogic {
     const xp = s.xp + xpGain;
     const lvlUp = lvlOf(xp) > lvlOf(s.xp);
     const entry = { id: Date.now(), name: s.name.trim() || 'Agent', score: s.score, right, total: s.queue.length, mode: (s.mode === 'shift' ? 'Shift' : s.mode === 'marathon' ? 'Marathon' : s.mode === 'quick' ? 'Lightning' : s.mode === 'daily' ? 'Daily' : 'Drill') + (s.hard ? ' · Hard' : '') + (s.role === 'all' ? '' : ' · ' + ROLES.find(r => r.id === s.role).n) };
-    const board = this.bestPerPlayer(s.board.concat([entry]).map(e => Object.assign({ key: 'name:' + this.nameKey(e.name) }, e)));
-    const pos = board.findIndex(e => this.nameKey(e.name) === this.nameKey(entry.name));
+    const board = this.bestPerMode(s.board.concat([entry]).map(e => Object.assign({ key: 'name:' + this.nameKey(e.name) }, e)));
+    const bm = this.baseMode(entry.mode), mb = this.bestPerPlayer(board.filter(e => this.baseMode(e.mode) === bm));
+    const pos = mb.findIndex(e => this.nameKey(e.name) === this.nameKey(entry.name));
     const badges = s.badges.concat(earned);
-    const boardMsg = pos >= 0 ? (board[pos].id === entry.id ? 'New best! You are #' + (pos + 1) + ' on this device\'s leaderboard.' : 'Your best score is still ' + board[pos].score + ' (#' + (pos + 1) + ').') : 'Not in the top 10 this time. Beat ' + board[board.length - 1].score + ' to get on the board.';
+    const boardMsg = pos >= 0 ? (mb[pos].id === entry.id ? 'New best! You are #' + (pos + 1) + ' on this device\'s ' + bm + ' leaderboard.' : 'Your best ' + bm + ' score is still ' + mb[pos].score + ' (#' + (pos + 1) + ').') : 'Not in the top 10 this time. Beat ' + mb[mb.length - 1].score + ' to get on the ' + bm + ' board.';
     const cols = ['#e0543c', '#f2b01e', '#1f8a5b', '#3b6fe0', '#7a3fc0', '#ff7aa8'];
     const confetti = Array.from({ length: 40 }, (_, i) => ({ style: 'position:absolute;top:-24px;left:' + (Math.random() * 100) + '%;width:' + (6 + Math.random() * 7) + 'px;height:' + (10 + Math.random() * 8) + 'px;background:' + cols[i % 6] + ';border-radius:2px;animation:fall ' + (2.6 + Math.random() * 2) + 's linear ' + (Math.random() * 1.2) + 's 2 both' }));
     const pc = n ? right / n : 0;
     const tier = s.retired ? 4 : pc >= 0.9 ? 0 : pc >= 0.7 ? 1 : pc >= 0.5 ? 2 : 3;
-    this.setState({ screen: 'result', shown: 0, confetti, tier, xp, badges, daily, board, newBadges: earned, xpGain, lvlUp, boardMsg, lastEntry: entry.id,
+    this.setState({ screen: 'result', boardTab: bm, shown: 0, confetti, tier, xp, badges, daily, board, newBadges: earned, xpGain, lvlUp, boardMsg, lastEntry: entry.id,
       endLabel: s.retired ? 'SENT FOR RETRAINING' : 'END OF SHIFT' });
     this.save({ xp, badges, board, daily });
     this.postScore(entry);
@@ -1415,10 +1418,13 @@ class Component extends DCLogic {
       badges: BADGES.map((b) => { const e = s.badges.indexOf(b.id) >= 0; return Object.assign({ n: b.n, d: b.d, status: e ? '✨ Earned' : '🔒 Locked',
         style: 'border-radius:8px;padding:10px 12px;border:2px solid ' + (e ? '#1f6a45' : '#cdc6b0') + ';background:' + (e ? '#e3f1e8' : '#fff') + ';color:' + (e ? '#14233f' : '#4a5568') }, art(BADGES.indexOf(b), !e, BEMOJI[b.id])); }),
       badgeCount: s.badges.length, badgeTotal: BADGES.length,
-      board: this.bestPerPlayer((this.remoteCfg() && s.rboard ? s.rboard : s.board).map(e => Object.assign({}, e, { key: e.key || ('name:' + this.nameKey(e.name)) }))).map((e, i) => ({ pos: ['🥇', '🥈', '🥉'][i] || String(i + 1), name: e.name, you: this.nameKey(e.name) === this.nameKey(s.name) && !!this.nameKey(s.name), score: e.score, right: e.right, total: e.total, mode: e.mode,
+      board: this.bestPerPlayer((this.remoteCfg() && s.rboard ? s.rboard : s.board).filter(e => this.baseMode(e.mode) === (s.boardTab || 'Shift')).map(e => Object.assign({}, e, { key: e.key || ('name:' + this.nameKey(e.name)) }))).map((e, i) => ({ pos: ['🥇', '🥈', '🥉'][i] || String(i + 1), name: e.name, you: this.nameKey(e.name) === this.nameKey(s.name) && !!this.nameKey(s.name), score: e.score, right: e.right, total: e.total, mode: String(e.mode || '').split(' · ').slice(1).join(' · '),
         style: 'display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;border:2px solid ' + (this.nameKey(e.name) === this.nameKey(s.name) && this.nameKey(s.name) ? '#a8321f' : '#cdc6b0') + ';background:' + (this.nameKey(e.name) === this.nameKey(s.name) && this.nameKey(s.name) ? '#fbeeea' : '#fff') })),
+      boardTabs: ['Shift', 'Lightning', 'Daily', 'Marathon', 'Drill'].map(m => { const on = (s.boardTab || 'Shift') === m; return { n: ({ Shift: '🕘 Shift', Lightning: '⚡ Lightning', Daily: '📅 Daily', Marathon: '🏃 Marathon', Drill: '🎯 Drill' })[m], on, go: () => this.setState({ boardTab: m }),
+        style: 'min-height:40px;padding:0 12px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;border:2px solid #14233f;background:' + (on ? '#14233f' : '#fff') + ';color:' + (on ? '#fff' : '#14233f') }; }),
+      boardTabName: s.boardTab || 'Shift',
       refreshBoard: () => this.fetchBoard(), boardAgo: s.boardAt ? 'Updated ' + new Date(s.boardAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
-      noBoard: (this.remoteCfg() && s.rboard ? s.rboard : s.board).length === 0,
+      noBoard: (this.remoteCfg() && s.rboard ? s.rboard : s.board).filter(e => this.baseMode(e.mode) === (s.boardTab || 'Shift')).length === 0,
       profMsg: s.profMsg || '', agentId: s.agentId || '',
       boardNote: this.remoteCfg() ? (s.rerr ? 'Shared leaderboard unavailable right now. Your score is still kept in this browser.' : 'Shared leaderboard: scores from everyone using this link.') : 'Scores are saved in this browser on this device.',
       allCases: CASES.map(c => ({ title: c.title, why: c.why, catName: CAT_NAME[c.cat] })),

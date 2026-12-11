@@ -92,3 +92,16 @@ from (
 order by pk, score desc, created_at asc;
 
 grant select on public.leaderboard to anon, authenticated;
+
+-- One row per person per game mode (best score), used by the mode tabs.
+create or replace view public.leaderboard_by_mode with (security_invoker = true) as
+select distinct on (pk, base_mode) name, score, right_count, total, mode, base_mode, created_at, pk as player_key
+from (
+  select s.name, s.score, s.right_count, s.total, s.mode, s.created_at,
+    split_part(s.mode, ' · ', 1) as base_mode,
+    case when lower(btrim(s.name)) = any (array['agent','']) then 'dev:' || coalesce(s.player_key, s.client_id)
+         else 'name:' || lower(regexp_replace(btrim(s.name), '\s+', ' ', 'g')) end as pk
+  from public.scores s
+) t
+order by pk, base_mode, score desc, created_at;
+grant select on public.leaderboard_by_mode to anon, authenticated;
