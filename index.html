@@ -30,6 +30,25 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
 @keyframes pulse{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.15);opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+@keyframes snowfall{from{transform:translate3d(0,-20px,0)}to{transform:translate3d(var(--dx,30px),105vh,0)}}
+@keyframes bulb{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes giftbob{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.12)}}
+@keyframes burst{from{transform:translate3d(0,0,0) scale(.4);opacity:1}to{transform:translate3d(var(--bx),var(--by),0) scale(1.3) rotate(var(--br));opacity:0}}
+.snow{position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;z-index:40;overflow:hidden;display:none}
+.xmas .snow{display:block}
+.snow i{position:absolute;top:0;color:#fff;font-style:normal;text-shadow:0 0 3px rgba(20,60,90,.55);animation:snowfall linear infinite;will-change:transform}
+.xmas-burst{position:fixed;z-index:60;pointer-events:none;font-size:26px;animation:burst 1.6s ease-out forwards}
+.xmas [style*="min-height:100vh"]{background-color:#f7f3ea!important;background-image:radial-gradient(rgba(255,255,255,.95) 1.6px,transparent 2.2px),radial-gradient(rgba(190,215,200,.35) 1.2px,transparent 2px);background-size:46px 46px,29px 29px;background-position:0 0,14px 20px}
+.xmas [style*="background:#14233f"]{background:#0f4d2e!important}
+.xmas [style*="background:#223a63"]{background:#1a6a42!important}
+.xmas [style*="border:2px solid #14233f"]{border-color:#0f4d2e!important}
+.xmas [style*="background:#a8321f"]{background:#c1272d!important}
+.xmas [style*="border:2px solid #a8321f"]{border-color:#c1272d!important}
+.xmas header{position:relative;margin-bottom:12px;border-bottom:3px solid #c1272d}
+.xmas header::after{content:'';position:absolute;left:0;right:0;bottom:-15px;height:12px;pointer-events:none;background:radial-gradient(circle at 10px 6px,#e5322d 0 4px,transparent 5px) 0 0/48px 12px repeat-x,radial-gradient(circle at 10px 6px,#f5c542 0 4px,transparent 5px) 12px 0/48px 12px repeat-x,radial-gradient(circle at 10px 6px,#3fc27a 0 4px,transparent 5px) 24px 0/48px 12px repeat-x,radial-gradient(circle at 10px 6px,#4da3ff 0 4px,transparent 5px) 36px 0/48px 12px repeat-x;animation:bulb 1.4s ease-in-out infinite}
+.xmas h2,.xmas h3{color:#0f4d2e}
+.xmas a{color:#0f4d2e}
+.xmas button:focus-visible,.xmas input:focus-visible{outline-color:#c1272d}
 </style>
 </head>
 <body>
@@ -47,7 +66,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
   </defs></svg>
   <header style="background:#14233f;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
     <div style="display:flex;align-items:center;gap:12px">
-      <div style="width:40px;height:40px;border:2px solid #e8d9a8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#e8d9a8">CD</div>
+      <div style="position:relative;width:40px;height:40px;border:2px solid #e8d9a8;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#e8d9a8">CD<sc-if value="{{ xmasOn }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-17px;left:-7px;font-size:22px;transform:rotate(-18deg)" aria-hidden="true">🎅</span></sc-if></div>
       <div>
         <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px;line-height:1.1">Counter Desk</div>
         <div style="font-size:13px;color:#cfd6e4">Passport acceptance training game</div>
@@ -64,7 +83,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
         </sc-if>
       </div>
     </sc-if>
-    <div style="display:flex;gap:8px">
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <sc-if value="{{ xmasOn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ring }}" aria-label="Ring the sleigh bells" style="min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #e8d9a8;background:#c1272d;color:#fff;font-size:14px;font-weight:600">🎄 {{xmasDays}} · 🔔 tap</button></sc-if>
       <button onClick="{{ toggleMute }}" style="min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #e8d9a8;background:transparent;color:#fff;font-size:14px">{{muteLabel}}</button>
       <sc-if value="{{ notHome }}" hint-placeholder-val="{{ false }}">
         <button onClick="{{ goHome }}" style="min-height:44px;padding:0 16px;border-radius:6px;border:1px solid #e8d9a8;background:transparent;color:#fff;font-size:14px">🏠 Back to desk</button>
@@ -156,6 +176,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
       <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
         <h2 style="font-family:'Space Grotesk',sans-serif;font-size:26px;margin:0 0 6px">Start playing</h2>
         <p style="margin:0 0 22px;color:#3b475c;font-size:16px">Playing as <b>{{displayName}}</b> · {{roleName}} · Level {{level}}. Pick a game to begin.</p>
+        <sc-if value="{{ giftReady }}" hint-placeholder-val="{{ false }}"><button onClick="{{ openGift }}" style="display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;text-align:left;margin:0 0 20px;padding:14px 18px;border-radius:14px;border:2px dashed #c1272d;background:#fff6f4;color:#14233f;font-size:16px;font-weight:600"><span style="font-size:36px;display:inline-block;animation:giftbob 1.2s ease-in-out infinite" aria-hidden="true">🎁</span><span>Santa left a gift at your desk today. <span style="font-weight:500">Tap to open it for bonus XP.</span></span></button></sc-if>
+        <sc-if value="{{ giftMsg }}" hint-placeholder-val="{{ false }}"><p style="margin:0 0 20px;padding:12px 16px;border-radius:12px;background:#e3f1e8;border:2px solid #1f6a45;font-weight:600">{{giftMsg}}</p></sc-if>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px;margin-bottom:22px">
           <sc-for list="{{ modes }}" as="m" hint-placeholder-count="4">
             <button onClick="{{ m.go }}" style="{{m.style}}">
@@ -173,6 +195,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px">
           <label style="{{timerStyle2}}"><input type="checkbox" checked="{{timerOn}}" onChange="{{toggleTimer}}" style="width:20px;height:20px"> ⏱️ Countdown timer</label>
           <label style="{{hardStyle}}"><input type="checkbox" checked="{{hardOn}}" onChange="{{toggleHard}}" style="width:20px;height:20px"> 🕵️ Hard mode <span style="font-weight:500;font-size:13px">(titles hidden until you answer)</span></label>
+          <label style="{{xmasStyle}}"><input type="checkbox" checked="{{xmasOn}}" onChange="{{toggleXmas}}" style="width:20px;height:20px"> 🎄 Christmas theme <span style="font-weight:500;font-size:13px">(snow, lights, jingles)</span></label>
           <button onClick="{{ openRef }}" style="min-height:48px;padding:0 16px;border-radius:10px;border:2px solid #14233f;background:#fff;color:#14233f;font-size:15px;font-weight:600">📖 Reference sheet</button>
         </div>
         <button onClick="{{ stepBack }}" style="min-height:48px;padding:0 22px;border-radius:12px;border:2px solid #14233f;background:#fff;color:#14233f;font-size:16px;font-weight:600">← Back to role</button>
@@ -434,6 +457,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
         </div>
       </sc-if>
       <p style="margin:0 0 20px;font-size:15px">{{boardMsg}}</p>
+      <sc-if value="{{ xmasOn }}" hint-placeholder-val="{{ false }}"><p style="margin:-8px 0 20px;font-size:16px;font-weight:600;color:#c1272d">🎅 Merry Christmas from the counter desk. Thank you for the great work this year!</p></sc-if>
       <sc-if value="{{ hasMissed }}" hint-placeholder-val="{{ false }}">
         <h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0 0 10px">📚 Review these before your next shift</h2>
         <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px">

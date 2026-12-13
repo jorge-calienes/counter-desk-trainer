@@ -1000,6 +1000,8 @@ const RINGS = { gGold: '#f6d3b3', gSilver: '#d6d6d6', gBronze: '#cdb8ad', gBlue:
 const BEMOJI = { first: '🎟️', perfect: '💯', combo: '🔥', speed: '⚡', clean: '✅', survivor: '🛡️', eagle: '🦅', pro_svc: '💵', pro_pay: '💳', pro_chk: '🧾', pro_cour: '📦', pro_photo: '📸', pro_id: '🆔', pro_info: '📝', pro_orig: '📜' };
 const art = (i, locked, emoji) => { const sh = SHAPES[i % 3], g = locked ? 'gGray' : GR[i % GR.length];
   return { pd: sh.pd, rib: sh.rib, fill: 'url(#' + g + ')', ring: RINGS[g], emoji: locked ? '🔒' : emoji, svgStyle: locked ? 'opacity:.65;' : '' }; };
+const inSeason = () => { const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6); };
+const xmasLabel = () => { const n = new Date(), y = n.getFullYear(), t = new Date(y, 11, 25), today = new Date(y, n.getMonth(), n.getDate()), k = Math.round((t - today) / 86400000); return k > 1 ? k + ' days to Christmas' : k === 1 ? 'Christmas is tomorrow' : k === 0 ? 'Merry Christmas!' : 'Happy holidays!'; };
 const dayStr = (d) => { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const yesterdayStr = () => { const d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); };
 const seedPick = (arr, n, seed) => {
@@ -1038,13 +1040,14 @@ class Component extends DCLogic {
     super(props);
     this.state = { screen: 'home', mode: 'shift', cat: '', queue: [], idx: 0, sel: [], done: false, ok: false, timeout: false,
       score: 0, streak: 0, best: 0, delay: 0, hearts: 3, log: [], t: 30000, tMax: 30000, lastPts: 0, lastFast: false, fast: 0,
-      step: 1, name: '', xp: 0, badges: [], daily: { last: '', streak: 0 }, board: [], rboard: null, boardTab: 'Shift', rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
+      step: 1, name: '', xp: 0, badges: [], daily: { last: '', streak: 0 }, board: [], rboard: null, boardTab: 'Shift', xmas: inSeason(), gift: '', giftMsg: '', rerr: false, profMsg: '', progName: '', agentId: '', timerOn: true, hard: true, muted: false, newBadges: [], xpGain: 0, lvlUp: false, boardMsg: '', endLabel: '', retired: false, shown: 0, confetti: [], tier: 3, role: 'all', spotOk: 0 };
   }
   componentDidMount() {
     try {
       const p = JSON.parse(window.localStorage.getItem(KEY) || 'null');
-      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: p.agentId || '', daily: p.daily || { last: '', streak: 0 } });
+      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: p.agentId || '', daily: p.daily || { last: '', streak: 0 }, gift: p.gift || '', xmas: p.xmas === undefined ? inSeason() : !!p.xmas });
     } catch (e) {}
+    this.applyTheme();
     if ((this.state.name && this.state.name.trim()) || this.state.agentId) this.setState({ step: 3 });
     this.fetchBoard();
     this._boardTimer = setInterval(() => { if (this.state.screen === 'home' && !document.hidden) this.fetchBoard(); }, 45000);
@@ -1141,8 +1144,22 @@ class Component extends DCLogic {
   componentWillUnmount() { clearInterval(this.timer); clearInterval(this.counter); }
   save(extra) {
     const s = Object.assign({}, this.state, extra || {});
-    try { window.localStorage.setItem(KEY, JSON.stringify({ name: s.name, xp: s.xp, badges: s.badges, board: s.board, timerOn: s.timerOn, hard: s.hard, muted: s.muted, role: s.role, progName: s.progName, agentId: s.agentId, daily: s.daily })); } catch (e) {}
+    try { window.localStorage.setItem(KEY, JSON.stringify({ name: s.name, xp: s.xp, badges: s.badges, board: s.board, timerOn: s.timerOn, hard: s.hard, muted: s.muted, role: s.role, progName: s.progName, agentId: s.agentId, daily: s.daily, gift: s.gift, xmas: s.xmas })); } catch (e) {}
   }
+  applyTheme() {
+    document.documentElement.classList.toggle('xmas', !!this.state.xmas);
+    if (!this.snowEl) {
+      const el = document.createElement('div'); el.className = 'snow'; el.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < 46; i++) { const f = document.createElement('i'); f.textContent = i % 5 === 0 ? '❄' : '•'; f.style.cssText = 'left:' + (Math.random() * 100) + '%;font-size:' + (8 + Math.random() * 14) + 'px;opacity:' + (0.55 + Math.random() * 0.45) + ';animation-duration:' + (7 + Math.random() * 9) + 's;animation-delay:-' + (Math.random() * 14) + 's;--dx:' + (Math.round(Math.random() * 80) - 40) + 'px'; el.appendChild(f); }
+      document.body.appendChild(el); this.snowEl = el;
+    }
+  }
+  burst(from) {
+    const em = ['🎄', '⭐', '🎁', '❄️', '🔔', '🍪', '🦌'], r = from || { x: window.innerWidth / 2, y: window.innerHeight / 3 };
+    for (let i = 0; i < 22; i++) { const e = document.createElement('div'); e.className = 'xmas-burst'; e.textContent = em[i % em.length]; const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 190;
+      e.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;--bx:' + Math.round(Math.cos(a) * d) + 'px;--by:' + Math.round(Math.sin(a) * d - 40) + 'px;--br:' + Math.round(Math.random() * 360 - 180) + 'deg'; document.body.appendChild(e); setTimeout(() => e.remove(), 1700); }
+  }
+  jingle() { this.beep([[659, 0.1], [659, 0.1], [659, 0.2], [659, 0.1], [659, 0.1], [659, 0.2], [659, 0.1], [784, 0.1], [523, 0.15], [587, 0.1], [659, 0.3]]); }
   beep(seq) {
     if (this.state.muted) return;
     try {
@@ -1178,7 +1195,7 @@ class Component extends DCLogic {
     this.setState({ sel, done: true, ok, timeout: !!timeout, streak, best: Math.max(s.best, streak), score: s.score + pts, lastPts: pts, lastFast: fastHit,
       fast: s.fast + (fastHit ? 1 : 0), spotOk: s.spotOk + (ok && cur.spot ? 1 : 0), delay: s.delay + (ok ? 0 : cur.delay), hearts: s.hearts - (!ok && lives ? 1 : 0),
       log: s.log.concat([{ id: cur.id, ok }]) });
-    this.beep(ok ? [[523, 0.09], [659, 0.09], [784, 0.16]] : [[220, 0.18], [150, 0.28]]);
+    this.beep(ok ? (s.xmas ? [[659, 0.08], [659, 0.08], [659, 0.18]] : [[523, 0.09], [659, 0.09], [784, 0.16]]) : [[220, 0.18], [150, 0.28]]);
   }
   finish() {
     const s = this.state;
@@ -1204,7 +1221,7 @@ class Component extends DCLogic {
     const pos = mb.findIndex(e => this.nameKey(e.name) === this.nameKey(entry.name));
     const badges = s.badges.concat(earned);
     const boardMsg = pos >= 0 ? (mb[pos].id === entry.id ? 'New best! You are #' + (pos + 1) + ' on this device\'s ' + bm + ' leaderboard.' : 'Your best ' + bm + ' score is still ' + mb[pos].score + ' (#' + (pos + 1) + ').') : 'Not in the top 10 this time. Beat ' + mb[mb.length - 1].score + ' to get on the ' + bm + ' board.';
-    const cols = ['#e0543c', '#f2b01e', '#1f8a5b', '#3b6fe0', '#7a3fc0', '#ff7aa8'];
+    const cols = s.xmas ? ['#c1272d', '#f5c542', '#1f8a5b', '#ffffff', '#0f4d2e', '#e8d9a8'] : ['#e0543c', '#f2b01e', '#1f8a5b', '#3b6fe0', '#7a3fc0', '#ff7aa8'];
     const confetti = Array.from({ length: 40 }, (_, i) => ({ style: 'position:absolute;top:-24px;left:' + (Math.random() * 100) + '%;width:' + (6 + Math.random() * 7) + 'px;height:' + (10 + Math.random() * 8) + 'px;background:' + cols[i % 6] + ';border-radius:2px;animation:fall ' + (2.6 + Math.random() * 2) + 's linear ' + (Math.random() * 1.2) + 's 2 both' }));
     const pc = n ? right / n : 0;
     const tier = s.retired ? 4 : pc >= 0.9 ? 0 : pc >= 0.7 ? 1 : pc >= 0.5 ? 2 : 3;
@@ -1213,7 +1230,7 @@ class Component extends DCLogic {
     this.save({ xp, badges, board, daily });
     this.postScore(entry);
     if (s.name && s.name.trim()) this.saveProfile(s.name, s.agentId, xp, badges);
-    this.beep(s.retired ? [[300, 0.2], [220, 0.3]] : [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]]);
+    if (s.xmas && !s.retired) this.jingle(); else this.beep(s.retired ? [[300, 0.2], [220, 0.3]] : [[523, 0.1], [659, 0.1], [784, 0.1], [1047, 0.3]]);
   }
   startQuickNow() {
     const s = this.state; let ids = shuf(poolIds(s.role).filter(id => CASES.find(c => c.id === id).quick)); if (ids.length < 5) ids = shuf(CASES.filter(c => c.quick).map(c => c.id)); this.begin(ids.slice(0, 10), 'quick'); 
@@ -1469,9 +1486,16 @@ class Component extends DCLogic {
       setAgentId: e => { const v = this.cleanId(e && e.target ? e.target.value : ''); this.setState({ agentId: v, profMsg: this.remoteCfg() && v ? 'Checking for saved progress…' : '' }); this.save({ agentId: v }); clearTimeout(this.nameTimer); this.nameTimer = setTimeout(() => this.syncProfile(this.state.name, this.state.agentId), 900); },
       toggleTimer: () => { const v = !this.state.timerOn; this.setState({ timerOn: v }); this.save({ timerOn: v }); },
       toggleHard: () => { const v = !this.state.hard; this.setState({ hard: v }); this.save({ hard: v }); },
+      xmasOn: !!s.xmas, xmasDays: xmasLabel(), giftReady: !!s.xmas && s.gift !== dayStr(), giftMsg: s.giftMsg || '',
+      xmasStyle: 'min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid ' + (s.xmas ? '#c1272d' : '#cdc6b0') + ';border-radius:10px;padding:0 14px;background:' + (s.xmas ? '#fbeeea' : '#fff') + ';color:#14233f;cursor:pointer',
+      toggleXmas: () => { const v = !this.state.xmas; this.setState({ xmas: v }); this.applyTheme(); this.save({ xmas: v }); if (v) { this.jingle(); this.burst(); } },
+      ring: (e) => { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null; this.jingle(); this.burst(r ? { x: r.left + r.width / 2, y: r.bottom } : null); },
+      openGift: (e) => { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null, n = 15 + Math.floor(Math.random() * 26), xp = this.state.xp + n;
+        this.setState({ xp, gift: dayStr(), giftMsg: '🎅 Ho ho ho! Santa left you +' + n + ' XP. Come back tomorrow for another gift.' }); this.save({ xp, gift: dayStr() }); this.jingle(); this.burst(r ? { x: r.left + 60, y: r.top + 30 } : null);
+        if (this.state.name && this.state.name.trim()) this.saveProfile(this.state.name, this.state.agentId, xp, this.state.badges); },
       toggleMute: () => { const v = !this.state.muted; this.setState({ muted: v }); this.save({ muted: v }); },
       openRef: () => this.setState({ screen: 'ref' }),
-      goHome: () => { this.setState({ screen: 'home' }); this.fetchBoard(); },
+      goHome: () => { this.setState({ screen: 'home', giftMsg: '' }); this.fetchBoard(); },
       submit: () => { const st = this.state; const cu = CASES.find(c => c.id === st.queue[st.idx]); if (!st.done && (st.sel.length || (cu && cu.spot))) this.answer(st.sel, false); },
       next: () => {
         const st = this.state;
