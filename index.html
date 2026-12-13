@@ -62,6 +62,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
     <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5fd0"/><stop offset="1" stop-color="#80b4ff"/></linearGradient>
     <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17795a"/><stop offset="1" stop-color="#76dba3"/></linearGradient>
     <linearGradient id="gPurple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c34b5"/><stop offset="1" stop-color="#c9a2f5"/></linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8141c"/><stop offset="1" stop-color="#ff6b6b"/></linearGradient>
     <linearGradient id="gGray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ad"/><stop offset="1" stop-color="#d0d5db"/></linearGradient>
   </defs></svg>
   <header style="background:#14233f;color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
@@ -238,7 +239,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1b3a
         </div>
       </section>
       <section style="flex:1 1 380px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0">🏆 Leaderboard</h2><button onClick="{{ refreshBoard }}" style="min-height:40px;padding:0 14px;border-radius:8px;border:2px solid #14233f;background:#fff;color:#14233f;font-size:14px;font-weight:600">↻ Refresh</button></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px"><h2 style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin:0">{{boardTitle}}</h2><button onClick="{{ refreshBoard }}" style="min-height:40px;padding:0 14px;border-radius:8px;border:2px solid #14233f;background:#fff;color:#14233f;font-size:14px;font-weight:600">↻ Refresh</button></div>
         <p style="margin:0 0 10px;font-size:13px;color:#4a5568">Each person appears once per game mode, with their best score. {{boardAgo}}</p>
         <div role="tablist" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px"><sc-for list="{{ boardTabs }}" as="t" hint-placeholder-count="5"><button onClick="{{ t.go }}" style="{{t.style}}">{{t.n}}</button></sc-for></div>
         <sc-if value="{{ noBoard }}" hint-placeholder-val="{{ false }}"><p style="margin:0;color:#4a5568">No {{boardTabName}} scores yet. Play one to get on this board.</p></sc-if>

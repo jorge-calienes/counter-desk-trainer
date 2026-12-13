@@ -978,7 +978,10 @@ const BADGES = [
   { id: 'clean', n: 'Zero Delay', d: 'No delay days across 5+ cases.' },
   { id: 'survivor', n: 'Marathon Survivor', d: 'Finish the marathon with a life left.' },
   { id: 'eagle', n: 'Eagle Eye', d: 'Get 3 document checks right in one game.' }
-].concat(CATS.map(c => ({ id: 'pro_' + c.id, n: c.n + ' Pro', d: 'Perfect drill in ' + c.n + '.' })));
+].concat(CATS.map(c => ({ id: 'pro_' + c.id, n: c.n + ' Pro', d: 'Perfect drill in ' + c.n + '.' }))).concat([
+  { id: 'santa', n: 'Santa\'s Helper', d: 'Open Santa\'s gift at your desk.', hol: 1 },
+  { id: 'bells', n: 'Sleigh Bell Ringer', d: 'Ring the sleigh bells 5 times.', hol: 1 },
+  { id: 'nice', n: 'Nice List', d: '90% or better on a shift of 8+ cases in December.', hol: 1 }]);
 const BASE = 'display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:52px;padding:10px 14px;border-radius:8px;font-size:16px;color:#14233f;box-sizing:border-box;';
 const KEY = 'counterdesk.v1';
 const ROLES = [{ id: 'all', e: '🌐', n: 'All roles', d: 'Every case, mixed.' }, { id: 'greeter', e: '👋', n: 'Greeter / Check-in', d: 'Catch problems at the door, before the customer reaches the window.' },
@@ -996,9 +999,9 @@ const FACES = ['👩','👨','🧑','👵','👴','👩‍🦱','👨‍🦰','�
 const SHAPES = [{ pd: 'M50 4C62 12 78 12 92 10C92 50 86 78 50 104C14 78 8 50 8 10C22 12 38 12 50 4Z', rib: 1 },
   { pd: 'M50 4L94 30L84 86L50 104L16 86L6 30Z', rib: 0 }, { pd: 'M10 8H90V58A40 40 0 0 1 10 58Z', rib: 0 }];
 const GR = ['gGold', 'gSilver', 'gBronze', 'gBlue', 'gGreen', 'gPurple'];
-const RINGS = { gGold: '#f6d3b3', gSilver: '#d6d6d6', gBronze: '#cdb8ad', gBlue: '#c4d4ff', gGreen: '#c6efd9', gPurple: '#e0ccf7', gGray: '#cfcfcf' };
-const BEMOJI = { first: '🎟️', perfect: '💯', combo: '🔥', speed: '⚡', clean: '✅', survivor: '🛡️', eagle: '🦅', pro_svc: '💵', pro_pay: '💳', pro_chk: '🧾', pro_cour: '📦', pro_photo: '📸', pro_id: '🆔', pro_info: '📝', pro_orig: '📜' };
-const art = (i, locked, emoji) => { const sh = SHAPES[i % 3], g = locked ? 'gGray' : GR[i % GR.length];
+const RINGS = { gRed: '#f3c4c4', gGold: '#f6d3b3', gSilver: '#d6d6d6', gBronze: '#cdb8ad', gBlue: '#c4d4ff', gGreen: '#c6efd9', gPurple: '#e0ccf7', gGray: '#cfcfcf' };
+const BEMOJI = { santa: '🎅', bells: '🔔', nice: '🎄', first: '🎟️', perfect: '💯', combo: '🔥', speed: '⚡', clean: '✅', survivor: '🛡️', eagle: '🦅', pro_svc: '💵', pro_pay: '💳', pro_chk: '🧾', pro_cour: '📦', pro_photo: '📸', pro_id: '🆔', pro_info: '📝', pro_orig: '📜' };
+const art = (i, locked, emoji) => { const sh = SHAPES[i % 3], g = locked ? 'gGray' : (window.__xmas ? ['gRed', 'gGreen', 'gGold'][i % 3] : GR[i % GR.length]);
   return { pd: sh.pd, rib: sh.rib, fill: 'url(#' + g + ')', ring: RINGS[g], emoji: locked ? '🔒' : emoji, svgStyle: locked ? 'opacity:.65;' : '' }; };
 const inSeason = () => { const d = new Date(), m = d.getMonth(); return m === 11 || (m === 0 && d.getDate() <= 6); };
 const xmasLabel = () => { const n = new Date(), y = n.getFullYear(), t = new Date(y, 11, 25), today = new Date(y, n.getMonth(), n.getDate()), k = Math.round((t - today) / 86400000); return k > 1 ? k + ' days to Christmas' : k === 1 ? 'Christmas is tomorrow' : k === 0 ? 'Merry Christmas!' : 'Happy holidays!'; };
@@ -1147,7 +1150,7 @@ class Component extends DCLogic {
     try { window.localStorage.setItem(KEY, JSON.stringify({ name: s.name, xp: s.xp, badges: s.badges, board: s.board, timerOn: s.timerOn, hard: s.hard, muted: s.muted, role: s.role, progName: s.progName, agentId: s.agentId, daily: s.daily, gift: s.gift, xmas: s.xmas })); } catch (e) {}
   }
   applyTheme() {
-    document.documentElement.classList.toggle('xmas', !!this.state.xmas);
+    document.documentElement.classList.toggle('xmas', !!this.state.xmas); window.__xmas = !!this.state.xmas;
     if (!this.snowEl) {
       const el = document.createElement('div'); el.className = 'snow'; el.setAttribute('aria-hidden', 'true');
       for (let i = 0; i < 46; i++) { const f = document.createElement('i'); f.textContent = i % 5 === 0 ? '❄' : '•'; f.style.cssText = 'left:' + (Math.random() * 100) + '%;font-size:' + (8 + Math.random() * 14) + 'px;opacity:' + (0.55 + Math.random() * 0.45) + ';animation-duration:' + (7 + Math.random() * 9) + 's;animation-delay:-' + (Math.random() * 14) + 's;--dx:' + (Math.round(Math.random() * 80) - 40) + 'px'; el.appendChild(f); }
@@ -1158,6 +1161,13 @@ class Component extends DCLogic {
     const em = ['🎄', '⭐', '🎁', '❄️', '🔔', '🍪', '🦌'], r = from || { x: window.innerWidth / 2, y: window.innerHeight / 3 };
     for (let i = 0; i < 22; i++) { const e = document.createElement('div'); e.className = 'xmas-burst'; e.textContent = em[i % em.length]; const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 190;
       e.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;--bx:' + Math.round(Math.cos(a) * d) + 'px;--by:' + Math.round(Math.sin(a) * d - 40) + 'px;--br:' + Math.round(Math.random() * 360 - 180) + 'deg'; document.body.appendChild(e); setTimeout(() => e.remove(), 1700); }
+  }
+  award(id, msg) {
+    const s = this.state; if (s.badges.indexOf(id) >= 0) return false;
+    const badges = s.badges.concat([id]), b = BADGES.find(x => x.id === id);
+    this.setState({ badges, giftMsg: (msg || s.giftMsg || '') + ' 🏅 New badge: ' + b.n + '!' }); this.save({ badges });
+    if (s.name && s.name.trim()) this.saveProfile(s.name, s.agentId, s.xp, badges);
+    return true;
   }
   jingle() { this.beep([[659, 0.1], [659, 0.1], [659, 0.2], [659, 0.1], [659, 0.1], [659, 0.2], [659, 0.1], [784, 0.1], [523, 0.15], [587, 0.1], [659, 0.3]]); }
   beep(seq) {
@@ -1208,6 +1218,7 @@ class Component extends DCLogic {
     if (s.fast >= 5) add('speed');
     if (s.spotOk >= 3) add('eagle');
     if (s.delay === 0 && n >= 5) add('clean');
+    if (s.xmas && n >= 8 && right / n >= 0.9) add('nice');
     if (s.mode === 'marathon' && !s.retired && s.hearts > 0 && n === s.queue.length) add('survivor');
     if (s.mode === 'drill' && n >= 4 && right === n) add('pro_' + s.cat);
     let daily = s.daily || { last: '', streak: 0 }, dailyBonus = 0;
@@ -1432,13 +1443,15 @@ class Component extends DCLogic {
         return { n: n === LEVELS.length && level > n ? n + '+' : n, name: nm, need: need + ' XP', mark: cur ? '👉' : done ? '✅' : '🔒',
           style: 'display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 10px;border-radius:6px;border:2px solid ' + (cur ? '#a8321f' : done ? '#1f6a45' : '#cdc6b0') + ';background:' + (cur ? '#fde7e2' : done ? '#e3f1e8' : '#fff') + ';color:#14233f' }; }),
       allCount: pool.length, hardOn: s.hard, muteLabel: s.muted ? '🔇 Sound off' : '🔊 Sound on',
-      badges: BADGES.map((b) => { const e = s.badges.indexOf(b.id) >= 0; return Object.assign({ n: b.n, d: b.d, status: e ? '✨ Earned' : '🔒 Locked',
-        style: 'border-radius:8px;padding:10px 12px;border:2px solid ' + (e ? '#1f6a45' : '#cdc6b0') + ';background:' + (e ? '#e3f1e8' : '#fff') + ';color:' + (e ? '#14233f' : '#4a5568') }, art(BADGES.indexOf(b), !e, BEMOJI[b.id])); }),
-      badgeCount: s.badges.length, badgeTotal: BADGES.length,
-      board: this.bestPerPlayer((this.remoteCfg() && s.rboard ? s.rboard : s.board).filter(e => this.baseMode(e.mode) === (s.boardTab || 'Shift')).map(e => Object.assign({}, e, { key: e.key || ('name:' + this.nameKey(e.name)) }))).map((e, i) => ({ pos: ['🥇', '🥈', '🥉'][i] || String(i + 1), name: e.name, you: this.nameKey(e.name) === this.nameKey(s.name) && !!this.nameKey(s.name), score: e.score, right: e.right, total: e.total, mode: String(e.mode || '').split(' · ').slice(1).join(' · '),
-        style: 'display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;border:2px solid ' + (this.nameKey(e.name) === this.nameKey(s.name) && this.nameKey(s.name) ? '#a8321f' : '#cdc6b0') + ';background:' + (this.nameKey(e.name) === this.nameKey(s.name) && this.nameKey(s.name) ? '#fbeeea' : '#fff') })),
+      badges: BADGES.filter(b => !b.hol || s.xmas || s.badges.indexOf(b.id) >= 0).map((b) => { const e = s.badges.indexOf(b.id) >= 0, k = BADGES.indexOf(b), red = s.xmas && (b.hol || k % 2 === 0);
+        return Object.assign({ n: (b.hol ? '🎄 ' : '') + b.n, d: b.d, status: e ? (b.hol ? '🎁 Earned' : '✨ Earned') : '🔒 Locked',
+          style: 'border-radius:8px;padding:10px 12px;border:2px solid ' + (e ? (red ? '#c1272d' : '#1f6a45') : '#cdc6b0') + ';background:' + (e ? (red ? '#fdeeec' : '#e3f1e8') : '#fff') + ';color:' + (e ? '#14233f' : '#4a5568') }, art(k, !e, BEMOJI[b.id])); }),
+      badgeCount: s.badges.length, badgeTotal: BADGES.filter(b => !b.hol || s.xmas || s.badges.indexOf(b.id) >= 0).length,
+      board: this.bestPerPlayer((this.remoteCfg() && s.rboard ? s.rboard : s.board).filter(e => this.baseMode(e.mode) === (s.boardTab || 'Shift')).map(e => Object.assign({}, e, { key: e.key || ('name:' + this.nameKey(e.name)) }))).map((e, i) => ({ pos: (s.xmas ? ['🎅', '🎄', '🎁'] : ['🥇', '🥈', '🥉'])[i] || String(i + 1), name: e.name, you: this.nameKey(e.name) === this.nameKey(s.name) && !!this.nameKey(s.name), score: e.score, right: e.right, total: e.total, mode: String(e.mode || '').split(' · ').slice(1).join(' · '),
+        style: 'display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:8px;border:2px solid ' + (this.nameKey(e.name) === this.nameKey(s.name) && this.nameKey(s.name) ? '#a8321f' : '#cdc6b0') + ';background:' + (this.nameKey(e.name) === this.nameKey(s.name) && this.nameKey(s.name) ? '#fbeeea' : '#fff') + (s.xmas ? ';border-left:7px solid ' + (i % 2 ? '#1f6a45' : '#c1272d') : '') })),
       boardTabs: ['Shift', 'Lightning', 'Daily', 'Marathon', 'Drill'].map(m => { const on = (s.boardTab || 'Shift') === m; return { n: ({ Shift: '🕘 Shift', Lightning: '⚡ Lightning', Daily: '📅 Daily', Marathon: '🏃 Marathon', Drill: '🎯 Drill' })[m], on, go: () => this.setState({ boardTab: m }),
         style: 'min-height:40px;padding:0 12px;border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;border:2px solid #14233f;background:' + (on ? '#14233f' : '#fff') + ';color:' + (on ? '#fff' : '#14233f') }; }),
+      boardTitle: s.xmas ? '🎄 Santa\'s Nice List' : '🏆 Leaderboard',
       boardTabName: s.boardTab || 'Shift',
       refreshBoard: () => this.fetchBoard(), boardAgo: s.boardAt ? 'Updated ' + new Date(s.boardAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
       noBoard: (this.remoteCfg() && s.rboard ? s.rboard : s.board).filter(e => this.baseMode(e.mode) === (s.boardTab || 'Shift')).length === 0,
@@ -1489,9 +1502,9 @@ class Component extends DCLogic {
       xmasOn: !!s.xmas, xmasDays: xmasLabel(), giftReady: !!s.xmas && s.gift !== dayStr(), giftMsg: s.giftMsg || '',
       xmasStyle: 'min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;border:2px solid ' + (s.xmas ? '#c1272d' : '#cdc6b0') + ';border-radius:10px;padding:0 14px;background:' + (s.xmas ? '#fbeeea' : '#fff') + ';color:#14233f;cursor:pointer',
       toggleXmas: () => { const v = !this.state.xmas; this.setState({ xmas: v }); this.applyTheme(); this.save({ xmas: v }); if (v) { this.jingle(); this.burst(); } },
-      ring: (e) => { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null; this.jingle(); this.burst(r ? { x: r.left + r.width / 2, y: r.bottom } : null); },
+      ring: (e) => { this._bells = (this._bells || 0) + 1; if (this._bells >= 5) this.award('bells', 'Ding dong! ' + this.state.giftMsg); const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null; this.jingle(); this.burst(r ? { x: r.left + r.width / 2, y: r.bottom } : null); },
       openGift: (e) => { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null, n = 15 + Math.floor(Math.random() * 26), xp = this.state.xp + n;
-        this.setState({ xp, gift: dayStr(), giftMsg: '🎅 Ho ho ho! Santa left you +' + n + ' XP. Come back tomorrow for another gift.' }); this.save({ xp, gift: dayStr() }); this.jingle(); this.burst(r ? { x: r.left + 60, y: r.top + 30 } : null);
+        this.setState({ xp, gift: dayStr(), giftMsg: '🎅 Ho ho ho! Santa left you +' + n + ' XP. Come back tomorrow for another gift.' }); this.save({ xp, gift: dayStr() }); this.award('santa'); this.jingle(); this.burst(r ? { x: r.left + 60, y: r.top + 30 } : null);
         if (this.state.name && this.state.name.trim()) this.saveProfile(this.state.name, this.state.agentId, xp, this.state.badges); },
       toggleMute: () => { const v = !this.state.muted; this.setState({ muted: v }); this.save({ muted: v }); },
       openRef: () => this.setState({ screen: 'ref' }),
