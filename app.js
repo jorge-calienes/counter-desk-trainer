@@ -1074,11 +1074,13 @@ class Component extends DCLogic {
   fetchBoard() {
     const c = this.remoteCfg(); if (!c) return Promise.resolve();
     const h = { apikey: c.supabaseKey, Authorization: 'Bearer ' + c.supabaseKey };
-    const grab = (path) => fetch(c.supabaseUrl + '/rest/v1/' + path, { headers: h }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+    const ctl = window.AbortController ? new AbortController() : null, to = setTimeout(() => { if (ctl) ctl.abort(); }, 12000);
+    const grab = (path) => fetch(c.supabaseUrl + '/rest/v1/' + path, { headers: h, signal: ctl ? ctl.signal : undefined }).then(r => r.ok ? r.json() : Promise.reject(r.status));
     return grab('leaderboard_by_mode?select=name,score,right_count,total,mode,player_key&order=score.desc,created_at.asc&limit=500')
       .catch(() => grab('scores?select=client_id,name,score,right_count,total,mode,player_key&order=score.desc,created_at.asc&limit=500'))
       .then(rows => this.setState({ rboard: this.bestPerMode(rows.map(r => ({ id: r.player_key || r.client_id, key: r.player_key, name: r.name, score: r.score, right: r.right_count, total: r.total, mode: r.mode }))), rerr: false, boardAt: Date.now() }))
-      .catch(() => this.setState({ rerr: true }));
+      .catch(() => this.setState({ rerr: true }))
+      .then(() => clearTimeout(to));
   }
   deviceId() { try { let d = window.localStorage.getItem('counterdesk.dev'); if (!d) { d = String(Date.now()) + Math.floor(Math.random() * 1000); window.localStorage.setItem('counterdesk.dev', d); } return d; } catch (e) { return 'x' + Date.now(); } }
   postScore(entry) {
@@ -1454,6 +1456,7 @@ class Component extends DCLogic {
       boardTitle: s.xmas ? '🎄 Santa\'s Nice List' : '🏆 Leaderboard',
       boardTabName: s.boardTab || 'Shift',
       refreshBoard: () => this.fetchBoard(), boardAgo: s.boardAt ? 'Updated ' + new Date(s.boardAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
+      emptyText: this.remoteCfg() && !s.rboard ? (s.rerr ? 'Could not reach the shared leaderboard. Press Refresh to try again.' : 'Loading scores…') : 'No ' + (s.boardTab || 'Shift') + ' scores yet. Play one to get on this board.',
       noBoard: (this.remoteCfg() && s.rboard ? s.rboard : s.board).filter(e => this.baseMode(e.mode) === (s.boardTab || 'Shift')).length === 0,
       profMsg: s.profMsg || '', agentId: s.agentId || '',
       boardNote: this.remoteCfg() ? (s.rerr ? 'Shared leaderboard unavailable right now. Your score is still kept in this browser.' : 'Shared leaderboard: scores from everyone using this link.') : 'Scores are saved in this browser on this device.',
