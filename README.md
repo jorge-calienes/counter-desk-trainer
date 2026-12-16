@@ -17,7 +17,7 @@ Leaderboard: the app shows one row per person, with their best score (names are 
 
 What the table allows: anyone with the link can read the top scores and add a score. Nobody can edit or delete scores from the browser. Names are not verified, and a determined person could submit a fake score, so treat the board as friendly competition, not a record.
 
-### Saved progress (name + TDIS number)
+### Saved progress (by name)
 
 The `profiles` table stores XP and badges so people can continue on any device. Progress is found by the **TDIS number** if one is typed (it is hashed with SHA-256 in the browser; the number itself is never stored or shown), otherwise by the **name** (case-insensitive, extra spaces ignored, so it must be typed the same way). A database trigger lets progress only grow: XP never goes down and badges are only added.
 

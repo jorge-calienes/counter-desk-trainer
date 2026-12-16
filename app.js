@@ -1048,7 +1048,7 @@ class Component extends DCLogic {
   componentDidMount() {
     try {
       const p = JSON.parse(window.localStorage.getItem(KEY) || 'null');
-      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: p.agentId || '', daily: p.daily || { last: '', streak: 0 }, gift: p.gift || '', xmas: p.xmas === undefined ? inSeason() : !!p.xmas });
+      if (p) this.setState({ name: p.name || '', xp: p.xp || 0, badges: p.badges || [], board: p.board || [], timerOn: p.timerOn !== false, hard: p.hard !== false, muted: !!p.muted, role: p.role || 'all', progName: p.progName || '', agentId: '', daily: p.daily || { last: '', streak: 0 }, gift: p.gift || '', xmas: p.xmas === undefined ? inSeason() : !!p.xmas });
     } catch (e) {}
     this.applyTheme();
     if ((this.state.name && this.state.name.trim()) || this.state.agentId) this.setState({ step: 3 });
